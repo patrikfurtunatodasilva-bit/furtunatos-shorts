@@ -40,6 +40,20 @@ ROTULOS = {"diagrama_arquitetura": "ARQUITETURA", "bloco_codigo": "CÓDIGO", "gr
            "comparacao_tabela": "COMPARAÇÃO", "card_conceito": "CONCEITO"}
 
 
+# ---------------------------------------------------------------- desenho seguro
+class SafeDraw(ImageDraw.ImageDraw):
+    """O Pillow desenha texto com alpha 0 como opaco; aqui tinta invisível é simplesmente ignorada."""
+
+    def text(self, xy, text, fill=None, *args, **kwargs):
+        if isinstance(fill, tuple) and len(fill) == 4 and fill[3] <= 0:
+            return
+        return super().text(xy, text, fill, *args, **kwargs)
+
+
+def Draw(img):
+    return SafeDraw(img, "RGBA")
+
+
 # ---------------------------------------------------------------- texto
 _wrap_cache = {}
 _wrap_orig = wrap
@@ -99,7 +113,7 @@ def make_background():
     glow = glow.filter(ImageFilter.GaussianBlur(200))
     arr = np.clip(arr + np.asarray(glow, float) / 2, 0, 255).astype("uint8")
     img = Image.fromarray(arr)
-    d = ImageDraw.Draw(img, "RGBA")
+    d = Draw(img)
     for gx in range(0, W, 80):
         d.line([(gx, 0), (gx, H)], fill=(255, 255, 255, 6))
     for gy in range(0, H, 80):
@@ -657,7 +671,7 @@ def draw_outro(d, t, dur, A, texto):
 def thumbnail(r, path):
     TW, TH = 1280, 720
     img = make_background().resize((TW, TH))
-    d = ImageDraw.Draw(img, "RGBA")
+    d = Draw(img)
     txt = (r.get("thumbnail_texto") or r.get("tema", "")).strip()
     if "*" not in txt:
         ws = txt.split()
@@ -670,7 +684,7 @@ def thumbnail(r, path):
     gd.ellipse([780, 120, 1260, 600], fill=(198, 244, 50, 70))
     img = img.convert("RGBA")
     img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(90)))
-    d = ImageDraw.Draw(img, "RGBA")
+    d = Draw(img)
     hs = [0.35, 0.55, 0.42, 0.75, 1.0]
     for i, hh in enumerate(hs):
         x = 860 + i * 78; h = 380 * hh
@@ -793,7 +807,7 @@ def render(roteiro_path, out_path, preview_dir=None, sem_voz=False, so_preview=F
 
     def draw_frame(s, t, A):
         frame = bg.copy()
-        d = ImageDraw.Draw(frame, "RGBA")
+        d = Draw(frame)
         cap = r["capitulos"][s["cap"]]
         dur = s["dur"]
         if s["kind"] == "cena":
@@ -825,7 +839,7 @@ def render(roteiro_path, out_path, preview_dir=None, sem_voz=False, so_preview=F
         for i, T in prev_pts:
             s = segs[i]
             img = draw_frame(s, T - s["start"], 1.0)
-            draw_progress(ImageDraw.Draw(img, "RGBA"), T, total)
+            draw_progress(Draw(img), T, total)
             img.save(os.path.join(preview_dir, f"seg_{i + 1:02d}.png"))
     base = os.path.splitext(out_path)[0]
     if so_preview:

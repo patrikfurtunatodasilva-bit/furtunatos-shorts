@@ -40,6 +40,15 @@ def font(name, size):
     return _fc[k]
 
 
+class SafeDraw(ImageDraw.ImageDraw):
+    """O Pillow desenha texto com alpha 0 como opaco; aqui tinta invisível é simplesmente ignorada."""
+
+    def text(self, xy, text, fill=None, *args, **kwargs):
+        if isinstance(fill, tuple) and len(fill) == 4 and fill[3] <= 0:
+            return
+        return super().text(xy, text, fill, *args, **kwargs)
+
+
 # ---------- utilidades de animação ----------
 def clamp(x, a=0.0, b=1.0):
     return max(a, min(b, x))
@@ -498,7 +507,7 @@ def render(roteiro_path, out_path, preview_dir=None):
         A = min(enter, leave)
         oy = (1 - enter) * 70 - (1 - leave) * 70
         frame = bg.copy()
-        d = ImageDraw.Draw(frame, "RGBA")
+        d = SafeDraw(frame, "RGBA")
         draw_chrome(d, T, total, tag)
         SCENES[s["tipo"]](d, s, t, dur, A, oy)
         proc.stdin.write(frame.tobytes())
