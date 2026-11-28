@@ -1,0 +1,376 @@
+{
+  "id": "2026-11-29-star-schema-power-bi",
+  "data_publicacao": "2026-11-29T11:00:00-03:00",
+  "tema": "Esquema estrela (star schema) no Power BI: por que o modelo errado deixa o relatório lento e duplica números",
+  "categoria": "BI",
+  "titulo_youtube": "Star Schema no Power BI: pare de duplicar números",
+  "thumbnail_texto": "SEU MODELO ESTÁ ERRADO",
+  "descricao_youtube": "Seu dashboard demora 20 segundos para abrir e o faturamento não bate com o ERP? Na maioria das vezes o problema não está na fórmula DAX, e sim no modelo de dados. Neste vídeo você aprende o esquema estrela (star schema), a modelagem recomendada pela Microsoft para o Power BI: tabela fato vs. tabela dimensão, definição do grão, os 3 erros que duplicam valores (tabelão, fato ligada em fato e filtro bidirecional), como montar a estrela com SQL na origem, como criar a dCalendário e medidas simples em DAX (CALCULATE, SAMEPERIODLASTYEAR, DIVIDE) e um cenário típico de varejo com antes e depois.\n\nCapítulos:\n{{CAPITULOS}}\n\nCódigo do vídeo:\nFaturamento = SUM ( fVendas[valor_bruto] ) - SUM ( fVendas[desconto] )\nFaturamento LY = CALCULATE ( [Faturamento], SAMEPERIODLASTYEAR ( dCalendario[Date] ) )\nCrescimento % = DIVIDE ( [Faturamento] - [Faturamento LY], [Faturamento LY] )\n\nInscreva-se no @furtunatos para mais conteúdo de dados, BI e IA sem enrolação.\n\n#powerbi #starschema #modelagemdedados #dax #businessintelligence #dados",
+  "tags": [
+    "star schema",
+    "esquema estrela",
+    "modelagem de dados power bi",
+    "power bi",
+    "tabela fato e dimensão",
+    "dax",
+    "sql",
+    "dcalendario",
+    "relacionamentos power bi",
+    "business intelligence",
+    "dados",
+    "carreira em dados",
+    "furtunatos"
+  ],
+  "capitulos": [
+    {
+      "numero": 1,
+      "titulo_capitulo": "O dashboard que ninguém confia",
+      "cenas": [
+        {
+          "narracao": "Segunda-feira, nove da manhã. O diretor comercial abre o dashboard de vendas e espera. Doze segundos. Vinte. Quando os números finalmente aparecem, o faturamento de março não bate com o ERP. A equipe de BI passa a semana caçando o erro na fórmula, mas a fórmula está certa. O problema está um nível abaixo, num lugar que quase ninguém olha: o modelo de dados. E esse tipo de erro custa caro: decisões de estoque, de meta e de comissão tomadas em cima de um número inflado.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "O sintoma: lento e errado",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "Tempo de carga | 22 s | meta: menos de 3 s",
+              "*Diferença vs. ERP* | R$ 184 mil | fechamento de março",
+              "Tabelas no modelo | 1 | tudo num tabelão"
+            ],
+            "destaque_inferior": "Fórmula certa em modelo errado continua dando número errado"
+          }
+        },
+        {
+          "narracao": "Neste vídeo você vai entender o esquema estrela, a modelagem que a própria Microsoft recomenda para o Power BI. Vamos ver o que são tabelas fato e dimensão, os erros que duplicam valores sem ninguém perceber, como montar o modelo com SQL e DAX, e um cenário real de antes e depois. No final, as decisões que separam o analista júnior do sênior. Tudo com código real, que você pode aplicar amanhã.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "O que você vai dominar hoje",
+            "linguagem_ou_subtipo": "roteiro",
+            "conteudo_visual": [
+              "Esquema estrela: a base de todo modelo no Power BI",
+              "Fato vs. dimensão",
+              "Os 3 erros que duplicam números",
+              "SQL e DAX no modelo certo",
+              "Antes e depois em um cenário de varejo"
+            ],
+            "destaque_inferior": "Modelagem é a habilidade mais subestimada do BI"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo_capitulo": "Fato e dimensão",
+      "cenas": [
+        {
+          "narracao": "Pense no esquema estrela como uma resposta a perguntas de negócio. A tabela fato guarda os eventos que você mede: cada venda, cada pedido, cada linha de nota fiscal. Ela é longa, cresce todo dia e tem basicamente duas coisas: chaves e números. As dimensões guardam o contexto: quem comprou, o quê, quando e onde. Elas são curtas, largas e mudam pouco. Na nomenclatura, usamos f para fato e d para dimensão, o que ajuda qualquer pessoa a ler o modelo.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "Anatomia do esquema estrela",
+            "linguagem_ou_subtipo": "estrela",
+            "conteudo_visual": [
+              "fVendas: eventos medidos",
+              "dCliente: quem",
+              "dProduto: o quê",
+              "dCalendário: quando",
+              "dLoja: onde"
+            ],
+            "destaque_inferior": "A fato mede, as dimensões explicam"
+          }
+        },
+        {
+          "narracao": "Na prática, a regra é simples. Se você vai somar, contar ou tirar média, a coluna mora na fato. Se você vai filtrar, agrupar ou colocar no eixo de um gráfico, ela mora na dimensão. Cada dimensão se liga à fato por uma chave, num relacionamento de um para muitos. Desenhado, isso parece uma estrela, e daí vem o nome.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Fato vs. dimensão",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Característica | Fato | Dimensão",
+              "Conteúdo | Eventos e números | Contexto descritivo",
+              "Tamanho | Milhões de linhas | Centenas ou milhares",
+              "Colunas | Chaves e medidas | Atributos para filtrar",
+              "Exemplo | fVendas | dProduto, dCliente"
+            ],
+            "destaque_inferior": "Vai somar? Fato. Vai filtrar? Dimensão."
+          }
+        },
+        {
+          "narracao": "E por que isso importa para a empresa? O motor do Power BI, o VertiPaq, armazena os dados por coluna e comprime cada uma delas. Colunas com poucos valores distintos comprimem muito, e o filtro que desce de uma dimensão para a fato é justamente o caminho que ele mais otimiza. Modelo em estrela significa relatório rápido e medidas mais simples.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Por que a estrela é mais rápida",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "O VertiPaq armazena e comprime os dados por coluna",
+              "✓ Poucos valores distintos comprimem mais",
+              "✓ Filtros descem da dimensão para a fato",
+              "✓ Medidas DAX mais curtas e previsíveis"
+            ],
+            "destaque_inferior": "Modelo bom é o que o motor consegue otimizar"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo_capitulo": "Os 3 erros que duplicam números",
+      "cenas": [
+        {
+          "narracao": "O primeiro erro é o tabelão. Alguém junta vendas, clientes e produtos numa planilha só, com cem colunas. Funciona no começo, mas cada atributo repetido em milhões de linhas pesa no modelo, e qualquer ajuste vira retrabalho. O segundo erro é ligar uma fato diretamente em outra fato, por exemplo vendas com metas, num relacionamento de muitos para muitos.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Erros que aparecem toda semana",
+            "linguagem_ou_subtipo": "erros",
+            "conteudo_visual": [
+              "Três atalhos que viram dívida técnica",
+              "✗ Tabelão com cem colunas",
+              "✗ Fato ligada direto em fato (muitos para muitos)",
+              "✗ Filtro bidirecional em todo relacionamento"
+            ],
+            "destaque_inferior": "Todos parecem funcionar até o fechamento do mês"
+          }
+        },
+        {
+          "narracao": "Quando a meta está por mês e a venda está por dia, essa ligação direta faz cada linha encontrar várias outras. O resultado aparece aqui: a venda da Ana dobra, o total infla e ninguém percebe até o fechamento contábil. O terceiro erro é ativar o filtro bidirecional em tudo para fazer o visual funcionar. Isso cria caminhos ambíguos e deixa o modelo lento.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Como o número infla",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Vendedor | Venda real | Com fato ligada em fato",
+              "Ana | R$ 120 mil | ✗ R$ 240 mil",
+              "Bruno | R$ 95 mil | ✗ R$ 190 mil",
+              "Carla | R$ 80 mil | ✗ R$ 160 mil",
+              "Total | R$ 295 mil | ✗ R$ 590 mil"
+            ],
+            "destaque_inferior": "Nenhum erro aparece na tela. Só o número errado."
+          }
+        },
+        {
+          "narracao": "A correção dos três erros é a mesma: dimensões compartilhadas. Vendas e metas se conectam às mesmas dimensões de calendário e de vendedor, cada fato com o seu próprio grão. O filtro desce da dimensão para cada fato, em uma única direção, e cada número fica no seu lugar. Uma regra só resolve três problemas diferentes. E se você realmente precisar filtrar nas duas direções, ative isso só naquele relacionamento, de forma consciente, ou use CROSSFILTER dentro da medida.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "A correção: dimensões compartilhadas",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "dCalendário + dVendedor: dimensões compartilhadas -> fVendas: grão diário",
+              "dCalendário + dVendedor: dimensões compartilhadas -> fMetas: grão mensal"
+            ],
+            "destaque_inferior": "Fatos nunca se ligam entre si: conversam pelas dimensões"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo_capitulo": "Montando a estrela com SQL",
+      "cenas": [
+        {
+          "narracao": "Agora, mão na massa. Se seus dados vêm de um banco relacional, monte a estrela já na origem, numa view. A dimensão de produto pega o cadastro e traz a categoria para dentro dela: em vez de duas tabelas ligadas, uma só, com uma linha por produto. Isso é desnormalizar a dimensão, e no Power BI é exatamente o que você quer.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Dimensão de produto desnormalizada",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "-- dProduto: 1 linha por produto",
+              "CREATE VIEW bi.dProduto AS",
+              "SELECT",
+              "    p.id_produto,",
+              "    p.nome        AS produto,",
+              "    c.nome        AS categoria,",
+              "    p.marca",
+              "FROM erp.produtos p",
+              "JOIN erp.categorias c",
+              "    ON c.id_categoria = p.id_categoria;"
+            ],
+            "destaque_inferior": "Dimensão larga e desnormalizada é virtude, não defeito"
+          }
+        },
+        {
+          "narracao": "A fato é o oposto: estreita e longa. Aqui definimos o grão, a decisão mais importante do modelo: uma linha por item de nota fiscal faturada. Ela carrega só chaves, a data e os números. Repare que não tem nome de cliente nem categoria. Esse texto mora nas dimensões e chega até o visual pelo relacionamento. E o filtro de status já na view garante que nota cancelada nunca entre no faturamento.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Fato de vendas no grão certo",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "-- fVendas: 1 linha por item de nota faturada",
+              "CREATE VIEW bi.fVendas AS",
+              "SELECT",
+              "    i.id_nota,",
+              "    i.id_produto,",
+              "    n.id_cliente,",
+              "    CAST(n.data_emissao AS DATE) AS data,",
+              "    i.quantidade,",
+              "    i.quantidade * i.preco_unitario AS valor_bruto,",
+              "    i.desconto",
+              "FROM erp.itens_nota i",
+              "JOIN erp.notas n ON n.id_nota = i.id_nota",
+              "WHERE n.status = 'FATURADA';"
+            ],
+            "destaque_inferior": "Fato estreita: chaves, data e números. Nada de texto."
+          }
+        },
+        {
+          "narracao": "Defina o grão antes de escrever qualquer linha de SQL. Se você não consegue dizer em uma frase o que representa uma linha da sua fato, o modelo ainda não está pronto. Confira também as chaves: na dimensão, elas não podem ter nulos nem duplicidade. E a dimensão de calendário é obrigatória, contínua, sem nenhum dia faltando. Esse cuidado de cinco minutos evita semanas de investigação.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Checklist antes de importar",
+            "linguagem_ou_subtipo": "checklist",
+            "conteudo_visual": [
+              "Grão definido em uma frase",
+              "✓ Uma linha da fato = um item de nota faturada",
+              "✓ Chaves da dimensão sem nulos e sem duplicidade",
+              "✓ dCalendário contínua, sem dias faltando"
+            ],
+            "destaque_inferior": "Grão indefinido é a origem de quase todo número duplicado"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "titulo_capitulo": "DAX simples num modelo certo",
+      "cenas": [
+        {
+          "narracao": "Se a origem não tem calendário, crie em DAX. A função CALENDAR gera uma linha por dia no intervalo, e ADDCOLUMNS acrescenta ano e mês. Depois, marque a tabela como tabela de datas e ligue a coluna Date à data da fato. A partir daí, as funções de inteligência de tempo passam a funcionar do jeito certo. Se você usa Power Query, também dá para gerar o calendário lá. O importante é existir uma única tabela de datas.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Calendário em DAX",
+            "linguagem_ou_subtipo": "dax",
+            "conteudo_visual": [
+              "dCalendario =",
+              "ADDCOLUMNS (",
+              "    CALENDAR ( DATE ( 2023, 1, 1 ), DATE ( 2026, 12, 31 ) ),",
+              "    \"Ano\", YEAR ( [Date] ),",
+              "    \"MesNum\", MONTH ( [Date] ),",
+              "    \"Mes\", FORMAT ( [Date], \"MMM\" )",
+              ")"
+            ],
+            "destaque_inferior": "Marque como tabela de datas, senão a inteligência de tempo falha"
+          }
+        },
+        {
+          "narracao": "Com a estrela no lugar, as medidas ficam curtas. Faturamento é uma soma na fato. O ano anterior usa CALCULATE com SAMEPERIODLASTYEAR sobre o calendário. O crescimento usa DIVIDE, que trata a divisão por zero. Nenhuma dessas medidas precisa de FILTER complicado nem de RELATED, porque o relacionamento já faz o trabalho pesado. E repare na nomenclatura: LY, de last year, deixa claro o que a medida entrega.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Três medidas, zero gambiarra",
+            "linguagem_ou_subtipo": "dax",
+            "conteudo_visual": [
+              "Faturamento =",
+              "SUM ( fVendas[valor_bruto] ) - SUM ( fVendas[desconto] )",
+              "",
+              "Faturamento LY =",
+              "CALCULATE ( [Faturamento], SAMEPERIODLASTYEAR ( dCalendario[Date] ) )",
+              "",
+              "Crescimento % =",
+              "DIVIDE ( [Faturamento] - [Faturamento LY], [Faturamento LY] )"
+            ],
+            "destaque_inferior": "Medida curta é sinal de modelo bem feito"
+          }
+        },
+        {
+          "narracao": "Compare com o tabelão. Para contar clientes únicos por categoria, ele roda sobre texto repetido em milhões de linhas. Na estrela, o filtro da categoria desce pela dimensão de produto, e a contagem distinta roda sobre uma chave numérica comprimida. Mesmo resultado, uma fração do custo, e um atributo novo muda só uma tabela pequena.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Mesma pergunta, dois modelos",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Pergunta | Tabelão | Estrela",
+              "Clientes únicos por categoria | ✗ Texto repetido em milhões de linhas | ✓ Chave numérica comprimida",
+              "Faturamento do ano anterior | ✗ Coluna auxiliar manual | ✓ SAMEPERIODLASTYEAR",
+              "Novo atributo de produto | ✗ Reprocessa a base toda | ✓ Muda só a dProduto"
+            ],
+            "destaque_inferior": "O modelo decide quanto o DAX precisa trabalhar"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "titulo_capitulo": "Cenário de varejo: antes e depois",
+      "cenas": [
+        {
+          "narracao": "Vamos a um cenário típico de varejo, com números ilustrativos de um projeto desse porte. Uma rede com quarenta lojas tinha um único tabelão de vendas, com noventa colunas e trinta milhões de linhas. Depois da remodelagem em estrela, com uma fato e cinco dimensões, o arquivo encolheu quase seis vezes e a página principal passou a abrir em menos de três segundos.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Antes e depois da remodelagem",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Indicador | Tabelão | Estrela",
+              "Tamanho do arquivo | 1,8 GB | 310 MB",
+              "Carga da página principal | 22 s | 2,4 s",
+              "Medidas DAX | 140 | 38",
+              "Diferença vs. ERP | R$ 184 mil | R$ 0"
+            ],
+            "destaque_inferior": "Números ilustrativos de um projeto típico de varejo"
+          }
+        },
+        {
+          "narracao": "Mas o ganho mais importante não foi a velocidade. As medidas caíram de cento e quarenta para trinta e oito, porque dezenas de variações com filtro fixo viraram simples segmentações por dimensão. E a diferença com o ERP sumiu: ela vinha de vendas que o tabelão duplicava ao ser cruzado com a planilha de metas. Quando o diretor para de questionar o número, o BI deixa de ser relatório e passa a ser ferramenta de decisão.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "O que realmente mudou",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "Carga da página | 2,4 s | antes: 22 s",
+              "Medidas DAX | 38 | antes: 140",
+              "*Diferença vs. ERP* | R$ 0 | antes: R$ 184 mil"
+            ],
+            "destaque_inferior": "Confiança no número vale mais que velocidade"
+          }
+        },
+        {
+          "narracao": "Este é o modelo final. A fato no centro, cinco dimensões em volta, todos os relacionamentos de um para muitos, com filtro em uma única direção. Um analista recém-chegado entende a estrutura em poucos minutos. E isso também é valor de negócio: menos dependência de quem construiu e manutenção bem mais barata. Documentar o grão de cada fato na descrição da tabela fecha esse ciclo.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "O modelo final",
+            "linguagem_ou_subtipo": "estrela",
+            "conteudo_visual": [
+              "fVendas: 1 linha por item",
+              "dCalendário: data",
+              "dProduto: categoria, marca",
+              "dCliente: segmento",
+              "dLoja: cidade, região",
+              "dVendedor: equipe"
+            ],
+            "destaque_inferior": "Relacionamentos 1:N com filtro em direção única"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "titulo_capitulo": "Júnior vs. sênior",
+      "cenas": [
+        {
+          "narracao": "Resumindo o que separa um júnior de um sênior nesse tema. O júnior começa pelo visual e importa o tabelão. O sênior começa pelo grão, separa fatos de dimensões e mantém relacionamentos de um para muitos, em uma direção. Quando um número sai errado, o júnior remenda a medida. O sênior volta ao modelo, porque sabe que a medida só reflete o que a estrutura permite. Ferramenta qualquer um aprende. Critério de modelagem é o que faz você ser chamado para os projetos importantes.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Decisões de júnior vs. sênior",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Decisão | Júnior | Sênior",
+              "Ponto de partida | ✗ Abre o visual | ✓ Define o grão",
+              "Estrutura | ✗ Tabelão importado | ✓ Fato + dimensões",
+              "Relacionamentos | ✗ Bidirecional em tudo | ✓ 1:N, direção única",
+              "Número errado | ✗ Remenda a medida | ✓ Corrige o modelo"
+            ],
+            "destaque_inferior": "Sênior resolve no modelo o que o júnior remenda no DAX"
+          }
+        },
+        {
+          "narracao": "Agora, a provocação. Você tem uma fato de vendas por dia e uma fato de metas por mês e por vendedor. Como você mostraria realizado contra meta no mesmo visual, sem duplicar nada? Dimensões compartilhadas, tabela ponte ou outra saída? Escreva nos comentários como você resolveria. Quero ver qual abordagem você escolheria. E se este vídeo te ajudou, salve para revisar quando for modelar o seu próximo projeto.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Desafio para os comentários",
+            "linguagem_ou_subtipo": "desafio",
+            "conteudo_visual": [
+              "Venda diária + meta mensal: como cruzar sem duplicar?"
+            ],
+            "destaque_inferior": "Deixe sua solução nos comentários"
+          }
+        }
+      ]
+    }
+  ]
+}

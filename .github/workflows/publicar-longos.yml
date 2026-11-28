@@ -1,0 +1,75 @@
+name: Publicar vídeos longos
+
+on:
+  push:
+    branches: [main]
+    paths: ["longos/**"]
+  schedule:
+    - cron: "40 11 * * 0"   # domingo 08:40 em Brasília — rede de segurança caso o push não tenha disparado
+  workflow_dispatch:
+    inputs:
+      teste:
+        description: "Caminho de um roteiro para só renderizar (sem enviar ao YouTube). Vazio = fluxo normal."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar-longos
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar ffmpeg e dependências
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt
+
+      - name: Validar roteiros
+        run: |
+          ARQS=$(ls longos/*.json 2>/dev/null || true)
+          if [ -n "${{ inputs.teste }}" ]; then ARQS="${{ inputs.teste }}"; fi
+          if [ -n "$ARQS" ]; then python scripts/validar_longo.py $ARQS; fi
+
+      - name: Renderizar (teste)
+        if: ${{ inputs.teste != '' }}
+        run: python scripts/publicar_longo.py --teste "${{ inputs.teste }}"
+
+      - name: Renderizar e enviar ao YouTube
+        if: ${{ inputs.teste == '' }}
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python scripts/publicar_longo.py
+
+      - name: Guardar vídeos e thumbnails (7 dias)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos-longos
+          path: |
+            saida/*.mp4
+            saida/*.png
+            saida/*.capitulos.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Registrar publicados
+        if: ${{ always() && inputs.teste == '' }}
+        run: |
+          git config user.name "furtunatos-bot"
+          git config user.email "actions@github.com"
+          git add publicados_longos.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Registra vídeos longos publicados [skip ci]" && git pull --rebase && git push)
