@@ -46,6 +46,18 @@ jobs:
         if: ${{ inputs.teste != '' }}
         run: python scripts/publicar_longo.py --teste "${{ inputs.teste }}"
 
+      - name: Publicar prévia na branch 'previa' (teste)
+        if: ${{ inputs.teste != '' }}
+        run: |
+          git config user.name "furtunatos-bot"
+          git config user.email "actions@github.com"
+          git checkout -q --orphan previa
+          git rm -rf -q .
+          cp saida/*.mp4 saida/*.png . 2>/dev/null || true
+          git add -f *.mp4 *.png
+          git commit -q -m "Prévia do teste [skip ci]"
+          git push -f -q origin previa
+
       - name: Renderizar e enviar ao YouTube
         if: ${{ inputs.teste == '' }}
         env:
