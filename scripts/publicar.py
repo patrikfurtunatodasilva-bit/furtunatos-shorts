@@ -39,8 +39,13 @@ def youtube_client():
     faltando = [k for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN") if not os.environ.get(k)]
     if faltando:
         sys.exit(f"ERRO: faltam os secrets {', '.join(faltando)} no GitHub (Settings > Secrets and variables > Actions).")
-    creds = Credentials(None, refresh_token=os.environ["YT_REFRESH_TOKEN"], client_id=os.environ["YT_CLIENT_ID"],
-                        client_secret=os.environ["YT_CLIENT_SECRET"], token_uri="https://oauth2.googleapis.com/token",
+    env = {k: os.environ[k].strip().strip('"').strip("'") for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")}
+    cid = env["YT_CLIENT_ID"]
+    print(f"  diagnóstico: client_id com {len(cid)} caracteres, termina em '.apps.googleusercontent.com': "
+          f"{cid.endswith('.apps.googleusercontent.com')}; secret começa com 'GOCSPX-': {env['YT_CLIENT_SECRET'].startswith('GOCSPX-')}; "
+          f"refresh token com {len(env['YT_REFRESH_TOKEN'])} caracteres")
+    creds = Credentials(None, refresh_token=env["YT_REFRESH_TOKEN"], client_id=cid,
+                        client_secret=env["YT_CLIENT_SECRET"], token_uri="https://oauth2.googleapis.com/token",
                         scopes=["https://www.googleapis.com/auth/youtube.upload"])
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
