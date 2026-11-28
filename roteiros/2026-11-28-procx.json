@@ -1,0 +1,79 @@
+{
+  "id": "2026-11-28-procx",
+  "data_publicacao": "2026-11-28T20:00:00-03:00",
+  "tema": "PROCX no lugar do PROCV",
+  "formato": "erro-comum",
+  "tag": "Excel",
+  "cenas": [
+    {
+      "tipo": "hook",
+      "dur": 3.2,
+      "tag": "DICA DE EXCEL",
+      "texto": "Ainda usa *PROCV?* Para agora.",
+      "sub": "Existe uma fórmula muito melhor."
+    },
+    {
+      "tipo": "lista",
+      "dur": 5.4,
+      "titulo": "O problema do *PROCV*",
+      "itens": [
+        {"texto": "Só procura para a direita", "ok": false},
+        {"texto": "Quebra quando você insere uma coluna", "ok": false},
+        {"texto": "Obriga a contar o número da coluna", "ok": false}
+      ]
+    },
+    {
+      "tipo": "formula",
+      "dur": 7.4,
+      "titulo": "Use o *PROCX*",
+      "formula": "=PROCX(F2;B2:B6;A2:A6;\"Não achei\")",
+      "explica": [
+        ["F2", "o que você procura"],
+        ["B2:B6", "onde procurar"],
+        ["A2:A6", "o que devolver"],
+        ["\"Não achei\"", "se não encontrar"]
+      ]
+    },
+    {
+      "tipo": "tabela",
+      "dur": 6.2,
+      "titulo": "Na prática",
+      "colunas": ["Código", "Produto", "Preço"],
+      "larguras": [1, 1.5, 1.1],
+      "linhas": [
+        ["P-101", "Monitor", "R$ 899"],
+        ["P-102", "Mouse", "R$ 59"],
+        ["P-103", "Teclado", "R$ 149"],
+        ["P-104", "Headset", "R$ 239"],
+        ["P-105", "Webcam", "R$ 199"]
+      ],
+      "busca": {"coluna": 1, "linha": 2, "retorno": 0, "valor": "Teclado", "resultado": "P-103"},
+      "rotulo_busca": "Procurando",
+      "legenda": "Buscou à *esquerda*. O PROCV não consegue."
+    },
+    {
+      "tipo": "lista",
+      "dur": 5.0,
+      "titulo": "Bônus do *PROCX*",
+      "intervalo": 0.55,
+      "itens": [
+        {"texto": "Já tem o \"se não encontrar\" embutido", "ok": true},
+        {"texto": "Procura de baixo para cima", "ok": true},
+        {"texto": "Disponível no Excel 365 e 2021+", "ok": true}
+      ]
+    },
+    {
+      "tipo": "cta",
+      "dur": 3.6,
+      "texto": "1 dica de dados *por dia*",
+      "sub": "Siga @furtunatos e salve este vídeo"
+    }
+  ],
+  "seo": {
+    "titulo": "PARE de usar PROCV! Use PROCX no Excel #shorts",
+    "descricao": "O PROCV só procura para a direita, quebra quando você insere colunas e obriga a contar o número da coluna. O PROCX resolve tudo isso: procura em qualquer direção, já tem o \"se não encontrar\" embutido e funciona no Excel 365 e 2021+.\n\nFórmula do vídeo:\n=PROCX(F2;B2:B6;A2:A6;\"Não achei\")\n\nTodo dia uma dica rápida de Excel, Power BI e dados. Siga @furtunatos!\n\n#excel #procx #procv #exceldicas #planilhas #businessintelligence #shorts",
+    "tags": ["excel", "procx", "procv", "xlookup", "dicas de excel", "excel para iniciantes", "fórmulas excel", "planilha", "business intelligence", "furtunatos"],
+    "categoria_id": "27",
+    "idioma": "pt-BR"
+  }
+}
