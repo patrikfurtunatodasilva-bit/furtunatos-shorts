@@ -1,0 +1,6 @@
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#071f17;color:#eef7f2;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:56px 24px}
+h1{font-size:2rem;margin:0 0 8px}h2{font-size:1.15rem;margin-top:32px;color:#c6f432}
+a{color:#c6f432}.marca{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em;margin-bottom:40px}
+.b{display:inline-flex;align-items:flex-end;gap:3px;height:24px}.b i{width:6px;background:#c6f432;border-radius:2px}
+small{color:#94b6a6}
