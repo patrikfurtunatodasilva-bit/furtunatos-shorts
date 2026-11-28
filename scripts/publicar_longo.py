@@ -109,6 +109,26 @@ def main():
     pub = carregar()
     yt = None
     feitos = 0
+    # reenvia thumbnails que falharam (ex.: canal ainda não verificado no envio)
+    for rid, info in pub.items():
+        if info.get("thumbnail") is not False:
+            continue
+        path = os.path.join(ROOT, "longos", f"{rid}.json")
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as fh:
+            r = json.load(fh)
+        thumb = os.path.join(ROOT, "saida", f"{rid}.png")
+        render_longo.thumbnail(r, thumb)
+        yt = yt or youtube_client()
+        try:
+            from googleapiclient.http import MediaFileUpload
+            yt.thumbnails().set(videoId=info["video_id"], media_body=MediaFileUpload(thumb, mimetype="image/png")).execute()
+            info["thumbnail"] = True
+            salvar(pub)
+            print(f"- {rid}: thumbnail enviada agora")
+        except Exception as e:
+            print(f"  aviso: thumbnail de {rid} ainda não aceita ({str(e)[:200]})")
     for path in sorted(glob.glob(os.path.join(ROOT, "longos", "*.json"))):
         with open(path, encoding="utf-8") as fh:
             r = json.load(fh)
