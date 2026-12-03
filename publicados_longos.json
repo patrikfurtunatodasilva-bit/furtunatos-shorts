@@ -6,5 +6,13 @@
     "duracao_s": 534,
     "thumbnail": true,
     "publicacao": "2026-11-29T14:00:00Z"
+  },
+  "2026-12-04-window-functions-sql": {
+    "video_id": "IPDaIZfvctE",
+    "url": "https://youtu.be/IPDaIZfvctE",
+    "titulo": "Window Functions em SQL: ranking, LAG e acumulado",
+    "duracao_s": 522,
+    "thumbnail": true,
+    "publicacao": "2026-12-04T14:00:00Z"
   }
 }
