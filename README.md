@@ -2,7 +2,7 @@
 
 Vídeos automáticos para o canal **@furtunatos**:
 - **Shorts**: todo dia um vídeo novo vai ao ar às 20h (horário de Brasília). Detalhes abaixo.
-- **Vídeos longos** (até 10 min, 16:9, narração com voz neural): um por semana, domingo às 11h. Veja a seção *Vídeos longos*.
+- **Vídeos longos** (até 10 min, 16:9, narração com voz neural): um por dia, às 11h. Veja a seção *Vídeos longos*.
 
 ## Como funciona
 1. **Claude (tarefa agendada diária, à tarde)** escreve o roteiro do dia seguindo o `GUIA_ROTEIRO.md`, testa a renderização e faz o commit de `roteiros/AAAA-MM-DD-slug.json`.
@@ -30,11 +30,11 @@ python3 engine/render.py roteiros/2026-11-28-procx.json saida/teste.mp4 saida/pr
 - `YT_REFRESH_TOKEN`
 
 ## Vídeos longos
-1. **Claude (tarefa agendada semanal, sábado à tarde)** escreve o roteiro seguindo o `GUIA_LONGOS.md`, valida com
+1. **Claude (tarefa agendada diária, à tarde, para o dia seguinte)** escreve o roteiro seguindo o `GUIA_LONGOS.md`, valida com
    `scripts/validar_longo.py`, confere as prévias e faz o commit de `longos/AAAA-MM-DD-slug.json`.
 2. **GitHub Actions** (`.github/workflows/publicar-longos.yml`) roda a cada push em `longos/`: gera a narração
    (Microsoft Edge TTS, voz `pt-BR-AntonioNeural`), renderiza o MP4 1920x1080 com trilha, cria a thumbnail e envia ao
-   YouTube como privado, agendado para domingo às 11h, com os capítulos (timestamps reais) na descrição.
+   YouTube como privado, agendado para as 11h, com os capítulos (timestamps reais) na descrição.
 3. O envio fica registrado em `publicados_longos.json`. MP4, thumbnail e capítulos ficam 7 dias em *Actions → Artifacts*.
 
 Arquivos: `engine/render_longo.py` (motor 16:9), `engine/voz.py` (narração), `scripts/publicar_longo.py`,

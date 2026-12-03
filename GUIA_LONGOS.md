@@ -35,9 +35,9 @@ Cada capítulo tem **2 a 4 cenas**. Cada cena = uma tela, com **40 a 90 palavras
 revelando os itens na primeira metade da fala, então a ordem dos itens deve seguir a ordem da narração.
 
 ## Calendário editorial
-- Um vídeo por semana, publicado **domingo às 11:00 (-03:00)**.
-- Alterne a `categoria` (BI, SQL/DAX, Engenharia de Dados, IA, Carreira em Dados). Não repita a categoria de duas semanas
-  seguidas nem um tema dos últimos 20 vídeos (veja `longos/` e `publicados_longos.json`).
+- Um vídeo por dia, publicado **todo dia às 11:00 (-03:00)**. A tarefa agendada roda à tarde e escreve o vídeo do dia seguinte.
+- Alterne a `categoria` (BI, SQL/DAX, Engenharia de Dados, IA, Carreira em Dados). Não repita a categoria de dois dias
+  seguidos nem um tema dos últimos 20 vídeos (veja `longos/` e `publicados_longos.json`).
 - Dê preferência a temas que conversem com os shorts recentes (`roteiros/`): o longo aprofunda o que o short apresentou.
 
 ## Formato do JSON
@@ -98,5 +98,5 @@ Use pelo menos 4 dos 5 tipos visuais no vídeo e evite o mesmo tipo em 3 cenas s
 - [ ] `python3 engine/render_longo.py longos/<arquivo>.json saida/x.mp4 saida/prev --sem-voz --so-preview` rodou e
       eu olhei **todos** os PNGs de `saida/prev/` e a thumbnail `saida/x.png`: nada cortado, sobreposto ou vazando
 - [ ] Código, funções e fatos conferidos
-- [ ] `data_publicacao` é o próximo domingo às 11:00 -03:00 e o `id` bate com o nome do arquivo
+- [ ] `data_publicacao` é o dia seguinte às 11:00 -03:00 e o `id` bate com o nome do arquivo
 - [ ] Commit só do JSON (vídeos não vão para o git)

@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: ["longos/**"]
   schedule:
-    - cron: "40 11 * * 0"   # domingo 08:40 em Brasília — rede de segurança caso o push não tenha disparado
+    - cron: "40 11 * * *"   # todo dia 08:40 em Brasília — rede de segurança caso o push não tenha disparado
   workflow_dispatch:
     inputs:
       teste:
