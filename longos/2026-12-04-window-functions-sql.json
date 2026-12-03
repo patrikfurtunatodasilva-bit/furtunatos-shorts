@@ -1,0 +1,395 @@
+{
+  "id": "2026-12-04-window-functions-sql",
+  "data_publicacao": "2026-12-04T11:00:00-03:00",
+  "tema": "Window functions em SQL: ranking, variação mês a mês, acumulados e deduplicação sem subconsultas gigantes",
+  "categoria": "SQL/DAX",
+  "titulo_youtube": "Window Functions em SQL: ranking, LAG e acumulado",
+  "thumbnail_texto": "SQL SEM *GAMBIARRA*",
+  "descricao_youtube": "Você ainda exporta a consulta para o Excel só para calcular ranking, variação mês a mês ou total acumulado? Window functions resolvem isso direto no SQL, sem subconsultas correlacionadas e sem self-join. Neste vídeo você aprende a cláusula OVER (PARTITION BY, ORDER BY e frame), a diferença entre ROW_NUMBER, RANK e DENSE_RANK, como montar um top 3 por categoria, como calcular variação mês a mês com LAG e NULLIF, acumulado e média móvel com ROWS BETWEEN, a armadilha do frame padrão RANGE e do LAST_VALUE, e como deduplicar clientes do ERP com ROW_NUMBER, com um cenário ilustrativo de antes e depois.\n\nCapítulos:\n{{CAPITULOS}}\n\nCódigo do vídeo (PostgreSQL):\nROW_NUMBER() OVER (PARTITION BY categoria ORDER BY SUM(valor) DESC)\nLAG(faturamento) OVER (ORDER BY mes)\nSUM(faturamento) OVER (ORDER BY mes ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)\n\nInscreva-se no @furtunatos para mais conteúdo de dados, BI e IA sem enrolação.\n\n#sql #windowfunctions #analisededados #postgresql #dados #businessintelligence",
+  "tags": [
+    "window functions sql",
+    "funções de janela sql",
+    "row_number sql",
+    "lag sql",
+    "over partition by",
+    "total acumulado sql",
+    "rank dense_rank",
+    "sql avançado",
+    "postgresql",
+    "sql server",
+    "análise de dados",
+    "carreira em dados",
+    "furtunatos"
+  ],
+  "capitulos": [
+    {
+      "numero": 1,
+      "titulo_capitulo": "A consulta que vai pro Excel",
+      "cenas": [
+        {
+          "narracao": "Toda segunda o time comercial pede a mesma coisa: os três produtos mais vendidos de cada categoria, a variação contra o mês anterior e o acumulado do ano. O analista roda uma consulta, exporta para o Excel e passa a manhã arrastando fórmula. Ou pior: escreve uma subconsulta dentro da outra, que leva minutos para rodar e ninguém mais consegue manter. Tudo isso porque falta conhecer um recurso que existe no SQL há mais de vinte anos.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "O custo da gambiarra semanal",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "Tempo no Excel | 3 h | toda segunda-feira",
+              "*Consulta com subconsultas* | 4 min | para rodar",
+              "Pessoas que entendem o código | 1 | quem escreveu"
+            ],
+            "destaque_inferior": "Números ilustrativos de um cenário muito comum"
+          }
+        },
+        {
+          "narracao": "Esse recurso são as window functions, ou funções de janela. Neste vídeo você vai entender como a cláusula OVER funciona, montar rankings sem errar empates, calcular variação mês a mês com LAG, fazer acumulado e média móvel, cair fora das duas armadilhas mais comuns e ainda deduplicar uma tabela inteira com uma linha de lógica. No final, as decisões que separam o analista júnior do sênior. Tudo com SQL real, que roda em PostgreSQL e se adapta fácil a outros bancos.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "O que você vai dominar hoje",
+            "linguagem_ou_subtipo": "roteiro",
+            "conteudo_visual": [
+              "Window functions: cálculo sem perder o detalhe",
+              "A anatomia do OVER",
+              "Rankings e top N por grupo",
+              "LAG: variação mês a mês",
+              "Acumulado, média móvel e deduplicação"
+            ],
+            "destaque_inferior": "Um recurso, cinco problemas resolvidos no próprio SQL"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo_capitulo": "A anatomia do OVER",
+      "cenas": [
+        {
+          "narracao": "A diferença central é esta. O GROUP BY agrupa e colapsa as linhas: se você agrupa por categoria, cada categoria vira uma linha só e o detalhe some. A window function calcula sobre um grupo de linhas, mas devolve o resultado em cada linha original. Você vê a venda individual e, ao lado dela, o total da categoria, a posição no ranking ou o valor do mês anterior. Detalhe e contexto na mesma tabela.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "GROUP BY vs. window function",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Aspecto | GROUP BY | Window function",
+              "Linhas no resultado | ✗ Uma por grupo | ✓ Todas as originais",
+              "Detalhe da linha | ✗ Some | ✓ Continua visível",
+              "Comparar linhas | ✗ Exige self-join | ✓ LAG e LEAD",
+              "Uso típico | Totais e resumos | Rankings, acumulados, variações"
+            ],
+            "destaque_inferior": "GROUP BY resume. Window function contextualiza."
+          }
+        },
+        {
+          "narracao": "Toda window function segue o mesmo esqueleto. Primeiro vem a função, como SUM, ROW_NUMBER ou LAG. Depois a palavra OVER, que abre a janela. Dentro dela, PARTITION BY diz como separar os grupos, por exemplo por categoria. ORDER BY define a ordem dentro de cada grupo, essencial para ranking e acumulado. E o frame, opcional, diz exatamente quais linhas entram no cálculo, como as três anteriores.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "O esqueleto de toda janela",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "Função: SUM, ROW_NUMBER, LAG",
+              "OVER: abre a janela",
+              "PARTITION BY: separa os grupos",
+              "ORDER BY: ordena no grupo",
+              "Frame: quais linhas entram"
+            ],
+            "destaque_inferior": "Sem PARTITION BY, a tabela inteira vira uma janela só"
+          }
+        },
+        {
+          "narracao": "E por que isso importa para a empresa? Porque o cálculo sai do Excel e vai para dentro do banco ou da view que alimenta o dashboard. Ele fica versionado, roda sozinho e dá o mesmo resultado para todo mundo. Para a carreira, é uma das perguntas mais frequentes em entrevista técnica de analista de dados. Quem domina janelas escreve menos código, entrega mais rápido e ganha a confiança do time de negócio.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Por que isso muda o jogo",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "A regra de negócio sai da planilha e vai para o banco",
+              "✓ Cálculo versionado e reproduzível",
+              "✓ Mesmo número para todas as áreas",
+              "✓ Tema clássico de entrevista técnica"
+            ],
+            "destaque_inferior": "Lógica no banco é lógica que não se perde no e-mail"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo_capitulo": "Rankings sem errar empates",
+      "cenas": [
+        {
+          "narracao": "Existem três funções de ranking, e escolher a errada muda o resultado. ROW_NUMBER numera em sequência e nunca repete, mesmo com empate. RANK dá a mesma posição para empatados e pula a seguinte: dois produtos em primeiro, o próximo é o terceiro. DENSE_RANK também repete, mas não pula: o próximo é o segundo. Para um top três de verdade, essa escolha define quantas linhas aparecem.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Três rankings, três resultados",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Faturamento | ROW_NUMBER | RANK | DENSE_RANK",
+              "R$ 50 mil | 1 | 1 | 1",
+              "R$ 50 mil | 2 | 1 | 1",
+              "R$ 42 mil | 3 | 3 | 2",
+              "R$ 30 mil | 4 | 4 | 3"
+            ],
+            "destaque_inferior": "Empate é regra de negócio: decida antes de escolher a função"
+          }
+        },
+        {
+          "narracao": "Este é o top três por categoria. A consulta agrupa por categoria e produto e, na mesma passada, numera os produtos dentro de cada categoria, do maior faturamento para o menor. Repare que dá para usar SUM dentro do ORDER BY da janela, porque a janela roda depois do GROUP BY. O filtro da posição fica fora, na consulta de cima.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Top 3 produtos por categoria",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "WITH ranking AS (",
+              "    SELECT",
+              "        categoria,",
+              "        produto,",
+              "        SUM(valor) AS faturamento,",
+              "        ROW_NUMBER() OVER (",
+              "            PARTITION BY categoria",
+              "            ORDER BY SUM(valor) DESC",
+              "        ) AS posicao",
+              "    FROM vendas",
+              "    GROUP BY categoria, produto",
+              ")",
+              "SELECT * FROM ranking",
+              "WHERE posicao <= 3;"
+            ],
+            "destaque_inferior": "PARTITION BY reinicia a contagem em cada categoria"
+          }
+        },
+        {
+          "narracao": "E por que o filtro não pode ficar no WHERE da mesma consulta? Por causa da ordem lógica de execução. O banco processa FROM, WHERE, GROUP BY e HAVING antes de calcular as janelas. Quando o WHERE roda, a coluna posição ainda não existe. Por isso a CTE. Alguns bancos, como Snowflake, BigQuery e DuckDB, têm a cláusula QUALIFY, que filtra direto o resultado da janela.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "Ordem lógica de execução",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "FROM: lê as tabelas",
+              "WHERE: filtra linhas",
+              "GROUP BY: agrupa",
+              "HAVING: filtra grupos",
+              "Janelas: OVER calculado",
+              "ORDER BY: ordena a saída"
+            ],
+            "destaque_inferior": "A janela nasce depois do WHERE: filtre numa CTE ou com QUALIFY"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo_capitulo": "LAG: variação mês a mês",
+      "cenas": [
+        {
+          "narracao": "Agora a pergunta que todo diretor faz: cresceu ou caiu em relação ao mês passado? Antes das janelas, isso exigia juntar a tabela com ela mesma, deslocando a data. Com LAG, você simplesmente pega o valor da linha anterior, na ordem que definir. LEAD faz o contrário e olha para a linha seguinte. Aqui, primeiro resumimos por mês numa CTE e depois comparamos cada mês com o anterior.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Variação mês a mês com LAG",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "WITH mensal AS (",
+              "    SELECT",
+              "        DATE_TRUNC('month', data_venda) AS mes,",
+              "        SUM(valor) AS faturamento",
+              "    FROM vendas",
+              "    GROUP BY DATE_TRUNC('month', data_venda)",
+              ")",
+              "SELECT",
+              "    mes,",
+              "    faturamento,",
+              "    LAG(faturamento) OVER (ORDER BY mes) AS mes_anterior,",
+              "    faturamento / NULLIF(LAG(faturamento) OVER (ORDER BY mes), 0) - 1",
+              "        AS variacao",
+              "FROM mensal;"
+            ],
+            "destaque_inferior": "Sintaxe PostgreSQL. No SQL Server, troque DATE_TRUNC por DATETRUNC."
+          }
+        },
+        {
+          "narracao": "Dois detalhes separam a consulta amadora da profissional. O primeiro mês não tem anterior, então o LAG devolve nulo, e isso é correto: não existe variação para calcular. E se o mês anterior faturou zero, a divisão quebra a consulta. O NULLIF transforma o zero em nulo, e o resultado vira nulo em vez de erro. Outro cuidado: se um mês não teve venda, ele simplesmente some, e o LAG compara com dois meses atrás.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Armadilhas do LAG",
+            "linguagem_ou_subtipo": "erros",
+            "conteudo_visual": [
+              "LAG compara linhas, não datas",
+              "✓ Primeiro mês nulo é o resultado correto",
+              "✓ NULLIF evita erro de divisão por zero",
+              "✗ Mês sem venda some e distorce a comparação",
+              "✓ Solução: base com calendário completo"
+            ],
+            "destaque_inferior": "Se faltar mês na base, o LAG compara com o mês errado"
+          }
+        },
+        {
+          "narracao": "Veja como fica a saída, com números ilustrativos. No gráfico está o faturamento de cada mês, e a consulta entrega ao lado a variação contra o mês anterior. Fica fácil enxergar que março foi o pico e que abril devolveu parte do ganho. Esse resultado vai direto para o dashboard, sem nenhuma coluna auxiliar no Excel, e qualquer pessoa da equipe consegue auditar a lógica lendo uma única consulta.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "A saída da consulta",
+            "linguagem_ou_subtipo": "barras",
+            "conteudo_visual": [
+              "Jan | 410 | base",
+              "Fev | 432 | +5,4%",
+              "*Mar* | 498 | +15,3%",
+              "Abr | 471 | -5,4%",
+              "Mai | 486 | +3,2%"
+            ],
+            "destaque_inferior": "Números ilustrativos: faturamento em R$ mil e variação mensal"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "titulo_capitulo": "Acumulado e média móvel",
+      "cenas": [
+        {
+          "narracao": "Total acumulado e média móvel usam o frame, aquela parte opcional da janela. ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW soma do primeiro mês até a linha atual. Já ROWS BETWEEN 2 PRECEDING AND CURRENT ROW pega só a linha atual e as duas anteriores, o que dá uma média móvel de três meses. Ela suaviza a sazonalidade e mostra a tendência real.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Acumulado e média móvel de 3 meses",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "-- usando a CTE mensal do exemplo anterior",
+              "SELECT",
+              "    mes,",
+              "    faturamento,",
+              "    SUM(faturamento) OVER (",
+              "        ORDER BY mes",
+              "        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW",
+              "    ) AS acumulado,",
+              "    AVG(faturamento) OVER (",
+              "        ORDER BY mes",
+              "        ROWS BETWEEN 2 PRECEDING AND CURRENT ROW",
+              "    ) AS media_movel_3m",
+              "FROM mensal;"
+            ],
+            "destaque_inferior": "Para acumulado do ano, adicione PARTITION BY ano"
+          }
+        },
+        {
+          "narracao": "Agora a armadilha que pega até gente experiente. Quando você escreve ORDER BY sem frame, o banco usa o padrão RANGE, e não ROWS. RANGE trata valores empatados como uma coisa só. Se duas vendas têm a mesma data, as duas recebem o mesmo acumulado, já somando as duas. O total pula de uma vez e parece erro de dados.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Frame padrão: RANGE vs. ROWS",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Data | Valor | Padrão RANGE | ROWS explícito",
+              "01/03 | 100 | 100 | 100",
+              "02/03 | 50 | ✗ 130 | ✓ 150",
+              "02/03 | 30 | ✗ 130 | ✓ 180",
+              "03/03 | 20 | 200 | 200"
+            ],
+            "destaque_inferior": "Linhas empatadas no ORDER BY recebem o mesmo acumulado no RANGE"
+          }
+        },
+        {
+          "narracao": "O mesmo padrão explica o LAST_VALUE que devolve a própria linha: o frame termina na linha atual, então o último valor é ela mesma. A regra prática é simples. Sempre que usar acumulado, média móvel ou LAST_VALUE, escreva o frame explicitamente. E desempate o ORDER BY com uma chave única. Duas palavras a mais no código evitam uma semana de investigação.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Regra de ouro do frame",
+            "linguagem_ou_subtipo": "checklist",
+            "conteudo_visual": [
+              "Nunca confie no frame padrão",
+              "✓ Escreva ROWS BETWEEN explicitamente",
+              "✓ Desempate o ORDER BY com uma chave única",
+              "✗ LAST_VALUE sem frame devolve a linha atual"
+            ],
+            "destaque_inferior": "Frame explícito é documentação que o banco executa"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "titulo_capitulo": "Caso real: deduplicando o ERP",
+      "cenas": [
+        {
+          "narracao": "Vamos a um cenário típico, com números ilustrativos. Uma distribuidora integra clientes de três sistemas, e o mesmo CPF aparece várias vezes, com endereços diferentes. O dashboard conta clientes a mais e a régua de cobrança manda boleto duplicado. A solução clássica com ROW_NUMBER: numerar as versões de cada CPF, da atualização mais recente para a mais antiga, e manter só a primeira.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Deduplicação com ROW_NUMBER",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "WITH ordenado AS (",
+              "    SELECT",
+              "        c.*,",
+              "        ROW_NUMBER() OVER (",
+              "            PARTITION BY cpf",
+              "            ORDER BY atualizado_em DESC, id_cliente DESC",
+              "        ) AS rn",
+              "    FROM clientes_staging c",
+              ")",
+              "SELECT *",
+              "FROM ordenado",
+              "WHERE rn = 1;"
+            ],
+            "destaque_inferior": "id_cliente no ORDER BY desempata atualizações no mesmo instante"
+          }
+        },
+        {
+          "narracao": "O resultado aparece aqui. A base caiu de cento e oitenta e quatro mil para cento e trinta e um mil registros, o número de clientes ativos no dashboard passou a bater com o financeiro e os boletos duplicados zeraram. E a consulta que fazia isso com subconsulta correlacionada, comparando cada linha com todas as outras do mesmo CPF, foi de minutos para segundos.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Antes e depois da deduplicação",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "Registros de clientes | 131 mil | antes: 184 mil",
+              "*Boletos duplicados* | 0 | antes: 2.300 por mês",
+              "Tempo da consulta | 6 s | antes: 4 min"
+            ],
+            "destaque_inferior": "Números ilustrativos de um projeto típico de integração"
+          }
+        },
+        {
+          "narracao": "O ganho de negócio vai além da performance. Cliente contado uma vez significa ticket médio correto, churn correto e meta de carteira correta. E repare na escolha de função: aqui ROW_NUMBER é obrigatório. Com RANK, dois registros atualizados no mesmo segundo empatariam em primeiro, e a duplicidade voltaria pela porta dos fundos.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Por que ROW_NUMBER e não RANK",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Deduplicar exige exatamente uma linha por chave",
+              "✓ ROW_NUMBER garante um único primeiro lugar",
+              "✗ RANK deixa empatados passarem juntos",
+              "✓ Desempate determinístico no ORDER BY"
+            ],
+            "destaque_inferior": "Cliente contado uma vez é KPI confiável"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "titulo_capitulo": "Júnior vs. sênior",
+      "cenas": [
+        {
+          "narracao": "Resumindo o que separa júnior de sênior nesse tema. O júnior exporta para o Excel ou empilha subconsultas. O sênior resolve com uma janela, na view que alimenta o BI. O júnior usa RANK ou ROW_NUMBER por costume. O sênior escolhe pela regra de empate do negócio. E quando o acumulado dá um salto estranho, o sênior já sabe: é o frame padrão, e ele escreve ROWS explicitamente desde o começo.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Decisões de júnior vs. sênior",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Decisão | Júnior | Sênior",
+              "Ranking e variação | ✗ Excel ou subconsulta | ✓ Window function na view",
+              "Função de ranking | ✗ Por costume | ✓ Pela regra de empate",
+              "Acumulado | ✗ Frame padrão | ✓ ROWS explícito",
+              "Filtro da janela | ✗ Tenta no WHERE | ✓ CTE ou QUALIFY"
+            ],
+            "destaque_inferior": "Sênior escreve a regra de negócio dentro da janela"
+          }
+        },
+        {
+          "narracao": "Agora, a provocação. Você precisa mostrar, para cada cliente, os dias entre uma compra e a seguinte, e marcar quem passou de noventa dias sem comprar. Qual função de janela você usaria, e como trataria o cliente que comprou uma vez só? Escreva sua consulta nos comentários, e eu comento as melhores soluções. E se este vídeo te ajudou, salve para consultar na próxima entrevista técnica.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Desafio para os comentários",
+            "linguagem_ou_subtipo": "desafio",
+            "conteudo_visual": [
+              "Dias entre compras por cliente: qual janela você usaria?"
+            ],
+            "destaque_inferior": "Deixe sua consulta nos comentários"
+          }
+        }
+      ]
+    }
+  ]
+}
