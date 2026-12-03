@@ -1,0 +1,67 @@
+{
+  "id": "2026-12-03-divide-dax",
+  "data_publicacao": "2026-12-03T20:00:00-03:00",
+  "tema": "DIVIDE no DAX em vez da barra /",
+  "formato": "formula-explicada",
+  "tag": "DAX",
+  "cenas": [
+    {
+      "tipo": "hook",
+      "dur": 3.3,
+      "tag": "DICA DE POWER BI",
+      "texto": "Sua medida mostra *Infinito?*",
+      "sub": "A culpa é da barra de divisão."
+    },
+    {
+      "tipo": "formula",
+      "dur": 7.4,
+      "titulo": "Troque a barra pelo *DIVIDE*",
+      "formula": "% Meta = DIVIDE([Vendas], [Meta], 0)",
+      "tamanho": 38,
+      "explica": [
+        ["[Vendas]", "o numerador"],
+        ["[Meta]", "o denominador"],
+        ["0", "se o denominador for zero"]
+      ],
+      "legenda": "Sem o 3º argumento, devolve *vazio*."
+    },
+    {
+      "tipo": "tabela",
+      "dur": 6.4,
+      "titulo": "Na prática",
+      "colunas": ["Loja", "Com /", "DIVIDE"],
+      "larguras": [1.1, 1.2, 1.2],
+      "linhas": [
+        ["Centro", "112%", "112%"],
+        ["Norte", "95%", "95%"],
+        ["Sul (meta 0)", "Infinito", "0%"],
+        ["Leste", "87%", "87%"]
+      ],
+      "legenda": "Meta zerada não quebra mais o *visual*."
+    },
+    {
+      "tipo": "lista",
+      "dur": 5.0,
+      "titulo": "Por que usar *DIVIDE*",
+      "intervalo": 0.55,
+      "itens": [
+        {"texto": "Trata divisão por zero sozinho", "ok": true},
+        {"texto": "Dispensa o SE/IF em volta", "ok": true},
+        {"texto": "Deixa a medida mais legível", "ok": true}
+      ]
+    },
+    {
+      "tipo": "cta",
+      "dur": 3.6,
+      "texto": "Salve para sua *próxima medida*",
+      "sub": "Siga @furtunatos: 1 dica de dados por dia"
+    }
+  ],
+  "seo": {
+    "titulo": "DIVIDE no DAX: chega de Infinito no Power BI #shorts",
+    "descricao": "Dividir com a barra / no DAX mostra Infinito ou NaN quando o denominador é zero. A função DIVIDE trata a divisão por zero sozinha e ainda deixa você escolher o resultado alternativo, sem precisar de IF.\n\nMedida do vídeo:\n% Meta = DIVIDE([Vendas], [Meta], 0)\n\nTodo dia uma dica rápida de Excel, Power BI e dados. Siga @furtunatos!\n\n#powerbi #dax #divide #powerbidicas #businessintelligence #dados #shorts",
+    "tags": ["divide dax", "dax", "power bi", "medidas dax", "divisão por zero power bi", "dicas de power bi", "power bi para iniciantes", "funções dax", "business intelligence", "análise de dados", "furtunatos"],
+    "categoria_id": "27",
+    "idioma": "pt-BR"
+  }
+}
