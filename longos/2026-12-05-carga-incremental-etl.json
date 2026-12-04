@@ -1,0 +1,377 @@
+{
+  "id": "2026-12-05-carga-incremental-etl",
+  "data_publicacao": "2026-12-05T11:00:00-03:00",
+  "tema": "Carga incremental em pipelines de dados: marca d'água, MERGE idempotente, exclusões, dados atrasados e CDC",
+  "categoria": "Engenharia de Dados",
+  "titulo_youtube": "Carga Incremental no ETL: marca d'água, MERGE e CDC",
+  "thumbnail_texto": "PARE DE COPIAR *TUDO*",
+  "descricao_youtube": "Seu pipeline copia a tabela inteira do ERP todos os dias e a carga já não cabe na janela da noite? Neste vídeo você aprende a montar uma carga incremental de verdade: quando usar carga completa ou incremental, a anatomia do pipeline (extração filtrada, staging, MERGE e tabela de controle), como escolher a coluna de marca d'água (watermark), o upsert com MERGE idempotente, por que a marca só avança no final, e as armadilhas que quebram o incremental: exclusões físicas, dados atrasados, datas não atualizadas e fuso horário. Fechamos com janela de releitura, CDC (Change Data Capture) e um estudo de caso ilustrativo de antes e depois.\n\nCapítulos:\n{{CAPITULOS}}\n\nCódigo do vídeo (SQL, PostgreSQL 15+ / SQL Server / Snowflake):\nWHERE p.atualizado_em > c.ultima_data AND p.atualizado_em <= NOW() - INTERVAL '5 minutes'\nMERGE INTO dw.fato_pedidos AS d USING stg.pedidos AS s ON d.id = s.id\nWHEN MATCHED THEN UPDATE ... WHEN NOT MATCHED THEN INSERT ...\n\nInscreva-se no @furtunatos para mais conteúdo de dados, BI e IA sem enrolação.\n\n#engenhariadedados #etl #sql #dataengineering #cdc #dados",
+  "tags": [
+    "carga incremental",
+    "etl incremental",
+    "watermark etl",
+    "merge sql",
+    "upsert sql",
+    "change data capture",
+    "cdc debezium",
+    "idempotência pipeline",
+    "pipeline de dados",
+    "data warehouse",
+    "engenharia de dados",
+    "carreira em dados",
+    "furtunatos"
+  ],
+  "capitulos": [
+    {
+      "numero": 1,
+      "titulo_capitulo": "O job que não cabe na noite",
+      "cenas": [
+        {
+          "narracao": "Seis da manhã, o diretor abre o painel de vendas e encontra os números de anteontem. O motivo: a carga noturna copia a tabela de pedidos inteira do ERP, todos os dias, desde o primeiro pedido da história da empresa. Quando eram cem mil linhas, levava dez minutos. Hoje são quarenta milhões, e o job leva quatro horas, quando não estoura a janela e falha no meio. Aí o time inteiro decide o dia olhando para um número velho.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Carga completa todo santo dia",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "Linhas copiadas por dia | 40 mi | quase todas iguais a ontem",
+              "*Duração do job* | 4 h | antes: 10 min",
+              "Linhas que mudaram | ~150 mil | 0,4% do total"
+            ],
+            "destaque_inferior": "Números ilustrativos: o padrão é comum em empresas que crescem"
+          }
+        },
+        {
+          "narracao": "O detalhe cruel é que, dessas quarenta milhões de linhas, só umas cento e cinquenta mil mudaram desde ontem. O resto é copiado só para ser sobrescrito com o mesmo valor. Neste vídeo você vai aprender a montar uma carga incremental de verdade: marca d'água, MERGE idempotente, tratamento de exclusões e de dados atrasados. E vai entender por que isso separa quem faz script de quem projeta pipeline.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "O que você vai dominar hoje",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Carregar só o que *mudou*, com segurança",
+              "Marca d'água de controle",
+              "MERGE idempotente",
+              "Exclusões e dados atrasados",
+              "Visão de engenheiro sênior"
+            ],
+            "destaque_inferior": "Menos dado movido = menos custo, menos falha, dado mais fresco"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo_capitulo": "Completa ou incremental",
+      "cenas": [
+        {
+          "narracao": "Existem duas estratégias básicas. Na carga completa, você apaga o destino e copia tudo de novo. É simples, sempre fica consistente com a origem e funciona muito bem para tabelas pequenas, como cadastro de lojas ou de vendedores. Na carga incremental, você copia apenas as linhas novas ou alteradas desde a última execução. Ela é mais rápida e barata, mas exige controle: você precisa saber exatamente de onde parou.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Carga completa versus incremental",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Critério | Completa | Incremental",
+              "Simplicidade | ✓ Trivial | ✗ Exige controle",
+              "Tempo em tabela grande | ✗ Cresce sempre | ✓ Proporcional à mudança",
+              "Custo na nuvem | ✗ Alto | ✓ Baixo",
+              "Pega exclusões | ✓ Naturalmente | ✗ Precisa tratar",
+              "Ideal para | Dimensões pequenas | Fatos grandes"
+            ],
+            "destaque_inferior": "Não é religião: cada tabela escolhe a estratégia que cabe nela"
+          }
+        },
+        {
+          "narracao": "A arquitetura de uma carga incremental bem feita tem quatro peças. Primeiro, a extração filtrada na origem, que lê só o intervalo novo. Depois, uma tabela de staging, que recebe esse lote cru. Em seguida, o MERGE, que aplica o lote no data warehouse, inserindo o que é novo e atualizando o que mudou. Por fim, uma tabela de controle, que guarda até onde você já carregou. Sem essa última peça, não existe incremental, existe chute.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "Anatomia da carga incremental",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "ERP: origem",
+              "Extração: só o delta",
+              "Staging: lote cru",
+              "MERGE: insere e atualiza",
+              "Data Warehouse: fato",
+              "Controle: marca d'água"
+            ],
+            "destaque_inferior": "A tabela de controle é a memória do pipeline"
+          }
+        },
+        {
+          "narracao": "Uma regra prática ajuda a decidir. Se a tabela é pequena, cabe em poucos segundos e muda inteira com frequência, carga completa resolve e evita bugs. Se ela é grande e cresce todo dia, como pedidos, eventos de site ou movimentações de estoque, ela pede incremental. E se a origem não oferece nenhuma forma de saber o que mudou, você precisa negociar isso com o time do sistema antes de escrever qualquer linha de código.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Regra prática por tabela",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "A estratégia é decidida *tabela por tabela*",
+              "✓ Pequena e volátil: carga completa",
+              "✓ Grande e crescente: incremental",
+              "✗ Origem sem rastro de mudança: negocie antes"
+            ],
+            "destaque_inferior": "Projeto de pipeline começa conversando com o dono da origem"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo_capitulo": "A marca d'água",
+      "cenas": [
+        {
+          "narracao": "O coração da carga incremental é a marca d'água, em inglês watermark. É um valor que diz até onde o pipeline já leu. Normalmente é uma coluna de data de atualização, que o sistema de origem preenche toda vez que a linha é criada ou alterada. Pode ser também um identificador sequencial, mas ele só pega inserções. Se um pedido muda de status, o ID continua o mesmo, e a alteração passa despercebida.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Escolhendo a coluna certa",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "A marca d'água precisa *mudar* sempre que a linha muda",
+              "✓ Data de atualização mantida pelo sistema",
+              "✓ Número de versão da linha",
+              "✗ ID sequencial: perde atualizações",
+              "✗ Data preenchida à mão pelo usuário"
+            ],
+            "destaque_inferior": "Antes de codar, confirme com quem mantém o ERP"
+          }
+        },
+        {
+          "narracao": "Na prática, fica assim. A consulta cruza a tabela de pedidos com a tabela de controle e traz só as linhas com data de atualização maior que a última marca registrada. Repare no limite superior: o agora menos cinco minutos. Ele evita pegar transações que ainda estão sendo gravadas na origem. Esse resultado vai para a staging, e nada no data warehouse é tocado ainda.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Extração filtrada pela marca d'água",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "-- Lê só o que mudou desde a última carga",
+              "SELECT p.id, p.cliente_id, p.valor,",
+              "       p.status, p.atualizado_em",
+              "FROM erp.pedidos AS p",
+              "CROSS JOIN controle_carga AS c",
+              "WHERE c.tabela = 'pedidos'",
+              "  AND p.atualizado_em > c.ultima_data",
+              "  AND p.atualizado_em <= NOW() - INTERVAL '5 minutes';"
+            ],
+            "destaque_inferior": "Um índice em atualizado_em na origem faz toda a diferença"
+          }
+        },
+        {
+          "narracao": "E a tabela de controle é simples de propósito. Uma linha por tabela carregada, com a última marca de data, o horário da última execução bem-sucedida e quantas linhas entraram. Com isso você ganha, de graça, um painel de saúde do pipeline: dá para ver qual tabela está parada há dois dias antes que o diretor perceba.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Tabela controle_carga",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "tabela | ultima_data | ultima_execucao | linhas",
+              "pedidos | 04/12 23:58 | 05/12 00:05 | 152.340",
+              "itens_pedido | 04/12 23:57 | 05/12 00:09 | 401.877",
+              "clientes | 04/12 22:41 | 05/12 00:10 | 3.215"
+            ],
+            "destaque_inferior": "Exemplo ilustrativo: a memória do pipeline também é seu monitor"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo_capitulo": "MERGE idempotente",
+      "cenas": [
+        {
+          "narracao": "Com o lote na staging, entra o MERGE, disponível no SQL Server, no Snowflake, no BigQuery e no PostgreSQL a partir da versão quinze. Ele compara a staging com a tabela fato pela chave. Se o pedido já existe, atualiza valor, status e data. Se não existe, insere. Tudo em um único comando, em uma única transação.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Upsert com MERGE",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "MERGE INTO dw.fato_pedidos AS d",
+              "USING stg.pedidos AS s",
+              "  ON d.id = s.id",
+              "WHEN MATCHED THEN",
+              "  UPDATE SET valor = s.valor,",
+              "             status = s.status,",
+              "             atualizado_em = s.atualizado_em",
+              "WHEN NOT MATCHED THEN",
+              "  INSERT (id, cliente_id, valor, status, atualizado_em)",
+              "  VALUES (s.id, s.cliente_id, s.valor,",
+              "          s.status, s.atualizado_em);"
+            ],
+            "destaque_inferior": "Uma chave única na staging evita linhas duplicadas no MERGE"
+          }
+        },
+        {
+          "narracao": "O grande ganho aqui é a idempotência. Idempotente significa que rodar o mesmo lote duas vezes produz o mesmo resultado que rodar uma vez. Se o job cai no meio e você reexecuta, nada duplica. Compare com um simples INSERT: a segunda execução dobraria o faturamento do dia, e alguém só descobriria na reunião de resultados. Por isso, a marca d'água só avança depois que o MERGE termina com sucesso.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Avança a marca só no final",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "-- Executa só depois do MERGE com sucesso",
+              "UPDATE controle_carga",
+              "SET ultima_data = (",
+              "      SELECT MAX(atualizado_em)",
+              "      FROM stg.pedidos",
+              ")",
+              "WHERE tabela = 'pedidos'",
+              "  AND EXISTS (SELECT 1 FROM stg.pedidos);"
+            ],
+            "destaque_inferior": "Lote vazio não pode zerar a marca: por isso o EXISTS"
+          }
+        },
+        {
+          "narracao": "Três cuidados fecham essa etapa. Garanta uma única linha por chave na staging, porque o MERGE falha ou se comporta mal quando a mesma chave aparece duas vezes no lote. Rode o MERGE e a atualização da marca dentro da mesma transação, quando o banco permitir. E registre cada execução, com início, fim e quantidade de linhas, para conseguir investigar quando algo der errado.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Checklist de idempotência",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Rodar *duas vezes* tem que dar o mesmo resultado",
+              "✓ Uma linha por chave na staging",
+              "✓ MERGE e marca na mesma transação",
+              "✓ Log de cada execução",
+              "✗ INSERT cego no destino"
+            ],
+            "destaque_inferior": "Idempotência não é luxo: é o seguro contra a madrugada"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "titulo_capitulo": "Onde o incremental quebra",
+      "cenas": [
+        {
+          "narracao": "Agora as armadilhas, que é onde mora o trabalho sênior. A primeira são as exclusões. Se alguém apaga um pedido no ERP, a linha simplesmente some, e nenhum filtro por data vai encontrá-la. O número no painel fica inflado para sempre. A segunda são os dados atrasados: uma transação gravada com data antiga, depois que a sua marca já passou. A terceira é a coluna de atualização que nem sempre é atualizada, porque uma rotina interna altera a linha sem mexer na data.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Armadilhas e como se proteger",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Armadilha | Sintoma | Proteção",
+              "Exclusão física | Painel inflado | Exclusão lógica ou CDC",
+              "Dado atrasado | Venda some do dia | Janela de releitura",
+              "Data não atualizada | Status desatualizado | Auditoria ou CDC",
+              "Fuso horário misturado | Buraco de 3 horas | Tudo em UTC"
+            ],
+            "destaque_inferior": "Incremental sem tratar exclusões é um número errado esperando acontecer"
+          }
+        },
+        {
+          "narracao": "Para dados atrasados, a defesa mais simples é a janela de releitura. Em vez de ler a partir da marca exata, você recua, por exemplo, duas horas. É uma mudança de uma linha na consulta de extração. Como o MERGE é idempotente, reler linhas que já estão no destino não causa duplicidade nenhuma: elas apenas são atualizadas com o mesmo valor. Você troca um pouco de leitura extra por muito mais segurança.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Janela de releitura de duas horas",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "SELECT p.id, p.cliente_id, p.valor,",
+              "       p.status, p.atualizado_em",
+              "FROM erp.pedidos AS p",
+              "CROSS JOIN controle_carga AS c",
+              "WHERE c.tabela = 'pedidos'",
+              "  AND p.atualizado_em > c.ultima_data - INTERVAL '2 hours'",
+              "  AND p.atualizado_em <= NOW() - INTERVAL '5 minutes';"
+            ],
+            "destaque_inferior": "Releitura só é segura porque o MERGE é idempotente"
+          }
+        },
+        {
+          "narracao": "Para exclusões e alterações invisíveis, a solução robusta é o CDC, a captura de dados de mudança. Ela lê o log de transações do banco e entrega cada inserção, atualização e exclusão, sem depender de nenhuma coluna de data.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "CDC: lendo o log do banco",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "Banco origem: transações",
+              "Log: insert, update, delete",
+              "CDC: Debezium ou nativo",
+              "Fila: eventos",
+              "Data Warehouse: MERGE com exclusões"
+            ],
+            "destaque_inferior": "Idempotência é o que torna a janela de releitura segura"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "titulo_capitulo": "Antes e depois",
+      "cenas": [
+        {
+          "narracao": "Vamos a um estudo de caso ilustrativo, baseado no cenário do começo. A empresa trocou a carga completa da tabela de pedidos por uma incremental com marca d'água, janela de releitura de duas horas e MERGE. As dimensões pequenas continuaram em carga completa, porque não valia a complexidade. Veja o que mudou nos indicadores do pipeline.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Pedidos: completa versus incremental",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "*Duração da carga* | 6 min | antes: 4 h",
+              "Linhas lidas por execução | 180 mil | antes: 40 mi",
+              "Custo mensal de computação | -85% | estimativa",
+              "Atualizações do painel | 24 por dia | antes: 1 por dia"
+            ],
+            "destaque_inferior": "Cenário ilustrativo: os números variam com volume e ferramenta"
+          }
+        },
+        {
+          "narracao": "O ganho mais importante nem aparece na duração. Como cada execução leva minutos, a carga passou de uma vez por noite para uma vez por hora. O comercial começou a acompanhar a meta ao longo do dia, e não no dia seguinte. E a empresa manteve uma carga completa semanal no domingo, como rede de segurança, para reconciliar exclusões que escaparam. Incremental no dia a dia, completa de vez em quando para conferir.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "O que realmente mudou",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Dado *fresco* virou decisão no mesmo dia",
+              "✓ Carga de hora em hora",
+              "✓ Falha reprocessa em minutos",
+              "✓ Completa semanal para reconciliar",
+              "✗ Nada de recarregar quarenta milhões por noite"
+            ],
+            "destaque_inferior": "Velocidade de carga vira velocidade de decisão"
+          }
+        },
+        {
+          "narracao": "Para não perder a confiança no número, o time passou a monitorar três indicadores. A diferença de contagem entre origem e destino, que precisa ficar perto de zero. O atraso da marca d'água, que mostra há quanto tempo cada tabela não avança. E o volume de cada lote, porque um lote zerado num dia útil quase sempre significa problema na origem.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Monitoramento que evita surpresa",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "*Diferença origem x destino* | 0,01% | alerta acima de 0,1%",
+              "Atraso da marca d'água | 52 min | alerta acima de 3 h",
+              "Linhas no último lote | 6.420 | alerta se zerar em dia útil"
+            ],
+            "destaque_inferior": "Valores ilustrativos: defina limites com o negócio"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "titulo_capitulo": "Júnior vs. sênior",
+      "cenas": [
+        {
+          "narracao": "Resumindo o que separa os níveis. O júnior copia tudo porque funciona, até o dia em que não funciona mais. O pleno filtra por data e esquece exclusões. O sênior escolhe a estratégia por tabela, garante idempotência, trata dados atrasados, monitora contagens entre origem e destino e consegue explicar o custo de cada decisão para o negócio. Ele pensa no pipeline como produto: confiável, observável e barato de operar.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Como cada nível resolve a carga",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Decisão | Júnior | Sênior",
+              "Estratégia | Copia tudo | Escolhe por tabela",
+              "Reexecução | Duplica dados | ✓ Idempotente",
+              "Exclusões | ✗ Ignora | ✓ CDC ou lógica",
+              "Qualidade | Confia | ✓ Reconcilia contagens"
+            ],
+            "destaque_inferior": "Pipeline bom é aquele que você pode rodar duas vezes sem medo"
+          }
+        },
+        {
+          "narracao": "Seu próximo passo: pegue a maior tabela do seu pipeline e responda três perguntas. Qual é a marca d'água? O que acontece se o job rodar duas vezes? E como você descobre uma exclusão? Agora, a provocação: se a sua origem não tem nenhuma coluna de data confiável e você não pode ativar CDC, como faria a carga incremental? Deixe sua estratégia nos comentários.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Provocação para os comentários",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Sem data confiável e sem CDC: como você faria o *incremental*?"
+            ],
+            "destaque_inferior": "Conta nos comentários: hash da linha? Particionamento? Outra ideia?"
+          }
+        }
+      ]
+    }
+  ]
+}
