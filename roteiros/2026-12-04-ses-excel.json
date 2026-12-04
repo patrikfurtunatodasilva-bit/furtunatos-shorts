@@ -1,0 +1,104 @@
+{
+  "id": "2026-12-04-ses-excel",
+  "data_publicacao": "2026-12-04T20:00:00-03:00",
+  "tema": "Trocar SE aninhado pela função SES",
+  "formato": "erro-comum",
+  "tag": "Excel",
+  "cenas": [
+    {
+      "tipo": "hook",
+      "dur": 3.3,
+      "tag": "ERRO COMUM NO EXCEL",
+      "texto": "Pare de empilhar *SE dentro de SE*",
+      "tamanho": 92,
+      "sub": "Existe um jeito bem mais limpo."
+    },
+    {
+      "tipo": "lista",
+      "dur": 5.4,
+      "titulo": "O problema do *SE aninhado*",
+      "intervalo": 0.55,
+      "itens": [
+        {
+          "texto": "Parênteses demais no final",
+          "ok": false
+        },
+        {
+          "texto": "Difícil de ler e revisar",
+          "ok": false
+        },
+        {
+          "texto": "Fácil errar a ordem",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "tipo": "formula",
+      "dur": 8.0,
+      "titulo": "Use a função *SES*",
+      "formula": "=SES(B2>=90;\"A\";B2>=70;\"B\";VERDADEIRO;\"C\")",
+      "tamanho": 38,
+      "explica": [
+        [
+          "B2>=90;\"A\"",
+          "1º teste e seu resultado"
+        ],
+        [
+          "B2>=70;\"B\"",
+          "2º teste, só se o 1º falhar"
+        ],
+        [
+          "VERDADEIRO;\"C\"",
+          "o \"senão\" para o resto"
+        ]
+      ],
+      "legenda": "Disponível no Excel 2019 e no *365*."
+    },
+    {
+      "tipo": "lista",
+      "dur": 5.4,
+      "titulo": "Por que *SES* é melhor",
+      "intervalo": 0.55,
+      "itens": [
+        {
+          "texto": "Pares de teste e resultado",
+          "ok": true
+        },
+        {
+          "texto": "Só um parêntese no final",
+          "ok": true
+        },
+        {
+          "texto": "Lê de cima para baixo",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "tipo": "cta",
+      "dur": 3.6,
+      "texto": "Mande para quem ama *SE aninhado*",
+      "sub": "Siga @furtunatos: 1 dica de dados por dia"
+    }
+  ],
+  "seo": {
+    "titulo": "SES no Excel: pare de usar SE dentro de SE #shorts",
+    "descricao": "SE aninhado deixa a fórmula cheia de parênteses e difícil de revisar. A função SES testa as condições em ordem e devolve o resultado da primeira verdadeira. Use VERDADEIRO no último teste como \"senão\". Disponível no Excel 2019 e Microsoft 365.\n\nFórmula do vídeo:\n=SES(B2>=90;\"A\";B2>=70;\"B\";VERDADEIRO;\"C\")\n\nTodo dia uma dica rápida de Excel, Power BI e dados. Siga @furtunatos!\n\n#excel #funcaoses #exceldicas #planilhas #dados #shorts",
+    "tags": [
+      "função ses excel",
+      "ses excel",
+      "se aninhado excel",
+      "função se excel",
+      "fórmulas excel",
+      "dicas de excel",
+      "excel para iniciantes",
+      "excel 365",
+      "planilhas",
+      "análise de dados",
+      "furtunatos"
+    ],
+    "categoria_id": "27",
+    "idioma": "pt-BR"
+  }
+}
