@@ -1,0 +1,122 @@
+{
+  "id": "2026-12-05-destaque-grafico",
+  "data_publicacao": "2026-12-05T20:00:00-03:00",
+  "tema": "Destacar uma barra para o gráfico contar a história",
+  "formato": "antes-depois",
+  "tag": "Dashboard",
+  "cenas": [
+    {
+      "tipo": "hook",
+      "dur": 3.5,
+      "tag": "ANTES E DEPOIS",
+      "texto": "Seu gráfico não diz *nada*",
+      "sub": "Uma cor resolve isso."
+    },
+    {
+      "tipo": "grafico",
+      "dur": 6.0,
+      "titulo": "Antes: tudo da *mesma cor*",
+      "barras": [
+        {
+          "rotulo": "Sul",
+          "valor": 410
+        },
+        {
+          "rotulo": "Norte",
+          "valor": 120
+        },
+        {
+          "rotulo": "Sudeste",
+          "valor": 980
+        },
+        {
+          "rotulo": "Nordeste",
+          "valor": 260
+        },
+        {
+          "rotulo": "C-Oeste",
+          "valor": 190
+        }
+      ],
+      "prefixo": "R$ ",
+      "sufixo": " mil",
+      "legenda": "Onde o olho deveria ir primeiro?"
+    },
+    {
+      "tipo": "grafico",
+      "dur": 6.0,
+      "titulo": "Depois: ordem + *destaque*",
+      "barras": [
+        {
+          "rotulo": "Sudeste",
+          "valor": 980
+        },
+        {
+          "rotulo": "Sul",
+          "valor": 410
+        },
+        {
+          "rotulo": "Nordeste",
+          "valor": 260
+        },
+        {
+          "rotulo": "C-Oeste",
+          "valor": 190
+        },
+        {
+          "rotulo": "Norte",
+          "valor": 120
+        }
+      ],
+      "prefixo": "R$ ",
+      "sufixo": " mil",
+      "destaque": 0,
+      "legenda": "Sudeste vende mais que o *dobro* do Sul."
+    },
+    {
+      "tipo": "lista",
+      "dur": 6.2,
+      "titulo": "O que *mudou*",
+      "intervalo": 0.55,
+      "itens": [
+        {
+          "texto": "Barras em ordem decrescente",
+          "ok": true
+        },
+        {
+          "texto": "Uma cor forte, o resto cinza",
+          "ok": true
+        },
+        {
+          "texto": "Legenda com a conclusão",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "tipo": "cta",
+      "dur": 3.8,
+      "texto": "Use *cor* para contar a história",
+      "sub": "Siga @furtunatos: 1 dica de dados por dia"
+    }
+  ],
+  "seo": {
+    "titulo": "Gráfico que conta história: destaque uma barra #shorts",
+    "descricao": "Gráfico com todas as barras da mesma cor obriga o leitor a procurar a mensagem. Ordene as barras do maior para o menor, pinte só a mais importante com uma cor forte, deixe o resto em cinza e escreva a conclusão no título. Funciona no Excel, no Power BI e em qualquer dashboard.\n\nTodo dia uma dica rápida de Excel, Power BI e dados. Siga @furtunatos!\n\n#dashboard #visualizacaodedados #powerbi #excel #storytelling #dados #shorts",
+    "tags": [
+      "destaque em gráfico",
+      "storytelling com dados",
+      "gráfico de barras",
+      "visualização de dados",
+      "dashboard",
+      "como fazer dashboard",
+      "gráfico power bi",
+      "gráfico excel",
+      "data visualization",
+      "análise de dados",
+      "furtunatos"
+    ],
+    "categoria_id": "27",
+    "idioma": "pt-BR"
+  }
+}
