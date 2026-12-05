@@ -1,0 +1,384 @@
+{
+  "id": "2026-12-06-text-to-sql-ia",
+  "data_publicacao": "2026-12-06T11:00:00-03:00",
+  "tema": "Text-to-SQL com IA: por que o LLM erra as métricas da empresa e como corrigir com camada semântica, contexto, travas de segurança e avaliação",
+  "categoria": "IA",
+  "titulo_youtube": "Text-to-SQL com IA: por que o LLM erra suas métricas",
+  "thumbnail_texto": "IA ERROU O *FATURAMENTO*",
+  "descricao_youtube": "Você ligou um LLM no banco de dados para responder perguntas de negócio e ele devolveu um faturamento que não bate com o financeiro? Neste vídeo você entende como funciona o Text-to-SQL (pergunta em linguagem natural virando consulta SQL), por que o modelo sabe SQL mas não conhece as regras da sua empresa, os erros clássicos (métrica ambígua, JOIN que multiplica linhas, filtro de status esquecido, período errado) e como corrigir de verdade: camada semântica com views documentadas, contexto e exemplos no prompt, travas de segurança (usuário somente leitura, lista de tabelas permitidas, LIMIT e timeout) e um conjunto de perguntas de ouro para medir a taxa de acerto. Fechamos com um estudo de caso ilustrativo de antes e depois.\n\nCapítulos:\n{{CAPITULOS}}\n\nCódigo do vídeo (PostgreSQL + Python com sqlglot):\nCREATE VIEW semantica.vendas_liquidas AS SELECT ... WHERE p.status NOT IN ('CANCELADO', 'DEVOLVIDO');\nCOMMENT ON VIEW semantica.vendas_liquidas IS 'Receita líquida por item. Use para faturamento.';\narvore = sqlglot.parse_one(sql, read=\"postgres\")\n\nInscreva-se no @furtunatos para mais conteúdo de dados, BI e IA sem enrolação.\n\n#ia #texttosql #llm #sql #inteligenciaartificial #dados",
+  "tags": [
+    "text to sql",
+    "text-to-sql llm",
+    "ia para sql",
+    "llm banco de dados",
+    "camada semântica",
+    "semantic layer",
+    "chatgpt sql",
+    "sqlglot",
+    "ia generativa dados",
+    "inteligência artificial",
+    "análise de dados",
+    "carreira em dados",
+    "furtunatos"
+  ],
+  "capitulos": [
+    {
+      "numero": 1,
+      "titulo_capitulo": "A IA errou o faturamento",
+      "cenas": [
+        {
+          "narracao": "Reunião de diretoria. Alguém digita no novo assistente de dados: qual foi o faturamento de novembro? Em cinco segundos vem a resposta: doze vírgula quatro milhões. Bonito, rápido, confiante. Só que o financeiro fecha o mês em nove vírgula oito milhões. A diferença não é arredondamento, são dois vírgula seis milhões de reais. E a pior parte: ninguém percebeu na hora, porque a resposta veio com a mesma segurança de sempre.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Mesma pergunta, dois números",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "*Assistente de IA* | R$ 12,4 mi | em 5 segundos",
+              "Fechamento financeiro | R$ 9,8 mi | número oficial",
+              "Diferença | R$ 2,6 mi | +27% acima"
+            ],
+            "destaque_inferior": "Números ilustrativos: o padrão é real em projetos de IA com dados"
+          }
+        },
+        {
+          "narracao": "O modelo não alucinou do nada. Ele escreveu uma consulta SQL que roda, só que somou pedidos cancelados e multiplicou linhas num JOIN. Neste vídeo você vai entender como funciona o Text-to-SQL, por que ele erra métricas de negócio e como corrigir de verdade: camada semântica, contexto, travas de segurança e avaliação. É isso que separa uma demonstração bonita de um produto confiável.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "O que você vai dominar hoje",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "IA que responde com o *número oficial*",
+              "Como o Text-to-SQL funciona",
+              "Os erros clássicos do modelo",
+              "Camada semântica e contexto",
+              "Travas de segurança e avaliação"
+            ],
+            "destaque_inferior": "SQL que roda não é SQL que está certo"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo_capitulo": "Como o Text-to-SQL funciona",
+      "cenas": [
+        {
+          "narracao": "Text-to-SQL é transformar uma pergunta em linguagem natural numa consulta ao banco. O fluxo tem seis etapas. O usuário pergunta. O sistema monta um contexto com o esquema das tabelas. O modelo de linguagem gera o SQL. Uma camada valida a consulta antes de executar. O banco roda. E o modelo transforma o resultado numa resposta em texto. Quase todo erro grave nasce na segunda etapa: o contexto.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "O fluxo de um Text-to-SQL",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "Pergunta: linguagem natural",
+              "Contexto: esquema e regras",
+              "LLM: gera o SQL",
+              "Validação: antes de rodar",
+              "Banco: executa",
+              "Resposta: texto e tabela"
+            ],
+            "destaque_inferior": "O modelo só é tão bom quanto o contexto que recebe"
+          }
+        },
+        {
+          "narracao": "Pense no modelo como um analista brilhante no primeiro dia de empresa. Ele domina SQL, conhece JOIN, GROUP BY e funções de janela. Mas não sabe que faturamento, aqui, exclui cancelamentos e devoluções. Não sabe que o status sete significa pedido estornado. Não sabe que o ano fiscal começa em abril. Nada disso está no nome das colunas. Está na cabeça do time de dados, ou numa planilha esquecida que só uma pessoa sabe abrir.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "O que o LLM sabe e ignora",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Conhecimento | O LLM sabe? | Onde está",
+              "Sintaxe SQL | ✓ Sim | Treinamento",
+              "Nomes das colunas | ✓ Se você enviar | Esquema",
+              "Regra de faturamento | ✗ Não | Time de dados",
+              "Código de status | ✗ Não | Sistema de origem",
+              "Calendário fiscal | ✗ Não | Financeiro"
+            ],
+            "destaque_inferior": "Regra de negócio não se adivinha: precisa estar escrita"
+          }
+        },
+        {
+          "narracao": "Por isso a pergunta certa não é qual modelo é mais inteligente. Trocar de modelo melhora a sintaxe, mas não ensina a regra da sua empresa. A pergunta certa é: que informação o modelo precisa receber para acertar? E aqui entra uma notícia boa para quem trabalha com dados. Esse trabalho é modelagem, documentação e governança. Exatamente o que um bom analista de BI já sabe fazer.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Onde está o problema de verdade",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "O gargalo é *contexto*, não inteligência do modelo"
+            ],
+            "destaque_inferior": "Modelagem e documentação viraram habilidade de IA"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo_capitulo": "Os erros clássicos",
+      "cenas": [
+        {
+          "narracao": "Olha a consulta que o assistente gerou. Ela parece correta e roda sem erro. Mas soma o valor total do pedido depois de juntar com a tabela de itens. Um pedido com cinco itens aparece cinco vezes, e o valor dele é somado cinco vezes. Além disso, não existe nenhum filtro de status, então pedidos cancelados entram na conta. Dois erros silenciosos numa consulta de seis linhas.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "O SQL que a IA gerou",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "-- Roda sem erro, mas o número está errado",
+              "SELECT SUM(p.valor_total) AS faturamento",
+              "FROM pedidos p",
+              "JOIN itens_pedido i ON i.pedido_id = p.id",
+              "WHERE p.data_pedido >= DATE '2026-11-01'",
+              "  AND p.data_pedido <  DATE '2026-12-01';",
+              "",
+              "-- 1 pedido com 5 itens = valor somado 5 vezes",
+              "-- Cancelados e devolvidos entram na conta"
+            ],
+            "destaque_inferior": "JOIN de um para muitos multiplica o valor do lado um"
+          }
+        },
+        {
+          "narracao": "Esses erros se repetem em quase todo projeto. Métrica ambígua: faturamento bruto, líquido ou faturado? JOIN que multiplica linhas, como acabamos de ver. Filtro esquecido, como status, empresa do grupo ou registros de teste. E período errado, quando o modelo usa a data do pedido em vez da data de faturamento. Nenhum deles gera mensagem de erro. Todos geram um número plausível e falso.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Quatro erros silenciosos do modelo",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Erro | Exemplo | Efeito",
+              "Métrica ambígua | Bruto ou líquido? | ✗ Número diferente",
+              "JOIN que multiplica | Pedido x itens | ✗ Valor inflado",
+              "Filtro esquecido | Status cancelado | ✗ Valor inflado",
+              "Período errado | Data do pedido | ✗ Mês deslocado"
+            ],
+            "destaque_inferior": "O perigo não é o erro que quebra, é o que parece certo"
+          }
+        },
+        {
+          "narracao": "Agora a versão correta. A receita sai da tabela de itens: quantidade vezes preço unitário, menos o desconto. Assim cada linha é contada uma vez só, mesmo depois do JOIN. E o filtro de status remove cancelados e devolvidos. Repare que corrigir exigiu conhecer duas regras de negócio. O modelo não tinha como saber disso sozinho. A pergunta é: como entregar essas regras para ele sempre, e não só quando alguém lembra?",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "A versão com regra de negócio",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "SELECT SUM(i.quantidade * i.preco_unitario",
+              "           - i.desconto) AS receita_liquida",
+              "FROM pedidos p",
+              "JOIN itens_pedido i ON i.pedido_id = p.id",
+              "WHERE p.status NOT IN ('CANCELADO', 'DEVOLVIDO')",
+              "  AND p.data_pedido >= DATE '2026-11-01'",
+              "  AND p.data_pedido <  DATE '2026-12-01';"
+            ],
+            "destaque_inferior": "Some na granularidade certa e filtre o que não é venda"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo_capitulo": "Camada semântica primeiro",
+      "cenas": [
+        {
+          "narracao": "A solução mais robusta é não deixar o modelo montar regra de negócio do zero. Você cria uma camada semântica: tabelas brutas ficam escondidas, e o modelo só enxerga views limpas, com nomes claros e métricas já calculadas. Acima disso, um dicionário de métricas explica cada indicador em português. O modelo deixa de inventar a fórmula do faturamento e passa a apenas escolher a view certa e filtrar.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "Camadas entre o banco e a IA",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "Tabelas brutas: ERP e sistemas",
+              "Views semânticas: regras aplicadas",
+              "Dicionário: métricas explicadas",
+              "LLM: só consulta views"
+            ],
+            "destaque_inferior": "A regra mora no banco, não no prompt de cada pergunta"
+          }
+        },
+        {
+          "narracao": "Na prática, é uma view como esta. Ela já calcula a receita líquida por item e já remove cancelados e devolvidos. Logo abaixo, o comentário na view explica para que ela serve. Esse comentário vai junto no contexto do modelo. Quando alguém pergunta o faturamento, o modelo só precisa somar receita líquida e filtrar o mês. A chance de errar despenca, porque a parte difícil já foi decidida.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Uma view semântica documentada",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "CREATE VIEW semantica.vendas_liquidas AS",
+              "SELECT p.data_pedido,",
+              "       p.loja_id,",
+              "       i.produto_id,",
+              "       i.quantidade * i.preco_unitario - i.desconto",
+              "         AS receita_liquida",
+              "FROM pedidos p",
+              "JOIN itens_pedido i ON i.pedido_id = p.id",
+              "WHERE p.status NOT IN ('CANCELADO', 'DEVOLVIDO');",
+              "",
+              "COMMENT ON VIEW semantica.vendas_liquidas IS",
+              "  'Receita líquida por item. Use para faturamento.';"
+            ],
+            "destaque_inferior": "Comentários no banco viram contexto para o modelo"
+          }
+        },
+        {
+          "narracao": "Tem um bônus enorme aqui. A mesma view que alimenta a IA alimenta o Power BI, o relatório do financeiro e a planilha do comercial. Todo mundo passa a usar a mesma definição de faturamento. Se você já montou um modelo estrela bem feito, está mais perto de uma IA confiável do que imagina. A camada semântica não é custo extra do projeto de IA. É dívida de governança sendo paga.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Uma definição para todos",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "A mesma view serve *IA e BI*",
+              "✓ Power BI usa a mesma regra",
+              "✓ Financeiro bate com o painel",
+              "✓ IA responde o número oficial",
+              "✓ Uma versão só de faturamento"
+            ],
+            "destaque_inferior": "Governança de dados é o pré-requisito da IA confiável"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "titulo_capitulo": "Contexto e travas",
+      "cenas": [
+        {
+          "narracao": "Com a camada semântica pronta, o prompt fica mais simples. Ele leva três coisas. O esquema das views, com os comentários. Um glossário curto, por exemplo: cliente ativo é quem comprou nos últimos noventa dias. E alguns exemplos de pergunta com o SQL correto, que mostram ao modelo o padrão esperado de consulta. Poucos exemplos bem escolhidos ensinam mais do que páginas de instrução genérica.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "O que vai no contexto",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Contexto *enxuto e específico* vence prompt gigante",
+              "Esquema das views com comentários",
+              "Glossário de termos do negócio",
+              "Exemplos de pergunta e SQL correto"
+            ],
+            "destaque_inferior": "Exemplos reais da empresa valem mais que instrução genérica"
+          }
+        },
+        {
+          "narracao": "Mesmo com bom contexto, nunca execute o SQL do modelo direto. Passe por uma validação em código. Este exemplo em Python usa a biblioteca sqlglot para ler a consulta como uma árvore. Ele recusa qualquer coisa que não seja SELECT, recusa tabelas fora da lista permitida e adiciona um LIMIT quando a consulta não tem. Assim, um pedido malicioso ou um erro do modelo não vira um DELETE em produção.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Validando o SQL antes de rodar",
+            "linguagem_ou_subtipo": "python",
+            "conteudo_visual": [
+              "import sqlglot",
+              "from sqlglot import exp",
+              "PERMITIDAS = {\"vendas_liquidas\", \"dim_loja\", \"dim_produto\"}",
+              "",
+              "def validar_sql(sql: str) -> str:",
+              "    arvore = sqlglot.parse_one(sql, read=\"postgres\")",
+              "    if not isinstance(arvore, exp.Select):",
+              "        raise ValueError(\"Só consultas SELECT\")",
+              "    tabelas = {t.name for t in arvore.find_all(exp.Table)}",
+              "    if not tabelas <= PERMITIDAS:",
+              "        raise ValueError(f\"Fora da lista: {tabelas - PERMITIDAS}\")",
+              "    if not arvore.args.get(\"limit\"):",
+              "        arvore = arvore.limit(1000)",
+              "    return arvore.sql(dialect=\"postgres\")"
+            ],
+            "destaque_inferior": "O modelo sugere, o código decide o que pode rodar"
+          }
+        },
+        {
+          "narracao": "A validação em código é uma camada. Segurança de verdade tem várias. No banco, a IA usa um usuário somente leitura, com acesso apenas ao esquema semântico. A consulta tem tempo limite, para não travar o servidor. Dados sensíveis, como CPF e salário, ficam fora das views. E toda pergunta, com o SQL gerado, fica registrada em log para auditoria. Se algo der errado, você sabe exatamente o que foi perguntado e o que rodou.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Travas de segurança em camadas",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Trava | Onde | Protege contra",
+              "Usuário só leitura | Banco | ✓ DELETE e UPDATE",
+              "Lista de tabelas | Código | ✓ Acesso indevido",
+              "LIMIT e timeout | Código e banco | ✓ Servidor travado",
+              "Dados sensíveis fora | Views | ✓ Vazamento de CPF",
+              "Log de perguntas | Aplicação | ✓ Falta de auditoria"
+            ],
+            "destaque_inferior": "Nunca confie em uma trava só, principalmente no prompt"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "titulo_capitulo": "Estudo de caso ilustrativo",
+      "cenas": [
+        {
+          "narracao": "Vamos a um caso ilustrativo, de uma varejista com cerca de trezentas tabelas. Antes, o assistente lia as tabelas brutas direto, e acertava cinquenta e oito por cento das perguntas. Depois da camada semântica com doze views, glossário e exemplos, o acerto subiu para noventa e um por cento. E o tempo médio de resposta caiu, porque o modelo passou a receber um contexto menor e mais focado.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Antes e depois da camada semântica",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "*Taxa de acerto* | 91% | antes: 58%",
+              "Tabelas no contexto | 12 | antes: 300",
+              "Tempo de resposta | 4 s | antes: 11 s",
+              "Consultas bloqueadas | 100% | sem SELECT"
+            ],
+            "destaque_inferior": "Números ilustrativos: o ganho vem do contexto, não do modelo"
+          }
+        },
+        {
+          "narracao": "Repare como medimos acerto. Não foi impressão da diretoria. O time montou um conjunto de cento e vinte perguntas de ouro, cada uma com a resposta oficial validada pelo financeiro. A cada mudança no prompt, na view ou no modelo, o conjunto roda inteiro e compara os números. Se a taxa cair, a mudança não sobe. É teste de regressão, igual ao de qualquer software sério.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "Avaliação com perguntas de ouro",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "Perguntas de ouro: 120 casos",
+              "Resposta oficial: validada",
+              "Rodada automática: a cada mudança",
+              "Comparação: número a número",
+              "Decisão: sobe ou não sobe"
+            ],
+            "destaque_inferior": "Sem conjunto de avaliação, você não sabe se a IA melhorou"
+          }
+        },
+        {
+          "narracao": "O acerto também varia muito por tipo de pergunta. Contagens simples quase sempre acertam. Rankings e comparações entre períodos ficam um pouco atrás. E perguntas abertas, como por que as vendas caíram, continuam difíceis, porque exigem análise, não só consulta. Saber isso muda o desenho do produto: o assistente pode avisar quando a pergunta está fora do que ele responde bem.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Taxa de acerto por tipo",
+            "linguagem_ou_subtipo": "barras",
+            "conteudo_visual": [
+              "Contagem simples | 98",
+              "Soma por período | 95",
+              "*Ranking* | 90",
+              "Comparação de períodos | 86",
+              "Pergunta aberta | 61"
+            ],
+            "destaque_inferior": "Em %, ilustrativo: pergunta de causa ainda pede um analista"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "titulo_capitulo": "Júnior, sênior e o desafio",
+      "cenas": [
+        {
+          "narracao": "Resumindo a diferença de maturidade. O júnior liga o modelo direto no banco de produção, testa três perguntas e celebra. O sênior começa pela definição das métricas, expõe só views documentadas, valida o SQL em código, usa usuário somente leitura e mede o acerto com perguntas de ouro antes de liberar para a diretoria. A IA não substitui o profissional de dados. Ela amplifica quem já tem modelo e governança.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Text-to-SQL: júnior versus sênior",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Decisão | Júnior | Sênior",
+              "Acesso do modelo | ✗ Tabelas brutas | ✓ Views semânticas",
+              "Métricas | ✗ O modelo inventa | ✓ Definidas e documentadas",
+              "Segurança | ✗ Confia no prompt | ✓ Travas em camadas",
+              "Qualidade | ✗ Três testes | ✓ Perguntas de ouro"
+            ],
+            "destaque_inferior": "IA amplifica o que você já tem: bom modelo ou bagunça"
+          }
+        },
+        {
+          "narracao": "Agora o desafio para os comentários. Pense na métrica mais importante da sua empresa. Se três pessoas diferentes escrevessem o SQL dela hoje, sairia o mesmo número? Se a resposta é não, sua IA também vai errar. Conta aqui embaixo qual métrica você colocaria primeiro na camada semântica, e se inscreve no canal para o próximo vídeo.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Desafio para os comentários",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Três pessoas escrevendo o SQL da sua *métrica principal* chegariam ao mesmo número?"
+            ],
+            "destaque_inferior": "Comente qual métrica entraria primeiro na sua camada semântica"
+          }
+        }
+      ]
+    }
+  ]
+}
