@@ -1,0 +1,99 @@
+{
+  "id": "2026-12-06-atalhos-excel",
+  "data_publicacao": "2026-12-06T20:00:00-03:00",
+  "tema": "3 atalhos de teclado do Excel que poupam cliques todo dia",
+  "formato": "atalho",
+  "tag": "Excel",
+  "cenas": [
+    {
+      "tipo": "hook",
+      "dur": 3.5,
+      "tag": "ATALHOS DO EXCEL",
+      "texto": "Largue o *mouse* por 30 segundos",
+      "tamanho": 92,
+      "sub": "3 atalhos que você vai usar hoje."
+    },
+    {
+      "tipo": "lista",
+      "dur": 7.5,
+      "titulo": "Decore *estes três*",
+      "intervalo": 0.6,
+      "itens": [
+        {
+          "texto": "*Alt + =* soma a coluna acima",
+          "ok": true
+        },
+        {
+          "texto": "*Ctrl + ;* insere a data de hoje",
+          "ok": true
+        },
+        {
+          "texto": "*Ctrl + Shift + L* liga o filtro",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "tipo": "formula",
+      "dur": 6.5,
+      "titulo": "O que o *Alt + =* escreve",
+      "formula": "=SOMA(B2:B9)",
+      "explica": [
+        [
+          "SOMA",
+          "função criada sozinha"
+        ],
+        [
+          "B2:B9",
+          "intervalo acima, detectado"
+        ]
+      ],
+      "legenda": "Clique na célula *abaixo* dos números antes."
+    },
+    {
+      "tipo": "lista",
+      "dur": 6.5,
+      "titulo": "Por que *valem a pena*",
+      "intervalo": 0.55,
+      "itens": [
+        {
+          "texto": "Alt + = já monta a SOMA",
+          "ok": true
+        },
+        {
+          "texto": "Ctrl + ; grava data fixa",
+          "ok": true
+        },
+        {
+          "texto": "Repita Ctrl + Shift + L para tirar",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "tipo": "cta",
+      "dur": 4.0,
+      "texto": "Teste *agora* na sua planilha",
+      "sub": "Siga @furtunatos: 1 dica de dados por dia"
+    }
+  ],
+  "seo": {
+    "titulo": "Atalhos do Excel: 3 que poupam cliques todo dia #shorts",
+    "descricao": "Três atalhos de teclado do Excel para usar hoje: Alt + = cria a AutoSoma da coluna, Ctrl + ; insere a data de hoje como valor fixo (não muda amanhã, ao contrário de =HOJE()) e Ctrl + Shift + L liga e desliga o filtro da tabela.\n\nTodo dia uma dica rápida de Excel, Power BI e dados. Siga @furtunatos!\n\n#excel #atalhosexcel #dicasexcel #planilha #produtividade #dados #shorts",
+    "tags": [
+      "atalhos do excel",
+      "alt igual excel autosoma",
+      "ctrl ponto e vírgula data",
+      "ctrl shift l filtro",
+      "atalhos de teclado excel",
+      "dicas de excel",
+      "excel para iniciantes",
+      "produtividade excel",
+      "planilha",
+      "excel",
+      "furtunatos"
+    ],
+    "categoria_id": "27",
+    "idioma": "pt-BR"
+  }
+}
