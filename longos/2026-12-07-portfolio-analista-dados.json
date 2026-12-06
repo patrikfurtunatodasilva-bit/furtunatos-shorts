@@ -1,0 +1,384 @@
+{
+  "id": "2026-12-07-portfolio-analista-dados",
+  "data_publicacao": "2026-12-07T11:00:00-03:00",
+  "tema": "Portfólio de analista de dados que gera entrevista: escolher um problema de negócio, mostrar código de qualidade, transformar análise em decisão e apresentar no README e no LinkedIn",
+  "categoria": "Carreira em Dados",
+  "titulo_youtube": "Portfólio de Analista de Dados que gera entrevista",
+  "thumbnail_texto": "PORTFÓLIO QUE *CONTRATA*",
+  "descricao_youtube": "Seu portfólio de dados tem Titanic, Iris e um dashboard de vendas igual ao de todo mundo? Neste vídeo você entende por que o recrutador passa poucos segundos em cada projeto, os erros que fazem um portfólio parecer tutorial copiado e como montar um projeto que gera entrevista: começar por uma pergunta de negócio, escolher dados com problema real, escrever SQL e Python que mostram senioridade (coortes de retenção e checagem de qualidade), transformar a análise em recomendação com número, e apresentar tudo num README que se lê em um minuto. Fechamos com um estudo de caso ilustrativo de antes e depois e as decisões que separam júnior de sênior na hora de se apresentar.\n\nCapítulos:\n{{CAPITULOS}}\n\nCódigo do vídeo (PostgreSQL + Python com pandas):\nWITH primeira AS (SELECT cliente_id, DATE_TRUNC('month', MIN(data_pedido)) AS coorte FROM pedidos GROUP BY cliente_id) ...\ndf[\"pedido_id\"].duplicated().sum()\n\nInscreva-se no @furtunatos para mais conteúdo de dados, BI e IA sem enrolação.\n\n#carreiraemdados #portfolio #analistadedados #sql #powerbi #dados",
+  "tags": [
+    "portfólio analista de dados",
+    "portfolio de dados",
+    "projeto de portfólio dados",
+    "primeiro emprego em dados",
+    "como conseguir vaga de analista de dados",
+    "github para analista de dados",
+    "readme portfólio",
+    "análise de coorte sql",
+    "storytelling com dados",
+    "analista de dados júnior",
+    "carreira em dados",
+    "business intelligence",
+    "furtunatos"
+  ],
+  "capitulos": [
+    {
+      "numero": 1,
+      "titulo_capitulo": "O portfólio que ninguém abre",
+      "cenas": [
+        {
+          "narracao": "Uma vaga de analista de dados júnior recebe trezentos currículos. O recrutador abre uns quarenta portfólios e passa, em média, poucos segundos em cada um. O que ele encontra? Titanic, Iris, um dashboard de vendas de supermercado e um curso concluído. O mesmo portfólio, repetido trinta vezes. Nesse cenário, ter portfólio não é diferencial nenhum. O que diferencia é o projeto que parece trabalho de verdade. E esse projeto está ao alcance de qualquer pessoa disposta a pensar como empresa.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "A peneira de uma vaga júnior",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "Currículos recebidos | 300 | uma vaga",
+              "Portfólios abertos | 40 | o resto nem chega",
+              "*Tempo por projeto* | ~10 s | primeira olhada",
+              "Projetos repetidos | 30 | Titanic e cia."
+            ],
+            "destaque_inferior": "Números ilustrativos: o padrão aparece em quase toda vaga júnior"
+          }
+        },
+        {
+          "narracao": "Neste vídeo você vai montar um projeto de portfólio que gera entrevista. Vamos ver por que o portfólio comum falha, como escolher um problema de negócio, que tipo de código mostra senioridade, como transformar análise em decisão e como apresentar tudo para quem só tem um minuto. No fim, um estudo de caso ilustrativo de antes e depois. Tudo com exemplos de código que você pode adaptar hoje mesmo.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "O que você vai dominar hoje",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Um projeto que *gera entrevista*",
+              "Por que o portfólio comum falha",
+              "Escolher o problema certo",
+              "Código que mostra senioridade",
+              "Da análise à decisão",
+              "Apresentação em um minuto"
+            ],
+            "destaque_inferior": "Portfólio não é vitrine de ferramenta: é prova de raciocínio"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo_capitulo": "Por que o portfólio falha",
+      "cenas": [
+        {
+          "narracao": "Pense no que o gestor precisa descobrir quando lê seu projeto. Ele não quer saber se você sabe fazer um gráfico de pizza. Ele quer saber se, numa segunda-feira de manhã, você consegue receber uma pergunta vaga da diretoria e devolver uma resposta confiável. O portfólio de tutorial responde a primeira pergunta. O portfólio de negócio responde a segunda, que é a que paga o seu salário.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Tutorial versus projeto de negócio",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Aspecto | Tutorial | Negócio",
+              "Ponto de partida | ✗ Um dataset famoso | ✓ Uma pergunta real",
+              "Dados | ✗ Já limpos | ✓ Com problemas tratados",
+              "Entrega | ✗ Gráficos soltos | ✓ Recomendação com número",
+              "Mostra | ✗ A ferramenta | ✓ O seu raciocínio"
+            ],
+            "destaque_inferior": "O gestor contrata quem resolve problema, não quem usa ferramenta"
+          }
+        },
+        {
+          "narracao": "Os erros mais comuns se repetem. Primeiro, o dashboard com vinte visuais e nenhuma conclusão. Segundo, o notebook de quinhentas células sem explicação. Terceiro, dados que já vieram perfeitos, então você nunca mostrou que sabe limpar. Quarto, o projeto que lista ferramentas no título, como Python, SQL e Power BI, mas não diz que problema resolveu. E quinto, o repositório sem README nenhum. Cada um desses erros, sozinho, já basta para o recrutador fechar a aba.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Os cinco erros que eliminam",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Sinais de projeto que ninguém lê",
+              "✗ Vinte visuais e zero conclusão",
+              "✗ Notebook gigante sem explicação",
+              "✗ Dados que já vieram perfeitos",
+              "✗ Título que só lista ferramentas",
+              "✗ Repositório sem README"
+            ],
+            "destaque_inferior": "Cada erro esconde exatamente o que o gestor queria ver"
+          }
+        },
+        {
+          "narracao": "Repare que nenhum desses erros é falta de técnica. São falhas de comunicação e de foco. Por isso, um único projeto bem feito vale mais do que dez projetos de curso. É melhor ter um trabalho profundo, com começo, meio e fim, do que um GitHub cheio de exercícios. Quantidade mostra esforço. Profundidade mostra que você pensa como alguém da área. E profundidade é o que rende assunto na entrevista técnica.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Profundidade vence quantidade",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Um projeto profundo vale mais que *dez exercícios*"
+            ],
+            "destaque_inferior": "Comece com um projeto completo antes de abrir o segundo"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo_capitulo": "Escolha o problema certo",
+      "cenas": [
+        {
+          "narracao": "Todo bom projeto segue o mesmo fluxo de uma empresa. Começa com uma pergunta de negócio, por exemplo: por que os clientes param de comprar depois do segundo mês? Depois vêm os dados, a limpeza, a análise e, no fim, uma decisão. Se você não consegue escrever a decisão esperada numa frase antes de começar, o projeto ainda não tem foco. Foco é o que transforma um exercício em projeto de portfólio de verdade.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "O fluxo de um projeto real",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "Pergunta: por que o cliente some?",
+              "Dados: pedidos e clientes",
+              "Limpeza: problemas tratados",
+              "Análise: coortes e segmentos",
+              "Decisão: o que a empresa faz"
+            ],
+            "destaque_inferior": "Escreva a pergunta e a decisão antes de abrir qualquer ferramenta"
+          }
+        },
+        {
+          "narracao": "Na escolha dos dados, fuja do óbvio. Procure bases públicas com cara de empresa: o e-commerce brasileiro da Olist no Kaggle, dados abertos de governo, microdados do IBGE. Prefira dados com mais de uma tabela, com datas, com valores nulos e duplicados. Parece contraditório, mas dado bagunçado é ótimo para portfólio, porque deixa você mostrar o trabalho que ninguém vê. E documente cada decisão de limpeza que você tomou, com o motivo.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Critérios para escolher os dados",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Dado bom para portfólio tem *cara de empresa*",
+              "✓ Mais de uma tabela para relacionar",
+              "✓ Coluna de data para ver tendência",
+              "✓ Nulos e duplicados para tratar",
+              "✓ Contexto brasileiro ou do seu setor",
+              "✗ Dataset que todo mundo já usou"
+            ],
+            "destaque_inferior": "Exemplos: Olist no Kaggle, dados abertos de governo, IBGE"
+          }
+        },
+        {
+          "narracao": "Uma dica que funciona muito bem: escolha um tema do setor onde você quer trabalhar. Quer vaga em varejo? Analise retenção de clientes. Saúde? Tempo de espera e ocupação. Financeiro? Inadimplência por perfil. Logística? Atraso de entrega por região. Na entrevista, você deixa de ser alguém que fez um curso e vira alguém que já estudou o problema da empresa. E você ainda aprende o vocabulário do setor antes da primeira conversa.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Tema certo para cada setor",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Setor | Pergunta de negócio | Métrica central",
+              "Varejo | Por que o cliente some? | Retenção por coorte",
+              "Saúde | Onde está o gargalo? | Tempo de espera",
+              "Financeiro | Quem deixa de pagar? | Taxa de inadimplência",
+              "Logística | Onde a entrega atrasa? | Prazo cumprido"
+            ],
+            "destaque_inferior": "O tema certo transforma a entrevista numa conversa de negócio"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo_capitulo": "Código que mostra senioridade",
+      "cenas": [
+        {
+          "narracao": "Agora o código. No projeto de retenção, um SQL que mostra maturidade é a análise de coorte. Primeiro uma CTE encontra o mês da primeira compra de cada cliente. Depois outra CTE marca em quais meses cada cliente voltou a comprar. No final, contamos clientes ativos por coorte e por mês. Leitura em etapas, nomes claros e nada de subconsulta aninhada em cinco níveis. Quem lê entende cada etapa sem precisar perguntar nada para você.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Análise de coorte em SQL",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "WITH primeira AS (",
+              "  SELECT cliente_id, DATE_TRUNC('month', MIN(data_pedido)) AS coorte",
+              "  FROM pedidos GROUP BY cliente_id",
+              "),",
+              "atividade AS (",
+              "  SELECT DISTINCT p.cliente_id, pr.coorte,",
+              "         DATE_TRUNC('month', p.data_pedido) AS mes",
+              "  FROM pedidos p",
+              "  JOIN primeira pr ON pr.cliente_id = p.cliente_id",
+              ")",
+              "SELECT coorte, mes, COUNT(*) AS clientes_ativos",
+              "FROM atividade",
+              "GROUP BY coorte, mes",
+              "ORDER BY coorte, mes;"
+            ],
+            "destaque_inferior": "CTEs com nomes claros mostram que você escreve para outras pessoas"
+          }
+        },
+        {
+          "narracao": "O segundo bloco é o que quase ninguém mostra: a checagem de qualidade. Antes de qualquer gráfico, conte as linhas, procure pedidos duplicados, valores negativos, clientes nulos e confira o período dos dados. Em Python com pandas são poucas linhas. Esse cuidado é exatamente o que o gestor quer ver, porque é ele que evita um número errado na reunião de diretoria. Coloque o resultado dessa checagem no README, com o que você decidiu fazer.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Checagem de qualidade com pandas",
+            "linguagem_ou_subtipo": "python",
+            "conteudo_visual": [
+              "import pandas as pd",
+              "",
+              "df = pd.read_csv(\"pedidos.csv\", parse_dates=[\"data_pedido\"])",
+              "",
+              "checagens = {",
+              "    \"linhas\": len(df),",
+              "    \"duplicados\": int(df[\"pedido_id\"].duplicated().sum()),",
+              "    \"valor_negativo\": int((df[\"valor\"] < 0).sum()),",
+              "    \"cliente_nulo\": int(df[\"cliente_id\"].isna().sum()),",
+              "    \"inicio\": df[\"data_pedido\"].min().date(),",
+              "    \"fim\": df[\"data_pedido\"].max().date(),",
+              "}",
+              "for nome, valor in checagens.items():",
+              "    print(f\"{nome}: {valor}\")"
+            ],
+            "destaque_inferior": "Mostrar que você desconfia do dado vale mais que um gráfico bonito"
+          }
+        },
+        {
+          "narracao": "E organize o repositório como um projeto de trabalho. Uma pasta para dados brutos, outra para consultas SQL, outra para notebooks numerados na ordem de execução, um arquivo de dependências e o README na raiz. Quem abre entende o caminho em segundos. Isso parece detalhe, mas comunica algo forte: essa pessoa já pensa em quem vai manter o projeto depois dela. E escreva mensagens de commit que expliquem o que mudou.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "Estrutura de repositório profissional",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "README: a história em 1 minuto",
+              "dados: brutos e tratados",
+              "sql: consultas da análise",
+              "notebooks: 01, 02, 03",
+              "requirements: dependências"
+            ],
+            "destaque_inferior": "Organização é a primeira prova de que você trabalha em equipe"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "titulo_capitulo": "Da análise à decisão",
+      "cenas": [
+        {
+          "narracao": "Aqui está o salto que separa você dos outros candidatos. O resultado da coorte não é a tabela, é a conclusão. Por exemplo: a retenção despenca do primeiro para o segundo mês, de cem para vinte e oito por cento, e depois estabiliza. Então o problema não é o cliente antigo, é a segunda compra. Um único gráfico, com a barra crítica destacada, conta essa história.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Retenção por mês desde a compra",
+            "linguagem_ou_subtipo": "barras",
+            "conteudo_visual": [
+              "Mês 0 | 100",
+              "*Mês 1* | 28",
+              "Mês 2 | 22",
+              "Mês 3 | 19",
+              "Mês 4 | 18",
+              "Mês 5 | 17"
+            ],
+            "destaque_inferior": "Em %, ilustrativo: a queda está na segunda compra"
+          }
+        },
+        {
+          "narracao": "Depois do insight, vem a recomendação com número. Em vez de dizer que a empresa deveria melhorar a retenção, escreva algo como: um cupom de segunda compra enviado no vigésimo dia pode levar a retenção do mês um de vinte e oito para trinta e três por cento. Deixe claro que é uma estimativa e mostre a premissa. Gestor gosta de quem assume posição com responsabilidade.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Do insight à recomendação",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Toda análise termina numa *ação com número*",
+              "O que aconteceu: queda no mês um",
+              "Por que importa: receita recorrente perdida",
+              "O que fazer: cupom no vigésimo dia",
+              "Quanto pode render: de 28% para 33%"
+            ],
+            "destaque_inferior": "Estimativa ilustrativa: sempre mostre a premissa do cálculo"
+          }
+        },
+        {
+          "narracao": "E se você usar Power BI, mantenha a mesma lógica. Uma página só, com no máximo quatro indicadores, um gráfico principal com destaque de cor e um título que já é a conclusão. Em vez de retenção por coorte, escreva: setenta e dois por cento dos clientes não fazem a segunda compra. O título conclusivo faz o recrutador entender o projeto sem clicar em nada. Lembre que o destaque de cor guia o olhar para o ponto certo.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Dashboard de portfólio que funciona",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Elemento | Evite | Prefira",
+              "Páginas | ✗ Oito abas | ✓ Uma página",
+              "Indicadores | ✗ Doze cartões | ✓ Até quatro",
+              "Cores | ✗ Arco-íris | ✓ Cinza e um destaque",
+              "Título | ✗ Retenção por coorte | ✓ 72% não voltam"
+            ],
+            "destaque_inferior": "Título conclusivo: a pessoa entende antes de interagir"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "titulo_capitulo": "Estudo de caso ilustrativo",
+      "cenas": [
+        {
+          "narracao": "Vamos a um caso ilustrativo. A Camila, em transição de carreira, mandou cento e vinte candidaturas com um portfólio de quatro projetos de curso e recebeu duas respostas. Ela trocou tudo por um único projeto de retenção no varejo, com SQL, checagem de qualidade e recomendação. Na rodada seguinte, com oitenta candidaturas, recebeu nove respostas e cinco entrevistas. Os números são ilustrativos, mas o padrão aparece o tempo todo.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Antes e depois do projeto novo",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "Candidaturas | 80 | antes: 120",
+              "*Respostas* | 9 | antes: 2",
+              "Entrevistas | 5 | antes: 1",
+              "Projetos no portfólio | 1 | antes: 4"
+            ],
+            "destaque_inferior": "Caso ilustrativo: menos projetos, muito mais conversa"
+          }
+        },
+        {
+          "narracao": "O que mudou não foi só o projeto, foi a apresentação. O README passou a abrir com o problema e a recomendação em três linhas. O link do projeto foi para o topo do currículo. No LinkedIn, ela publicou um post curto com o gráfico principal e a conclusão. E, nas entrevistas, contou o projeto como uma história de negócio, não como uma lista de ferramentas.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "Onde o projeto aparece",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "README: problema e recomendação",
+              "Currículo: link no topo",
+              "LinkedIn: post com gráfico",
+              "Entrevista: história de negócio"
+            ],
+            "destaque_inferior": "Um projeto bom e invisível não gera entrevista nenhuma"
+          }
+        },
+        {
+          "narracao": "Na entrevista, use uma estrutura simples para contar o projeto em dois minutos. Contexto: qual era o problema. Pergunta: o que você quis responder. Método: dados, limpeza e análise, com um obstáculo que você superou. Resultado: o insight e a recomendação com número. E aprendizado: o que faria diferente. Essa última parte mostra maturidade e costuma puxar a conversa técnica. Pratique até soar natural, não decorado.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Roteiro para contar o projeto",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Conte o projeto em *dois minutos*",
+              "Contexto: qual era o problema",
+              "Pergunta: o que você quis responder",
+              "Método: um obstáculo superado",
+              "Resultado: insight e número",
+              "Aprendizado: o que faria diferente"
+            ],
+            "destaque_inferior": "Ensaie em voz alta: dois minutos passam muito rápido"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "titulo_capitulo": "Júnior versus sênior",
+      "cenas": [
+        {
+          "narracao": "Resumindo as decisões que fazem você parecer mais experiente do que é. O júnior começa pela ferramenta, o sênior começa pela pergunta. O júnior esconde a limpeza, o sênior mostra como desconfiou do dado. O júnior entrega gráficos, o sênior entrega uma recomendação com número. E o júnior espera ser encontrado, enquanto o sênior coloca o projeto onde o recrutador olha. Nenhuma dessas decisões exige anos de experiência, só intenção.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Portfólio: júnior versus sênior",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Decisão | Júnior | Sênior",
+              "Ponto de partida | ✗ A ferramenta | ✓ A pergunta",
+              "Qualidade do dado | ✗ Escondida | ✓ Documentada",
+              "Entrega | ✗ Gráficos soltos | ✓ Recomendação",
+              "Visibilidade | ✗ Espera ser achado | ✓ Projeto no topo"
+            ],
+            "destaque_inferior": "Senioridade aparece nas escolhas, não no número de projetos"
+          }
+        },
+        {
+          "narracao": "Agora o desafio. Abra o seu projeto principal e responda numa frase: que decisão a empresa tomaria depois de ler a sua análise? Se você não consegue responder, já sabe o que melhorar esta semana. Escreva nos comentários o tema do seu próximo projeto de portfólio, e eu respondo com uma pergunta de negócio para você começar. Vamos construir esses portfólios juntos.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Desafio para os comentários",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Que *decisão* a empresa tomaria depois de ler a sua análise?"
+            ],
+            "destaque_inferior": "Comente o tema do seu próximo projeto de portfólio"
+          }
+        }
+      ]
+    }
+  ]
+}
