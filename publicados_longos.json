@@ -14,5 +14,21 @@
     "duracao_s": 522,
     "thumbnail": true,
     "publicacao": "2026-12-04T14:00:00Z"
+  },
+  "2026-12-06-text-to-sql-ia": {
+    "video_id": "YC13x8G9EWc",
+    "url": "https://youtu.be/YC13x8G9EWc",
+    "titulo": "Text-to-SQL com IA: por que o LLM erra suas métricas",
+    "duracao_s": 554,
+    "thumbnail": true,
+    "publicacao": "2026-12-07T06:13:58Z"
+  },
+  "2026-12-07-portfolio-analista-dados": {
+    "video_id": "JDzkPcqqHs0",
+    "url": "https://youtu.be/JDzkPcqqHs0",
+    "titulo": "Portfólio de Analista de Dados que gera entrevista",
+    "duracao_s": 568,
+    "thumbnail": true,
+    "publicacao": "2026-12-07T14:00:00Z"
   }
 }
