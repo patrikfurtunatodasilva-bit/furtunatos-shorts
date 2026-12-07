@@ -1,0 +1,363 @@
+{
+  "id": "2026-12-08-data-storytelling-power-bi",
+  "data_publicacao": "2026-12-08T11:00:00-03:00",
+  "tema": "Data storytelling no Power BI: como transformar um dashboard que ninguém usa em um painel que gera decisão",
+  "categoria": "BI",
+  "titulo_youtube": "Data Storytelling no Power BI: dashboards que decidem",
+  "thumbnail_texto": "NINGUÉM USA SEU *DASHBOARD*",
+  "descricao_youtube": "Seu dashboard tem dezenas de visuais e quase ninguém usa? Na maioria das vezes o problema não é o dado nem o Power BI, e sim a forma de contar a história. Neste vídeo você aprende data storytelling aplicado ao Power BI: painel exploratório vs. explicativo, como partir da pergunta de negócio, qual gráfico usar para cada pergunta, cor condicional e título dinâmico com DAX (SWITCH, SELECTEDVALUE, DIVIDE e FORMAT), layout em Z por hierarquia, tooltip de página e um estudo de caso ilustrativo de antes e depois.\n\nCapítulos:\n{{CAPITULOS}}\n\nCódigo do vídeo:\nCor Faturamento =\nVAR Realizado = [Faturamento]\nVAR Meta = [Meta Faturamento]\nRETURN\n    SWITCH ( TRUE (), ISBLANK ( Meta ), \"#9AA0A6\", Realizado < Meta, \"#E5484D\", \"#9AA0A6\" )\n\nTitulo Vendas =\nVAR Regiao = SELECTEDVALUE ( dLoja[Regiao], \"Todas as regiões\" )\nVAR Desvio = DIVIDE ( [Faturamento] - [Meta Faturamento], [Meta Faturamento] )\nRETURN\n    Regiao & \": \" & FORMAT ( Desvio, \"+0.0%;-0.0%\" ) & \" vs. meta\"\n\nInscreva-se no @furtunatos para mais conteúdo de dados, BI e IA sem enrolação.\n\n#powerbi #datastorytelling #dashboard #dax #businessintelligence #dados",
+  "tags": [
+    "data storytelling",
+    "data storytelling power bi",
+    "dashboard power bi",
+    "formatação condicional dax",
+    "título dinâmico power bi",
+    "visualização de dados",
+    "power bi",
+    "dax",
+    "design de dashboard",
+    "business intelligence",
+    "dados",
+    "carreira em dados",
+    "furtunatos"
+  ],
+  "capitulos": [
+    {
+      "numero": 1,
+      "titulo_capitulo": "O dashboard que ninguém usa",
+      "cenas": [
+        {
+          "narracao": "Fim do trimestre. O time de BI entrega um painel com quarenta visuais, doze filtros e três páginas de tabela. Duas semanas depois, o log de uso mostra a verdade: quase ninguém abre. A diretoria continua pedindo a planilha por e-mail. O problema não é o dado, que está certo, nem o Power BI, que está rápido. O problema é que o painel mostra tudo e não diz nada. E painel que não gera decisão é custo, não é produto: horas de desenvolvimento, licenças e atualização diária para algo que ninguém consulta.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "O sintoma: painel bonito, ninguém usa",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "Visuais na página | 40 | 12 filtros",
+              "*Usuários ativos* | 3 de 25 | após 2 semanas",
+              "Pedidos de planilha | 9 | no mesmo mês"
+            ],
+            "destaque_inferior": "Números ilustrativos: dado certo não garante decisão"
+          }
+        },
+        {
+          "narracao": "Neste vídeo você vai aprender data storytelling aplicado ao Power BI. Vamos começar pela pergunta de negócio, escolher o gráfico certo, usar cor e título com DAX para apontar o que importa, organizar o layout por hierarquia e ver um caso ilustrativo de antes e depois. No final, o que separa quem monta gráfico de quem entrega decisão. E não é talento artístico: é método, e método qualquer analista consegue aprender e aplicar já no próximo relatório.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "O que você vai dominar hoje",
+            "linguagem_ou_subtipo": "roteiro",
+            "conteudo_visual": [
+              "Data storytelling: do dado à decisão",
+              "Pergunta antes do gráfico",
+              "O gráfico certo para cada pergunta",
+              "Cor e título dinâmicos com DAX",
+              "Layout por hierarquia",
+              "Antes e depois ilustrativo"
+            ],
+            "destaque_inferior": "Storytelling é o que transforma relatório em decisão"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo_capitulo": "Pergunta antes do gráfico",
+      "cenas": [
+        {
+          "narracao": "Existem dois tipos de painel, e confundir os dois é o erro mais comum. O painel exploratório serve ao analista: muitos filtros, muitas quebras, liberdade para investigar. O painel explicativo serve a quem decide: poucas métricas, uma mensagem clara e uma ação esperada. A diretoria quase sempre precisa do segundo, mas recebe o primeiro, porque é mais fácil colocar tudo na tela do que escolher. Escolher dá trabalho e exige entender o negócio.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Exploratório versus explicativo",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Critério | Exploratório | Explicativo",
+              "Para quem | Analista | Gestor",
+              "Filtros | Muitos | Poucos",
+              "Mensagem | O usuário descobre | Já vem na tela",
+              "Objetivo | Investigar | Decidir"
+            ],
+            "destaque_inferior": "Gestor não quer investigar: quer saber o que fazer"
+          }
+        },
+        {
+          "narracao": "Por isso, todo painel explicativo começa por uma pergunta de negócio, não por um visual. Por exemplo: quais regiões estão abaixo da meta neste mês? Dessa pergunta sai a métrica, que é o faturamento contra a meta. Da métrica sai o visual, um gráfico de barras ordenado. E do visual sai a ação: o gerente regional liga para as lojas que estão atrasadas. Se você não consegue escrever essa ação, o visual não deveria existir.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "Da pergunta à ação",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "Pergunta: quem está abaixo?",
+              "Métrica: real vs. meta",
+              "Visual: barras ordenadas",
+              "Ação: ligar para lojas"
+            ],
+            "destaque_inferior": "Visual sem ação esperada é decoração"
+          }
+        },
+        {
+          "narracao": "Um teste simples antes de publicar: cubra a tela e peça para alguém dizer, em cinco segundos, qual é a mensagem principal. Se a pessoa não souber, o painel ainda não está pronto. Esse teste custa zero, leva um minuto e evita semanas de retrabalho, porque mostra o problema antes que ele chegue à diretoria e vire mais um painel esquecido.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "O teste dos cinco segundos",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Qual é a mensagem principal em cinco segundos?"
+            ],
+            "destaque_inferior": "Se ninguém responde, o painel não está pronto"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo_capitulo": "O gráfico certo",
+      "cenas": [
+        {
+          "narracao": "Escolher o gráfico é responder à pergunta certa. Para comparar categorias, use barras horizontais, ordenadas do maior para o menor. Para mostrar evolução no tempo, use linha. Para mostrar composição, prefira barras empilhadas a pizza, porque o olho humano compara comprimento muito melhor do que ângulo. E para um número isolado com meta, um cartão de KPI resolve melhor do que um velocímetro que ocupa meia tela.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Cada pergunta, um gráfico",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Pergunta | Use | Evite",
+              "Comparar categorias | ✓ Barras ordenadas | ✗ Pizza",
+              "Evolução no tempo | ✓ Linha | ✗ Barras 3D",
+              "Composição | ✓ Barras empilhadas | ✗ Rosca com 9 fatias",
+              "Número vs. meta | ✓ Cartão de KPI | ✗ Velocímetro"
+            ],
+            "destaque_inferior": "O olho compara comprimento melhor que ângulo"
+          }
+        },
+        {
+          "narracao": "Veja a diferença na prática com dados ilustrativos de faturamento por região. Ordenado do maior para o menor, o gráfico já conta metade da história: o Sudeste lidera com folga e o Norte fica bem atrás. Agora, se a pergunta é quem está abaixo da meta, a ordem sozinha não basta. Você ainda teria que comparar cada barra com a meta de cabeça. É aqui que entra a cor, que é o assunto do próximo capítulo.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Faturamento por região (R$ mil)",
+            "linguagem_ou_subtipo": "barras",
+            "conteudo_visual": [
+              "Sudeste | 980",
+              "Sul | 410",
+              "Nordeste | 260",
+              "Centro-Oeste | 190",
+              "*Norte* | 120"
+            ],
+            "destaque_inferior": "Valores ilustrativos: ordenar já revela o ranking"
+          }
+        },
+        {
+          "narracao": "Uma regra que vale para qualquer gráfico: remova o que não ajuda a ler. Linhas de grade pesadas, bordas, sombras, legendas repetidas e eixos duplicados roubam atenção da mensagem. Menos tinta na tela significa mais foco no número. Sempre que puder, coloque o rótulo direto na barra e apague o eixo. O leitor encontra o valor sem precisar cruzar a tela com os olhos.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Menos tinta, mais mensagem",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Corte o que não ajuda a ler",
+              "✗ Linhas de grade pesadas",
+              "✗ Bordas e sombras",
+              "✗ Legenda repetida",
+              "✓ Rótulo direto no dado"
+            ],
+            "destaque_inferior": "Cada elemento na tela precisa justificar a presença"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo_capitulo": "Cor e título com DAX",
+      "cenas": [
+        {
+          "narracao": "Cor é a ferramenta mais poderosa e mais mal usada do dashboard. A regra é simples: cinza para o contexto, uma única cor forte para o que exige atenção. No Power BI, você faz isso com uma medida DAX que devolve o código da cor, e aplica na formatação condicional da barra, usando a opção valor do campo. Assim, a região abaixo da meta fica vermelha sozinha, todo mês, sem ninguém pintar à mão.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Medida de cor condicional",
+            "linguagem_ou_subtipo": "dax",
+            "conteudo_visual": [
+              "Cor Faturamento =",
+              "VAR Realizado = [Faturamento]",
+              "VAR Meta = [Meta Faturamento]",
+              "RETURN",
+              "    SWITCH (",
+              "        TRUE (),",
+              "        ISBLANK ( Meta ), \"#9AA0A6\",",
+              "        Realizado < Meta, \"#E5484D\",",
+              "        \"#9AA0A6\"",
+              "    )"
+            ],
+            "destaque_inferior": "Cinza para o contexto, uma cor forte para a exceção"
+          }
+        },
+        {
+          "narracao": "O segundo truque é o título dinâmico. Em vez de escrever faturamento por região, o título já entrega a conclusão. A função SELECTEDVALUE pega a região filtrada, DIVIDE calcula o desvio contra a meta sem erro de divisão por zero, e FORMAT transforma o resultado em percentual com sinal. Você liga essa medida ao título do visual pela formatação condicional, e o título muda a cada filtro.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Título que entrega a conclusão",
+            "linguagem_ou_subtipo": "dax",
+            "conteudo_visual": [
+              "Titulo Vendas =",
+              "VAR Regiao =",
+              "    SELECTEDVALUE ( dLoja[Regiao], \"Todas as regiões\" )",
+              "VAR Desvio =",
+              "    DIVIDE (",
+              "        [Faturamento] - [Meta Faturamento],",
+              "        [Meta Faturamento]",
+              "    )",
+              "RETURN",
+              "    Regiao & \": \" & FORMAT ( Desvio, \"+0.0%;-0.0%\" ) & \" vs. meta\""
+            ],
+            "destaque_inferior": "O título deve dizer a conclusão, não o nome do gráfico"
+          }
+        },
+        {
+          "narracao": "Repare no impacto. O gestor não precisa interpretar nada: lê Norte, menos dezoito por cento contra a meta, e já sabe onde agir. Isso é storytelling: o dado chega com a frase pronta. E como tudo é medida, nada quebra quando chega um mês novo. A atualização agendada roda, a cor muda, o título muda, e o painel continua contando a história certa sem manutenção manual.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Antes e depois do título",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "O título já entrega a resposta",
+              "✗ Faturamento por região",
+              "✓ Norte: -18,0% vs. meta"
+            ],
+            "destaque_inferior": "Exemplo ilustrativo de título gerado pela medida"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "titulo_capitulo": "Layout por hierarquia",
+      "cenas": [
+        {
+          "narracao": "Agora, a página inteira. As pessoas leem a tela em formato de Z: começam no canto superior esquerdo, atravessam para a direita e descem. Então use essa ordem a seu favor. No topo, os cartões de KPI com a resposta principal. No meio, a tendência que explica como chegamos até aqui. Embaixo, o detalhe para quem quiser investigar. Do resumo para o detalhe, nunca o contrário.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "A leitura em Z",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "Topo: KPIs principais",
+              "Meio: tendência no tempo",
+              "Base: detalhe e tabela",
+              "Outra página: exploração"
+            ],
+            "destaque_inferior": "Do resumo para o detalhe, nunca o contrário"
+          }
+        },
+        {
+          "narracao": "Alguns erros aparecem em quase todo projeto. Tabela gigante na primeira dobra da tela, quando ela deveria estar no fim. Filtros espalhados por toda parte, em vez de um painel lateral único. Cores diferentes para a mesma métrica em páginas diferentes. E números sem contexto, sem meta e sem comparação com o período anterior, que não dizem se o resultado é bom ou ruim.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Erros comuns e correções",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Erro | Correção",
+              "✗ Tabela no topo | ✓ Tabela no fim da página",
+              "✗ Filtros espalhados | ✓ Painel de filtros único",
+              "✗ Cor muda por página | ✓ Paleta fixa por métrica",
+              "✗ Número sem contexto | ✓ Meta e período anterior"
+            ],
+            "destaque_inferior": "Número sem comparação não é informação"
+          }
+        },
+        {
+          "narracao": "Por fim, a dica que mais muda a experiência: crie uma tooltip de página. Em vez de colocar mais um visual na tela, o detalhe aparece só quando o usuário passa o mouse. A página fica limpa e a profundidade continua disponível. Para análises mais longas, use drill-through para uma página de detalhe, e botões com indicadores para navegar. Quem decide vê o resumo, quem investiga encontra o caminho.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Profundidade sem poluição",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Detalhe sob demanda, não na tela inteira",
+              "Tooltip de página",
+              "Drill-through para a análise",
+              "Indicadores e botões de navegação"
+            ],
+            "destaque_inferior": "Esconda o detalhe, não a informação"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "titulo_capitulo": "Estudo de caso ilustrativo",
+      "cenas": [
+        {
+          "narracao": "Vamos a um cenário ilustrativo, típico de uma rede de varejo. O painel comercial tinha três páginas e quarenta visuais. O time aplicou exatamente o que vimos: uma pergunta por página, barras ordenadas, cor só para lojas abaixo da meta e título dinâmico. O número de visuais caiu para nove, o tempo de carga caiu junto, e o uso semanal subiu bastante porque os gerentes passaram a encontrar a resposta sem pedir ajuda.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Antes e depois (ilustrativo)",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "Visuais na página | 9 | antes: 40",
+              "*Usuários semanais* | 21 | antes: 3",
+              "Tempo de carga | 2,1 s | antes: 9 s",
+              "Pedidos de planilha | 1 | antes: 9"
+            ],
+            "destaque_inferior": "Números ilustrativos: menos visuais, mais decisão"
+          }
+        },
+        {
+          "narracao": "O processo que eles seguiram é replicável em qualquer empresa. Primeiro, entrevistar quem usa o painel e anotar as perguntas reais. Depois, definir a métrica e a meta de cada pergunta. Em seguida, prototipar no papel antes de abrir o Power BI. Publicar a versão enxuta e, por fim, acompanhar o uso pelo relatório de métricas do workspace para cortar o que ninguém olha.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "Processo de redesenho",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "Entrevistar: perguntas reais",
+              "Definir: métrica e meta",
+              "Prototipar: papel",
+              "Publicar: versão enxuta",
+              "Medir: métricas de uso"
+            ],
+            "destaque_inferior": "Painel é produto: precisa de usuário e de métrica de uso"
+          }
+        },
+        {
+          "narracao": "O detalhe mais importante: o dado não mudou. O modelo, as tabelas e as medidas de faturamento eram os mesmos. O que mudou foi a forma de contar. Esse é o tipo de entrega que faz a liderança perceber o valor do time de dados. E repare que nenhuma etapa exigiu ferramenta nova ou licença extra. Exigiu tempo para conversar com o usuário e coragem para cortar.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "O dado não mudou",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Mesmo dado, outra história: a decisão acontece"
+            ],
+            "destaque_inferior": "Valor percebido depende de como você comunica"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "titulo_capitulo": "Júnior versus sênior",
+      "cenas": [
+        {
+          "narracao": "Então, o que separa o júnior do sênior em dashboards? O júnior pergunta quais gráficos colocar. O sênior pergunta qual decisão o painel precisa apoiar. O júnior mostra tudo para não esquecer nada. O sênior escolhe, e assume a responsabilidade pelo corte. O júnior entrega e esquece. O sênior mede o uso e itera. Essa mudança de postura vale mais do que qualquer visual personalizado. E é exatamente ela que aparece nas entrevistas, quando alguém pergunta como você decidiu o que mostrar.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Júnior versus sênior",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Decisão | Júnior | Sênior",
+              "Ponto de partida | Gráficos | Decisão de negócio",
+              "Conteúdo | Mostra tudo | Escolhe e corta",
+              "Cor | Decorativa | Aponta a exceção",
+              "Depois da entrega | Esquece | Mede o uso e itera"
+            ],
+            "destaque_inferior": "Sênior assume a responsabilidade pelo que corta"
+          }
+        },
+        {
+          "narracao": "Agora é sua vez. Abra o painel que você mais usa no trabalho e faça o teste dos cinco segundos. Escreva a pergunta de negócio de cada página. Se alguma página não tiver pergunta, ela é candidata a sair. Depois me conta nos comentários: quantos visuais você conseguiria cortar sem perder nenhuma decisão? Se este vídeo ajudou, se inscreva no Furtunatos para mais conteúdo de dados sem enrolação.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Desafio para hoje",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Quantos visuais você cortaria sem perder nenhuma decisão?"
+            ],
+            "destaque_inferior": "Responda nos comentários com o seu número"
+          }
+        }
+      ]
+    }
+  ]
+}
