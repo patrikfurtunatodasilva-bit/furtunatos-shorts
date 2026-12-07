@@ -1,0 +1,78 @@
+{
+  "id": "2026-12-07-medida-coluna",
+  "data_publicacao": "2026-12-07T20:00:00-03:00",
+  "tema": "Medida ou coluna calculada no Power BI: quando usar cada uma",
+  "formato": "mito-verdade",
+  "tag": "Power BI",
+  "cenas": [
+    {
+      "tipo": "hook",
+      "dur": 3.5,
+      "tag": "MITO OU VERDADE",
+      "texto": "Medida ou *coluna calculada?*",
+      "tamanho": 92,
+      "sub": "Escolher errado deixa o total errado."
+    },
+    {
+      "tipo": "lista",
+      "dur": 7.5,
+      "titulo": "*Mito* ou verdade?",
+      "intervalo": 0.7,
+      "itens": [
+        {"texto": "Coluna calculada muda com o filtro", "ok": false},
+        {"texto": "Medida recalcula a cada filtro", "ok": true},
+        {"texto": "Coluna calculada ocupa memória", "ok": true},
+        {"texto": "Para totais, use coluna calculada", "ok": false}
+      ]
+    },
+    {
+      "tipo": "formula",
+      "dur": 7.0,
+      "titulo": "Total certo é *medida*",
+      "formula": "Total Vendas = SUM(Vendas[Valor])",
+      "tamanho": 40,
+      "explica": [
+        ["SUM", "soma só o que o filtro deixa"],
+        ["Vendas[Valor]", "coluna da tabela de vendas"]
+      ],
+      "legenda": "Coluna calculada serve para *classificar linhas*."
+    },
+    {
+      "tipo": "lista",
+      "dur": 6.0,
+      "titulo": "Regra *rápida*",
+      "intervalo": 0.6,
+      "itens": [
+        {"texto": "Valor por linha? Coluna calculada", "ok": true},
+        {"texto": "Total, média ou %? Medida", "ok": true},
+        {"texto": "Na dúvida, comece pela medida", "ok": true}
+      ]
+    },
+    {
+      "tipo": "cta",
+      "dur": 3.6,
+      "texto": "Revise suas *colunas* hoje",
+      "sub": "Siga @furtunatos: 1 dica de dados por dia"
+    }
+  ],
+  "seo": {
+    "titulo": "Medida ou coluna calculada no Power BI? Mito ou verdade #shorts",
+    "descricao": "Medida ou coluna calculada no Power BI? A coluna calculada é gravada linha a linha na atualização do modelo e não reage aos filtros do visual. A medida é calculada na hora, respeitando cada filtro, e é o jeito certo para totais, médias e percentuais.\n\nExemplo de medida: Total Vendas = SUM(Vendas[Valor])\n\nTodo dia uma dica rápida de Excel, Power BI e dados. Siga @furtunatos!\n\n#powerbi #dax #medidas #colunacalculada #dicaspowerbi #dados #shorts",
+    "tags": [
+      "medida vs coluna calculada",
+      "coluna calculada power bi",
+      "medidas dax",
+      "quando usar medida power bi",
+      "sum dax",
+      "dax para iniciantes",
+      "power bi para iniciantes",
+      "dicas de power bi",
+      "dax",
+      "power bi",
+      "business intelligence",
+      "furtunatos"
+    ],
+    "categoria_id": "27",
+    "idioma": "pt-BR"
+  }
+}
