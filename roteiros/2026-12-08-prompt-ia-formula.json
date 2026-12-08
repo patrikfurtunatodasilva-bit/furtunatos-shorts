@@ -1,0 +1,78 @@
+{
+  "id": "2026-12-08-prompt-ia-formula",
+  "data_publicacao": "2026-12-08T20:00:00-03:00",
+  "tema": "Como pedir fórmula do Excel para a IA sem receber resposta errada",
+  "formato": "erro-comum",
+  "tag": "IA",
+  "cenas": [
+    {
+      "tipo": "hook",
+      "dur": 3.3,
+      "tag": "IA + EXCEL",
+      "texto": "A IA errou a fórmula? O *prompt* foi vago",
+      "tamanho": 92,
+      "sub": "Mude o pedido, não a ferramenta."
+    },
+    {
+      "tipo": "lista",
+      "dur": 5.4,
+      "titulo": "O pedido que *não funciona*",
+      "intervalo": 0.55,
+      "itens": [
+        {"texto": "\"Faz uma fórmula de vendas\"", "ok": false},
+        {"texto": "Sem dizer onde estão os dados", "ok": false},
+        {"texto": "Sem dizer o resultado esperado", "ok": false}
+      ]
+    },
+    {
+      "tipo": "lista",
+      "dur": 5.8,
+      "titulo": "Diga *isto* no prompt",
+      "intervalo": 0.55,
+      "itens": [
+        {"texto": "Coluna A = Região, B = Vendas", "ok": true},
+        {"texto": "Objetivo: total da região Sul", "ok": true},
+        {"texto": "Excel em português (com ;)", "ok": true}
+      ]
+    },
+    {
+      "tipo": "formula",
+      "dur": 7.5,
+      "titulo": "Resposta *certeira*",
+      "formula": "=SOMASES(B:B;A:A;\"Sul\")",
+      "tamanho": 46,
+      "explica": [
+        ["B:B", "o que somar: Vendas"],
+        ["A:A", "onde procurar: Região"],
+        ["\"Sul\"", "o critério do filtro"]
+      ],
+      "legenda": "Sempre confira o resultado numa *amostra*."
+    },
+    {
+      "tipo": "cta",
+      "dur": 3.6,
+      "texto": "Salve para o seu *próximo prompt*",
+      "sub": "Siga @furtunatos: 1 dica de dados por dia"
+    }
+  ],
+  "seo": {
+    "titulo": "IA no Excel: como pedir fórmula certa no ChatGPT #shorts",
+    "descricao": "A IA erra fórmula do Excel quando o prompt é vago. Diga quais são as colunas, qual resultado você quer e que seu Excel está em português, com ponto e vírgula como separador. Depois confira o resultado numa amostra pequena.\n\nFórmula do vídeo:\n=SOMASES(B:B;A:A;\"Sul\")\n\nTodo dia uma dica rápida de Excel, Power BI e dados. Siga @furtunatos!\n\n#excel #inteligenciaartificial #chatgpt #prompt #somases #dados #shorts",
+    "tags": [
+      "prompt fórmula excel",
+      "ia no excel",
+      "chatgpt excel",
+      "como pedir fórmula para ia",
+      "somases excel",
+      "prompt para excel",
+      "inteligência artificial excel",
+      "fórmulas excel",
+      "dicas de excel",
+      "ia para dados",
+      "análise de dados",
+      "furtunatos"
+    ],
+    "categoria_id": "27",
+    "idioma": "pt-BR"
+  }
+}
