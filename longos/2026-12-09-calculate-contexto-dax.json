@@ -1,0 +1,367 @@
+{
+  "id": "2026-12-09-calculate-contexto-dax",
+  "data_publicacao": "2026-12-09T11:00:00-03:00",
+  "tema": "CALCULATE no DAX: contexto de filtro, filtros booleanos, KEEPFILTERS, ALL e transição de contexto sem decorar regra",
+  "categoria": "SQL/DAX",
+  "titulo_youtube": "CALCULATE no DAX: contexto de filtro sem mistério",
+  "thumbnail_texto": "DOMINE O *CALCULATE*",
+  "descricao_youtube": "Sua medida mostra o mesmo número em todas as linhas da matriz? O percentual do total dá cem por cento em cada categoria? O problema quase sempre é contexto de filtro. Neste vídeo você entende como o Power BI filtra o modelo antes de calcular uma medida, a diferença entre contexto de linha e contexto de filtro, a anatomia do CALCULATE, por que um filtro booleano substitui o filtro do visual, quando usar KEEPFILTERS, ALL e REMOVEFILTERS, o custo de FILTER sobre a tabela fato inteira, o que é transição de contexto e a armadilha de chamar medidas dentro do SUMX. Fechamos com um estudo de caso ilustrativo de percentual do total e variação contra o ano anterior.\n\nCapítulos:\n{{CAPITULOS}}\n\nCódigo do vídeo (DAX):\nVendas Eletrônicos = CALCULATE ( [Vendas Total], KEEPFILTERS ( Produto[Categoria] = \"Eletrônicos\" ) )\n% do Total = DIVIDE ( [Vendas Total], CALCULATE ( [Vendas Total], REMOVEFILTERS ( Produto[Categoria] ) ) )\nVendas AA = CALCULATE ( [Vendas Total], SAMEPERIODLASTYEAR ( Calendario[Data] ) )\n\nInscreva-se no @furtunatos para mais conteúdo de dados, BI e IA sem enrolação.\n\n#dax #powerbi #calculate #businessintelligence #analisededados #dados",
+  "tags": [
+    "calculate dax",
+    "contexto de filtro dax",
+    "transição de contexto",
+    "keepfilters",
+    "removefilters all dax",
+    "percentual do total power bi",
+    "dax avançado",
+    "medidas dax",
+    "power bi",
+    "business intelligence",
+    "análise de dados",
+    "carreira em dados",
+    "furtunatos"
+  ],
+  "capitulos": [
+    {
+      "numero": 1,
+      "titulo_capitulo": "O número que se repete",
+      "cenas": [
+        {
+          "narracao": "A diretora abre o relatório e pergunta: por que a medida de vendas de eletrônicos mostra o mesmo valor na linha de móveis, de roupas e de brinquedos? Na matriz ao lado, o percentual do total marca cem por cento em todas as categorias. O analista jura que a fórmula está certa. E está, do ponto de vista da sintaxe. O erro está em outro lugar: ele não sabe qual filtro estava valendo quando o cálculo rodou. E não, o problema não se resolve criando mais uma medida.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Sintomas de contexto mal entendido",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "*Vendas Eletrônicos* | R$ 1,2 mi | igual em toda linha",
+              "% do Total | 100% | em cada categoria",
+              "Horas de retrabalho | 6 h | por semana"
+            ],
+            "destaque_inferior": "Números ilustrativos de um relatório muito comum"
+          }
+        },
+        {
+          "narracao": "Esse filtro tem nome: contexto de filtro. E a função que manipula esse contexto é o CALCULATE, a mais importante do DAX. Hoje você vai entender como o Power BI filtra o modelo, como o CALCULATE muda esse filtro, quando usar KEEPFILTERS e REMOVEFILTERS, o que é transição de contexto e onde ela derruba a performance. No final, as decisões que separam o júnior do sênior. Tudo com DAX real, que você pode copiar e testar no seu próprio modelo ainda hoje.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "O que você vai dominar hoje",
+            "linguagem_ou_subtipo": "roteiro",
+            "conteudo_visual": [
+              "CALCULATE: quem manda no *contexto de filtro*",
+              "Como o visual filtra o modelo",
+              "Anatomia do CALCULATE",
+              "Filtros booleanos e KEEPFILTERS",
+              "Transição de contexto e performance"
+            ],
+            "destaque_inferior": "Uma função, a maioria dos bugs de DAX resolvidos"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo_capitulo": "Como o visual filtra",
+      "cenas": [
+        {
+          "narracao": "Toda medida é calculada dentro de uma célula do visual. Antes de calcular, o Power BI monta os filtros daquela célula. A linha da matriz diz categoria igual a móveis. A segmentação diz ano igual a dois mil e vinte e seis. Esses filtros caem nas tabelas de dimensão, atravessam os relacionamentos e chegam à tabela fato. Só então a medida soma o que sobrou. Se um filtro não encontra caminho pelos relacionamentos, ele simplesmente não chega à fato, e o número ignora aquele filtro.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "Do visual até a tabela fato",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "Célula do visual: Móveis, 2026",
+              "Dimensões: Produto e Calendário",
+              "Relações: um para muitos",
+              "Tabela fato: linhas filtradas",
+              "Medida: soma o que sobrou"
+            ],
+            "destaque_inferior": "A medida não escolhe o filtro: ela herda da célula"
+          }
+        },
+        {
+          "narracao": "Existe outro contexto que confunde muita gente: o contexto de linha. Ele aparece em colunas calculadas e em iteradores como SUMX. Significa apenas estou nesta linha agora. O detalhe crucial é que contexto de linha não filtra nada. Ele permite ler o valor de uma coluna da linha atual, mas não reduz as linhas que um SUM vai enxergar. É por isso que uma coluna calculada com SUM devolve o total geral em todas as linhas, e não o valor daquela linha.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Os dois contextos do DAX",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Aspecto | Contexto de filtro | Contexto de linha",
+              "Onde nasce | Visual e segmentações | Coluna calculada, SUMX",
+              "Filtra o modelo? | ✓ Sim | ✗ Não",
+              "Propaga relações? | ✓ Sim | ✗ Não",
+              "Lê a linha atual? | ✗ Não | ✓ Sim"
+            ],
+            "destaque_inferior": "Contexto de linha lê; contexto de filtro restringe"
+          }
+        },
+        {
+          "narracao": "Por que isso importa para o negócio? Porque o mesmo número aparece em dez visuais diferentes, cada um com filtros diferentes. Se você não sabe prever o contexto, não sabe prever o resultado. E um gestor que vê dois números conflitantes para a mesma métrica deixa de confiar no painel inteiro. Em empresa grande, isso vira reunião para discutir qual número está certo, em vez de discutir o que fazer com ele.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Contexto é confiança",
+            "linguagem_ou_subtipo": "impacto",
+            "conteudo_visual": [
+              "Quem prevê o *contexto* prevê o número que o gestor vai ver"
+            ],
+            "destaque_inferior": "Número conflitante derruba a credibilidade do painel"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo_capitulo": "Anatomia do CALCULATE",
+      "cenas": [
+        {
+          "narracao": "O CALCULATE recebe uma expressão e uma lista de filtros. Ele copia o contexto da célula, altera esse contexto com os filtros que você passou e só então avalia a expressão. Repare que a medida base é uma soma simples. Toda a inteligência fica nos argumentos de filtro, e não em fórmulas gigantes repetidas. Esse padrão de medida base mais variações também facilita a manutenção: mudou a regra de vendas, você altera um lugar só.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Expressão primeiro, filtros depois",
+            "linguagem_ou_subtipo": "dax",
+            "conteudo_visual": [
+              "Vendas Total = SUM ( Vendas[Valor] )",
+              "",
+              "Vendas Eletrônicos =",
+              "CALCULATE (",
+              "    [Vendas Total],",
+              "    Produto[Categoria] = \"Eletrônicos\"",
+              ")"
+            ],
+            "destaque_inferior": "Medida base simples, variações via CALCULATE"
+          }
+        },
+        {
+          "narracao": "A ordem interna importa. Primeiro, os argumentos de filtro são avaliados no contexto original. Depois, o CALCULATE copia esse contexto e faz a transição de contexto, se houver linha ativa. Em seguida aplica modificadores como REMOVEFILTERS. Por último, aplica os filtros novos. Só então a expressão é calculada. Quem conhece essa sequência consegue prever o número antes mesmo de abrir o visual, e isso economiza horas de tentativa e erro.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "A ordem de execução",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "Avalia filtros: contexto original",
+              "Copia contexto: transição",
+              "Modificadores: REMOVEFILTERS",
+              "Aplica filtros: novos valores",
+              "Calcula: a expressão"
+            ],
+            "destaque_inferior": "Quem decora essa ordem para de chutar resultado"
+          }
+        },
+        {
+          "narracao": "Agora o ponto que explica o primeiro bug do vídeo. Um filtro booleano como categoria igual a eletrônicos não soma com o filtro do visual. Ele substitui o filtro que existia naquela coluna. Por isso a linha de móveis mostrava o valor de eletrônicos: o CALCULATE jogou fora o filtro de móveis e colocou o dele no lugar. Nas outras colunas, como ano ou região, o filtro do visual continua valendo normalmente.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Filtro booleano substitui",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Filtro na mesma coluna *substitui* o filtro do visual",
+              "✓ Filtros em outras colunas continuam valendo",
+              "✗ O filtro da linha de Móveis é descartado",
+              "✓ Resultado: valor de Eletrônicos em toda linha"
+            ],
+            "destaque_inferior": "Não é bug do Power BI: é a regra do CALCULATE"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo_capitulo": "KEEPFILTERS, ALL e FILTER",
+      "cenas": [
+        {
+          "narracao": "Se você quer respeitar o filtro do visual, envolva a condição em KEEPFILTERS. Agora o CALCULATE faz a interseção: na linha de eletrônicos aparece o valor, nas outras categorias aparece vazio. Já para o percentual do total você quer o oposto. Use REMOVEFILTERS na categoria para criar o denominador, e o DIVIDE protege contra divisão por zero. Esses dois padrões, juntos, resolvem a maior parte dos pedidos do dia a dia de um analista de BI.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Manter ou remover o filtro",
+            "linguagem_ou_subtipo": "dax",
+            "conteudo_visual": [
+              "Vendas Eletrônicos =",
+              "CALCULATE (",
+              "    [Vendas Total],",
+              "    KEEPFILTERS ( Produto[Categoria] = \"Eletrônicos\" )",
+              ")",
+              "",
+              "% do Total =",
+              "DIVIDE (",
+              "    [Vendas Total],",
+              "    CALCULATE ( [Vendas Total], REMOVEFILTERS ( Produto[Categoria] ) )",
+              ")"
+            ],
+            "destaque_inferior": "KEEPFILTERS cruza; REMOVEFILTERS limpa a coluna"
+          }
+        },
+        {
+          "narracao": "E o FILTER? Muita gente escreve FILTER sobre a tabela fato inteira para qualquer condição. Funciona, mas o motor precisa iterar milhões de linhas e ainda filtra todas as colunas da tabela expandida, o que pode gerar resultados inesperados. Sempre que a condição envolve uma coluna só, prefira o filtro booleano direto na coluna. Você ganha velocidade e ainda evita surpresas quando o modelo cresce.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Qual filtro usar em cada caso",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Forma | Quando usar | Custo",
+              "Coluna = valor | Condição em uma coluna | ✓ Baixo",
+              "KEEPFILTERS ( ... ) | Respeitar o visual | ✓ Baixo",
+              "REMOVEFILTERS ( coluna ) | Denominador de % | ✓ Baixo",
+              "FILTER ( Vendas, ... ) | Raramente necessário | ✗ Alto"
+            ],
+            "destaque_inferior": "Filtre colunas, não tabelas inteiras"
+          }
+        },
+        {
+          "narracao": "Um aviso sobre ALL. Em DAX moderno, REMOVEFILTERS deixa a intenção explícita quando você só quer limpar filtro dentro do CALCULATE. ALL continua útil quando você precisa de uma tabela como resultado, por exemplo para iterar todas as categorias. Nome claro é documentação de graça para quem herdar o seu modelo. Na dúvida, escreva pensando em quem vai ler a medida daqui a seis meses, inclusive você mesmo.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "ALL ou REMOVEFILTERS",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Escolha a função que *diz a intenção*",
+              "REMOVEFILTERS: só limpar filtros no CALCULATE",
+              "ALL: quando precisa de uma tabela de retorno",
+              "Código legível reduz bug na manutenção"
+            ],
+            "destaque_inferior": "Quem herda o modelo agradece a intenção explícita"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "titulo_capitulo": "Transição de contexto",
+      "cenas": [
+        {
+          "narracao": "Agora o conceito que separa quem usa DAX de quem entende DAX. Crie uma coluna calculada na tabela de clientes com SUM do valor de vendas. O resultado é o total geral repetido em todo cliente, porque contexto de linha não filtra. Envolva a mesma soma em CALCULATE e cada cliente passa a ver apenas as próprias vendas. A soma é idêntica. O que mudou foi o contexto.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "A mesma soma, dois resultados",
+            "linguagem_ou_subtipo": "dax",
+            "conteudo_visual": [
+              "-- Coluna calculada na tabela Clientes",
+              "Total Errado = SUM ( Vendas[Valor] )",
+              "",
+              "Total Certo = CALCULATE ( SUM ( Vendas[Valor] ) )",
+              "",
+              "-- Referência a medida já faz o mesmo",
+              "Total Medida = [Vendas Total]"
+            ],
+            "destaque_inferior": "Toda referência a medida tem um CALCULATE invisível"
+          }
+        },
+        {
+          "narracao": "Isso é a transição de contexto: o CALCULATE pega a linha atual e transforma cada coluna dela em um filtro. O filtro do cliente atravessa o relacionamento e chega à fato. E atenção: toda vez que você chama uma medida, o DAX coloca um CALCULATE implícito em volta. Ou seja, a transição acontece mesmo quando você não escreveu CALCULATE. Isso explica muito comportamento que parece mágica dentro de colunas calculadas e iteradores.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "Linha vira filtro",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "Linha atual: cliente 1042",
+              "CALCULATE: transição de contexto",
+              "Filtro: Clientes[ID] = 1042",
+              "Tabela fato: vendas do cliente"
+            ],
+            "destaque_inferior": "Contexto de linha entra, contexto de filtro sai"
+          }
+        },
+        {
+          "narracao": "É aqui que mora a armadilha de performance. Um SUMX sobre a tabela fato chamando uma medida dispara uma transição para cada linha. Em dez milhões de linhas, são dez milhões de filtros. Pior: se a tabela tiver linhas duplicadas, cada duplicata filtra as outras iguais e o total sai inflado. Itere sobre a dimensão, nunca sobre a fato inteira. Ou, quando der, troque o iterador por uma agregação simples.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Iterar sobre o quê",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Padrão | Transições | Risco",
+              "SUMX ( Vendas, [Medida] ) | Milhões | ✗ Lento e duplica",
+              "SUMX ( Clientes, [Medida] ) | Milhares | ✓ Controlado",
+              "SUM ( Vendas[Valor] ) | Nenhuma | ✓ Mais rápido"
+            ],
+            "destaque_inferior": "Transição em tabela sem chave única distorce o total"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "titulo_capitulo": "Estudo de caso",
+      "cenas": [
+        {
+          "narracao": "Vamos a um cenário ilustrativo. Uma rede varejista tinha trinta medidas parecidas: vendas de cada categoria, cada uma com sua própria fórmula, e um percentual do total escrito com FILTER sobre a fato. O painel levava mais de vinte segundos para carregar e ninguém confiava no percentual. Cada pedido novo da diretoria virava mais uma medida copiada e colada, com pequenas diferenças que ninguém documentava. O time gastava mais tempo conferindo número do que analisando.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Antes da refatoração",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "Medidas no modelo | 30 | quase todas repetidas",
+              "*Carga da página* | 22 s | FILTER sobre a fato",
+              "Divergência no % | 3 visuais | números diferentes"
+            ],
+            "destaque_inferior": "Cenário ilustrativo, baseado em problemas frequentes"
+          }
+        },
+        {
+          "narracao": "A refatoração seguiu três regras. Uma medida base para vendas. Variações só com CALCULATE e filtros em colunas. E inteligência de tempo usando uma tabela calendário marcada como tabela de datas. A variação contra o ano anterior ficou em duas medidas curtas, com DIVIDE para evitar erro quando o ano passado não tem venda. O percentual do total ganhou REMOVEFILTERS na categoria, e o FILTER sobre a tabela fato saiu de todas as medidas.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Variação contra o ano anterior",
+            "linguagem_ou_subtipo": "dax",
+            "conteudo_visual": [
+              "Vendas AA =",
+              "CALCULATE (",
+              "    [Vendas Total],",
+              "    SAMEPERIODLASTYEAR ( Calendario[Data] )",
+              ")",
+              "",
+              "Variação % AA =",
+              "DIVIDE ( [Vendas Total] - [Vendas AA], [Vendas AA] )"
+            ],
+            "destaque_inferior": "Calendário marcado como tabela de datas é obrigatório"
+          }
+        },
+        {
+          "narracao": "O resultado ilustrativo: de trinta para oito medidas, a página caiu de vinte e dois para menos de três segundos e o percentual passou a bater em todos os visuais. Mais importante do que a velocidade foi a confiança. A diretoria voltou a usar o painel na reunião semanal em vez de pedir planilha paralela. Esse é o valor real de dominar o CALCULATE: menos manutenção e mais decisão em cima do dado.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Depois da refatoração",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "Medidas no modelo | 8 | antes: 30",
+              "*Carga da página* | 2,8 s | antes: 22 s",
+              "Divergência no % | 0 | antes: 3 visuais"
+            ],
+            "destaque_inferior": "Números ilustrativos: menos fórmula, mais confiança"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "titulo_capitulo": "Júnior ou sênior",
+      "cenas": [
+        {
+          "narracao": "Então, o que diferencia o júnior do sênior no DAX? O júnior cria uma medida nova para cada pedido e testa até o número parecer certo. O sênior pergunta qual é o contexto de filtro da célula, escolhe se quer substituir, manter ou remover o filtro e itera sobre a menor tabela possível. Em entrevista técnica, explicar transição de contexto com um exemplo simples costuma pesar mais do que decorar cem funções. Recrutador sênior percebe essa diferença em dois minutos de conversa.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Duas formas de escrever DAX",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Decisão | Júnior | Sênior",
+              "Nova métrica | ✗ Fórmula do zero | ✓ Medida base + CALCULATE",
+              "Filtro do visual | ✗ Ignora | ✓ Substitui, mantém ou remove",
+              "Iterador | ✗ Sobre a fato | ✓ Sobre a dimensão",
+              "Validação | ✗ Parece certo | ✓ Prevê o contexto"
+            ],
+            "destaque_inferior": "Sênior prevê o resultado antes de apertar Enter"
+          }
+        },
+        {
+          "narracao": "Seu próximo passo: abra o seu modelo, procure toda medida com FILTER sobre a tabela fato e reescreva com filtro em coluna. E fica a provocação para os comentários: numa matriz por categoria, o que aparece na linha de móveis com KEEPFILTERS e sem KEEPFILTERS? Responda sem abrir o Power BI. Explique o raciocínio, não só a resposta. Eu leio os comentários e respondo os melhores no próximo vídeo.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Desafio para os comentários",
+            "linguagem_ou_subtipo": "provocacao",
+            "conteudo_visual": [
+              "Com e sem *KEEPFILTERS*: o que aparece na linha de Móveis?"
+            ],
+            "destaque_inferior": "Responda nos comentários sem abrir o Power BI"
+          }
+        }
+      ]
+    }
+  ]
+}
