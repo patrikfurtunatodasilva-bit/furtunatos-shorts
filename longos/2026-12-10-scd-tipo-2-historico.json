@@ -1,0 +1,364 @@
+{
+  "id": "2026-12-10-scd-tipo-2-historico",
+  "data_publicacao": "2026-12-10T11:00:00-03:00",
+  "tema": "Slowly Changing Dimensions (SCD) Tipo 2: como guardar o histórico de dimensões no data warehouse sem reescrever o passado",
+  "categoria": "Engenharia de Dados",
+  "titulo_youtube": "SCD Tipo 2: guarde o histórico das dimensões no DW",
+  "thumbnail_texto": "SEU HISTÓRICO *MENTE*",
+  "descricao_youtube": "Um vendedor muda de região e, no dia seguinte, as vendas do ano passado também mudam de região no relatório? Isso é dimensão sobrescrita. Neste vídeo você aprende Slowly Changing Dimensions (SCD): a diferença entre os tipos 0, 1 e 2, a anatomia de uma dimensão tipo 2 (chave substituta, chave natural, valido_de, valido_ate e flag de versão atual), a carga em dois passos com UPDATE e INSERT, o lookup da chave pela data do evento na tabela fato, como isso aparece no Power BI e as armadilhas que quebram o histórico: períodos sobrepostos, NULL na comparação, fatos que chegam antes da dimensão e explosão de versões.\n\nCapítulos:\n{{CAPITULOS}}\n\nCódigo do vídeo (SQL, PostgreSQL):\nUPDATE dw.dim_vendedor d SET valido_ate = CURRENT_DATE - 1, atual = FALSE FROM stg.vendedor s WHERE d.id_vendedor = s.id_vendedor AND d.atual AND d.regiao IS DISTINCT FROM s.regiao;\nINSERT INTO dw.dim_vendedor (...) SELECT ... FROM stg.vendedor s LEFT JOIN dw.dim_vendedor d ON d.id_vendedor = s.id_vendedor AND d.atual WHERE d.id_vendedor IS NULL;\nJOIN dw.dim_vendedor d ON d.id_vendedor = v.id_vendedor AND v.data_venda BETWEEN d.valido_de AND d.valido_ate\n\nInscreva-se no @furtunatos para mais conteúdo de dados, BI e IA sem enrolação.\n\n#engenhariadedados #datawarehouse #sql #scd #modelagemdimensional #dados",
+  "tags": [
+    "scd tipo 2",
+    "slowly changing dimension",
+    "dimensão lenta",
+    "histórico de dimensão",
+    "chave substituta",
+    "surrogate key",
+    "modelagem dimensional",
+    "kimball",
+    "data warehouse",
+    "sql para engenharia de dados",
+    "power bi",
+    "engenharia de dados",
+    "furtunatos"
+  ],
+  "capitulos": [
+    {
+      "numero": 1,
+      "titulo_capitulo": "O passado que mudou",
+      "cenas": [
+        {
+          "narracao": "Segunda-feira, reunião de resultados. A diretora compara as vendas do Sul no ano passado com o relatório que ela mesma apresentou em janeiro. Os números não batem: o Sul perdeu dois milhões de reais em vendas que já tinham acontecido. Ninguém apagou nada. A explicação é mais simples e mais perigosa: a vendedora Ana foi transferida para o Sudeste, o cadastro dela foi atualizado, e todo o histórico de vendas dela mudou de região junto.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Vendas do Sul no ano passado",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "Relatório de janeiro | R$ 18,4 mi | apresentado à diretoria",
+              "*Mesmo relatório hoje* | R$ 16,4 mi | após a transferência",
+              "Diferença | R$ 2,0 mi | vendas que mudaram de região"
+            ],
+            "destaque_inferior": "Números ilustrativos: o passado mudou porque o cadastro mudou"
+          }
+        },
+        {
+          "narracao": "Esse problema tem nome: dimensão que muda devagar, ou Slowly Changing Dimension. Neste vídeo você vai entender os tipos de tratamento, montar uma dimensão tipo 2 com histórico, escrever a carga em SQL, ligar a tabela fato na versão certa e evitar as armadilhas que corrompem o histórico sem ninguém perceber. E vai ver por que esse assunto aparece em quase toda entrevista de engenharia de dados.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "O que você vai dominar hoje",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Guardar o *histórico* sem reescrever o passado",
+              "Tipos 0, 1 e 2",
+              "Anatomia da dimensão tipo 2",
+              "Carga em SQL",
+              "Fato ligado na versão certa",
+              "Armadilhas de produção"
+            ],
+            "destaque_inferior": "Relatório que muda sozinho destrói a confiança no dado"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo_capitulo": "Tipos 0, 1 e 2",
+      "cenas": [
+        {
+          "narracao": "Toda dimensão tem atributos que mudam: região do vendedor, segmento do cliente, categoria do produto. A pergunta é o que fazer com o valor antigo. No tipo zero, o atributo nunca muda, como a data de cadastro. No tipo um, você sobrescreve: simples, mas o passado assume o valor novo. No tipo dois, você fecha a linha antiga e cria uma nova versão, preservando o histórico.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Três formas de tratar mudança",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Tipo | O que faz | Histórico",
+              "0 | Mantém o valor original | ✗ Ignora mudança",
+              "1 | Sobrescreve o valor | ✗ Passado reescrito",
+              "2 | Cria nova versão | ✓ Preservado",
+              "3 | Coluna de valor anterior | ✗ Só uma mudança"
+            ],
+            "destaque_inferior": "Tipo 3 existe, mas guarda só o valor anterior: raro na prática"
+          }
+        },
+        {
+          "narracao": "O erro mais comum não é técnico, é de negócio: escolher o tipo sem perguntar para quem usa o dado. Correção de erro de digitação no nome é tipo um, porque o nome antigo estava errado. Já a mudança de região, de carteira ou de faixa de preço é um fato do negócio, e quem analisa desempenho precisa saber onde a venda estava quando aconteceu. Essa decisão é por atributo, não por tabela inteira.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Escolha o tipo por atributo",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "A pergunta certa: o *passado* precisa do valor antigo?",
+              "✓ Região do vendedor: tipo 2",
+              "✓ Segmento do cliente: tipo 2",
+              "✗ Correção de nome: tipo 1",
+              "✗ Telefone de contato: tipo 1"
+            ],
+            "destaque_inferior": "Quem define o tipo é a regra de negócio, não o engenheiro sozinho"
+          }
+        },
+        {
+          "narracao": "E o custo de guardar versões, que assusta muita gente? Na prática, é pequeno. Dimensões costumam ter milhares de linhas, não bilhões, e só uma fração delas muda por ano. Num cadastro ilustrativo de cinco mil vendedores, três anos de histórico tipo dois somam pouco mais de sete mil linhas. O que custa caro de verdade é explicar para a diretoria por que o número do ano passado mudou.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Quanto custa guardar histórico",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "Vendedores únicos | 5.000 | chave natural",
+              "*Linhas após 3 anos* | 7.200 | tipo 2",
+              "Crescimento | +44% | em três anos"
+            ],
+            "destaque_inferior": "Números ilustrativos: dimensão cresce devagar, a fato é que pesa"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo_capitulo": "Anatomia do tipo 2",
+      "cenas": [
+        {
+          "narracao": "Uma dimensão tipo dois tem cinco peças. A chave substituta, um número gerado pelo data warehouse, que identifica cada versão. A chave natural, que é o código do vendedor no sistema de origem e se repete entre versões. A data de início de validade. A data de fim de validade. E uma flag que marca a versão atual. Repare na Ana: duas linhas, mesmo código, chaves substitutas diferentes.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Duas versões da mesma vendedora",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "sk | id | regiao | validade",
+              "101 | V07 Ana | Sul | 2023-03-01 a 2026-06-30",
+              "245 | V07 Ana | Sudeste | 2026-07-01 a 9999-12-31",
+              "102 | V12 Bruno | Sul | 2023-03-01 a 9999-12-31"
+            ],
+            "destaque_inferior": "sk muda a cada versão; o código de origem (id) não muda"
+          }
+        },
+        {
+          "narracao": "O segredo está na ligação. A tabela fato não guarda o código do vendedor, guarda a chave substituta da versão que estava válida no dia da venda. Venda de março de dois mil e vinte e cinco aponta para a versão cento e um, do Sul. Venda de agosto de dois mil e vinte e seis aponta para a duzentos e quarenta e cinco, do Sudeste. O relatório do passado nunca mais muda.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "A fato aponta para a versão",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "Venda mar/2025 -> sk 101 -> Ana, Sul",
+              "Venda ago/2026 -> sk 245 -> Ana, Sudeste"
+            ],
+            "destaque_inferior": "Chave substituta congela o contexto do momento do evento"
+          }
+        },
+        {
+          "narracao": "Onde isso roda no pipeline? O cadastro sai do ERP e cai numa tabela de staging, que é uma cópia crua do dia. A partir dela, a carga da dimensão compara e cria versões. Só depois disso a tabela fato é carregada, porque ela precisa das chaves substitutas prontas. Por fim, o modelo semântico do Power BI lê fato e dimensão. A ordem importa: dimensão sempre antes da fato.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "Ordem de carga no pipeline",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "ERP: cadastro de origem",
+              "Staging: cópia do dia",
+              "Dimensão: compara e versiona",
+              "Fato: busca a chave",
+              "Power BI: modelo semântico"
+            ],
+            "destaque_inferior": "Dimensão antes da fato: a fato depende das chaves substitutas"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo_capitulo": "A carga em SQL",
+      "cenas": [
+        {
+          "narracao": "A carga roda em dois passos, depois que o cadastro do dia chega na staging. Primeiro passo: fechar as versões que mudaram. O UPDATE procura a versão atual de cada vendedor e compara os atributos monitorados com a origem. Se algum mudou, a data de fim vira ontem e a flag de atual vira falso. Note o IS DISTINCT FROM: ele trata nulo corretamente, coisa que o sinal de diferente não faz.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Passo 1: fechar a versão antiga",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "UPDATE dw.dim_vendedor AS d",
+              "SET valido_ate = CURRENT_DATE - 1,",
+              "    atual = FALSE",
+              "FROM stg.vendedor AS s",
+              "WHERE d.id_vendedor = s.id_vendedor",
+              "  AND d.atual",
+              "  AND (d.regiao IS DISTINCT FROM s.regiao",
+              "    OR d.cargo IS DISTINCT FROM s.cargo);"
+            ],
+            "destaque_inferior": "PostgreSQL: NULL <> 'Sul' não é verdadeiro, então a mudança passaria"
+          }
+        },
+        {
+          "narracao": "Segundo passo: inserir as versões novas. O LEFT JOIN procura uma versão atual para cada vendedor da staging. Quem não encontra é porque acabou de ser fechado no passo um, ou porque é um vendedor novo. Nos dois casos, entra uma linha com início hoje, fim em trinta e um de dezembro de nove mil novecentos e noventa e nove e flag verdadeira. A chave substituta é gerada pela coluna de identidade.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Passo 2: inserir a nova versão",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "INSERT INTO dw.dim_vendedor",
+              "  (id_vendedor, nome, regiao, cargo,",
+              "   valido_de, valido_ate, atual)",
+              "SELECT s.id_vendedor, s.nome, s.regiao, s.cargo,",
+              "       CURRENT_DATE, DATE '9999-12-31', TRUE",
+              "FROM stg.vendedor AS s",
+              "LEFT JOIN dw.dim_vendedor AS d",
+              "  ON d.id_vendedor = s.id_vendedor",
+              " AND d.atual",
+              "WHERE d.id_vendedor IS NULL;"
+            ],
+            "destaque_inferior": "Rode os dois passos na mesma transação: tudo ou nada"
+          }
+        },
+        {
+          "narracao": "Por que dois passos e não um MERGE só? Porque uma mesma linha da origem precisa gerar duas ações no destino: atualizar a versão antiga e inserir a nova. Alguns bancos resolvem isso com truques no MERGE, mas a versão em dois passos é portável, fácil de ler e fácil de auditar. Se o segundo passo falhar, a transação desfaz o primeiro, e nenhum vendedor fica sem versão atual.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Por que não um MERGE só",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Uma mudança na origem gera *duas* ações no destino"
+            ],
+            "destaque_inferior": "UPDATE + INSERT em transação: portável, legível e auditável"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "titulo_capitulo": "Fato na versão certa",
+      "cenas": [
+        {
+          "narracao": "Agora a tabela fato. Na hora de carregar as vendas, você não pega simplesmente a versão atual do vendedor. Você busca a versão que estava válida na data da venda. É o JOIN com BETWEEN entre o início e o fim de validade. Assim, uma venda que chega atrasada, com data de junho, ainda cai na versão do Sul, mesmo que a carga rode em julho.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Lookup pela data do evento",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "INSERT INTO dw.fato_vendas",
+              "  (sk_vendedor, data_venda, valor)",
+              "SELECT d.sk_vendedor, v.data_venda, v.valor",
+              "FROM stg.vendas AS v",
+              "JOIN dw.dim_vendedor AS d",
+              "  ON d.id_vendedor = v.id_vendedor",
+              " AND v.data_venda BETWEEN d.valido_de",
+              "                      AND d.valido_ate;"
+            ],
+            "destaque_inferior": "Use a data do evento, nunca a data da carga"
+          }
+        },
+        {
+          "narracao": "No Power BI, o relacionamento entre fato e dimensão é pela chave substituta, e a mágica acontece sozinha: filtrar Sul no ano passado traz as vendas da Ana na época em que ela era do Sul. Mas e quando o gerente quer ver tudo pela região atual? Adicione na dimensão uma coluna de região atual, tipo um, atualizada em todas as versões. É o chamado modelo híbrido, e resolve as duas perguntas.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Duas perguntas, um modelo",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Pergunta | Coluna usada | Ana em 2025",
+              "Onde a venda aconteceu? | regiao (tipo 2) | Sul",
+              "Onde a carteira está hoje? | regiao_atual (tipo 1) | Sudeste"
+            ],
+            "destaque_inferior": "Modelo híbrido: histórico e visão atual na mesma dimensão"
+          }
+        },
+        {
+          "narracao": "Um detalhe que pega muita gente nas medidas. Com histórico, a Ana aparece em duas linhas da dimensão. Se você contar vendedores com COUNTROWS, ela conta duas vezes. A contagem de pessoas usa DISTINCTCOUNT na chave natural. A contagem de linhas só serve para auditar quantas versões existem. Mesmo dado, perguntas diferentes, e a medida errada infla o quadro de vendedores sem dar nenhum erro.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Contar pessoas, não versões",
+            "linguagem_ou_subtipo": "dax",
+            "conteudo_visual": [
+              "Vendedores =",
+              "DISTINCTCOUNT ( dim_vendedor[id_vendedor] )",
+              "",
+              "Versões de cadastro =",
+              "COUNTROWS ( dim_vendedor )"
+            ],
+            "destaque_inferior": "Na dimensão tipo 2, COUNTROWS conta versões, não pessoas"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "titulo_capitulo": "Armadilhas de produção",
+      "cenas": [
+        {
+          "narracao": "Quatro armadilhas aparecem em quase todo projeto. Períodos sobrepostos, quando duas versões valem no mesmo dia e a venda duplica no JOIN. Fato que chega antes da dimensão, e o JOIN interno simplesmente descarta a venda: use LEFT JOIN e um membro desconhecido com chave menos um. Fim de validade nulo, que quebra o BETWEEN. E atributo volátil no tipo dois, que gera uma versão nova por dia.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "O que corrompe o histórico",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Bugs *silenciosos*: o painel continua bonito",
+              "✗ Períodos sobrepostos duplicam vendas",
+              "✗ Fato sem versão some no JOIN",
+              "✗ Fim de validade nulo quebra o BETWEEN",
+              "✗ Atributo volátil explode versões"
+            ],
+            "destaque_inferior": "Teste diário: no máximo uma versão atual por chave natural"
+          }
+        },
+        {
+          "narracao": "Um estudo de caso ilustrativo. Uma distribuidora sobrescrevia a carteira dos vendedores e pagava comissão com base no relatório do mês. Depois de cada reorganização de regiões, o histórico mudava, e o time de vendas abria em média trinta contestações por fechamento. Com a dimensão tipo dois e um teste automático de sobreposição, as contestações caíram para duas, e o fechamento passou de cinco dias para um.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Antes e depois do tipo 2",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "*Contestações de comissão* | 2 por mês | antes: 30",
+              "Fechamento comercial | 1 dia | antes: 5 dias",
+              "Versões duplicadas | 0 | teste diário no pipeline"
+            ],
+            "destaque_inferior": "Caso ilustrativo: histórico confiável vira dinheiro e tempo"
+          }
+        },
+        {
+          "narracao": "E o teste que evita tudo isso cabe em uma consulta: agrupe por chave natural, conte as versões com flag atual e alerte se alguma tiver mais de uma. Rode isso no final de toda carga, antes de liberar o painel para o negócio.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Teste de integridade da dimensão",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "SELECT id_vendedor, COUNT(*) AS versoes_atuais",
+              "FROM dw.dim_vendedor",
+              "WHERE atual",
+              "GROUP BY id_vendedor",
+              "HAVING COUNT(*) > 1;"
+            ],
+            "destaque_inferior": "Resultado vazio = dimensão saudável; qualquer linha = alerta"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "titulo_capitulo": "Júnior versus sênior",
+      "cenas": [
+        {
+          "narracao": "O que separa júnior de sênior aqui não é saber escrever o UPDATE. O júnior trata toda mudança como sobrescrita e só descobre o problema na reunião. O sênior pergunta ao negócio quais atributos precisam de histórico, liga a fato pela data do evento, trata o membro desconhecido e coloca teste de integridade no pipeline. Ele entrega um número que não muda depois de publicado.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Decisões que mostram senioridade",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Decisão | Júnior | Sênior",
+              "Mudança de cadastro | ✗ Sobrescreve tudo | ✓ Tipo por atributo",
+              "Ligação da fato | ✗ Versão atual | ✓ Data do evento",
+              "Fato sem dimensão | ✗ Some no JOIN | ✓ Membro desconhecido",
+              "Qualidade | ✗ Confia | ✓ Testa toda carga"
+            ],
+            "destaque_inferior": "Sênior entrega números que não mudam depois de publicados"
+          }
+        },
+        {
+          "narracao": "Agora a provocação. Um produto mudou de categoria em março, mas o cadastro só foi corrigido em maio, com data retroativa. Na sua dimensão tipo dois, você reabre o histórico e recalcula as vendas de março e abril, ou registra a mudança só a partir de maio? Deixa nos comentários como você resolveria e qual o impacto para o negócio.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Desafio para os comentários",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Mudança retroativa: *reabrir* o histórico ou não?"
+            ],
+            "destaque_inferior": "Responda nos comentários: qual escolha e por quê?"
+          }
+        }
+      ]
+    }
+  ]
+}
