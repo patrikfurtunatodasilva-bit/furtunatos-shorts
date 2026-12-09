@@ -1,0 +1,83 @@
+{
+  "id": "2026-12-09-unico-classificar",
+  "data_publicacao": "2026-12-09T20:00:00-03:00",
+  "tema": "Lista sem repetidos e em ordem com ÚNICO e CLASSIFICAR",
+  "formato": "formula-explicada",
+  "tag": "Excel",
+  "cenas": [
+    {
+      "tipo": "hook",
+      "dur": 3.3,
+      "tag": "FÓRMULA DO DIA",
+      "texto": "Lista *sem repetidos* em 1 fórmula",
+      "tamanho": 92,
+      "sub": "E já em ordem alfabética."
+    },
+    {
+      "tipo": "formula",
+      "dur": 7.8,
+      "titulo": "Junte *ÚNICO* e *CLASSIFICAR*",
+      "formula": "=CLASSIFICAR(ÚNICO(A2:A7))",
+      "tamanho": 42,
+      "explica": [
+        ["A2:A7", "a lista com nomes repetidos"],
+        ["ÚNICO(...)", "mantém cada nome uma vez"],
+        ["CLASSIFICAR(...)", "coloca em ordem de A a Z"]
+      ],
+      "legenda": "Excel *365* e 2021. O resultado se espalha sozinho."
+    },
+    {
+      "tipo": "tabela",
+      "dur": 6.4,
+      "titulo": "Na prática",
+      "colunas": ["Coluna A", "Resultado"],
+      "larguras": [1, 1],
+      "linhas": [
+        ["Carla", "Ana"],
+        ["Ana", "Bruno"],
+        ["Diego", "Carla"],
+        ["Ana", "Diego"],
+        ["Bruno", ""],
+        ["Carla", ""]
+      ],
+      "legenda": "Entrou nome novo? A lista se *atualiza*."
+    },
+    {
+      "tipo": "lista",
+      "dur": 5.4,
+      "titulo": "Por que é *melhor*",
+      "intervalo": 0.55,
+      "itens": [
+        {"texto": "Sem Remover Duplicatas manual", "ok": true},
+        {"texto": "Atualiza quando os dados mudam", "ok": true},
+        {"texto": "Ótima para listas suspensas", "ok": true}
+      ]
+    },
+    {
+      "tipo": "cta",
+      "dur": 3.6,
+      "texto": "Salve e *teste hoje*",
+      "sub": "Siga @furtunatos: 1 dica de dados por dia"
+    }
+  ],
+  "seo": {
+    "titulo": "ÚNICO no Excel: lista sem repetidos e em ordem #shorts",
+    "descricao": "Como tirar valores duplicados de uma lista no Excel com uma fórmula só. A função ÚNICO mantém cada valor uma vez e a CLASSIFICAR coloca em ordem alfabética. O resultado se espalha pelas células e se atualiza quando os dados mudam. Funciona no Excel 365 e 2021.\n\nFórmula do vídeo:\n=CLASSIFICAR(ÚNICO(A2:A7))\n\nTodo dia uma dica rápida de Excel, Power BI e dados. Siga @furtunatos!\n\n#excel #unico #classificar #formulasexcel #dicasdeexcel #dados #shorts",
+    "tags": [
+      "função único excel",
+      "único e classificar excel",
+      "remover duplicados excel fórmula",
+      "lista sem repetidos excel",
+      "classificar excel",
+      "matriz dinâmica excel",
+      "excel 365",
+      "fórmulas excel",
+      "dicas de excel",
+      "excel para iniciantes",
+      "análise de dados",
+      "furtunatos"
+    ],
+    "categoria_id": "27",
+    "idioma": "pt-BR"
+  }
+}
