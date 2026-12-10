@@ -1,0 +1,92 @@
+{
+  "id": "2026-12-10-percentual-total-dax",
+  "data_publicacao": "2026-12-10T20:00:00-03:00",
+  "tema": "Percentual do total no DAX com CALCULATE e ALL",
+  "formato": "erro-comum",
+  "tag": "DAX",
+  "cenas": [
+    {
+      "tipo": "hook",
+      "dur": 3.4,
+      "tag": "ERRO COMUM NO POWER BI",
+      "texto": "Seu *% do total* deu 100% em tudo?",
+      "tamanho": 92,
+      "sub": "O culpado é o filtro da linha."
+    },
+    {
+      "tipo": "lista",
+      "dur": 5.4,
+      "titulo": "Por que *dá errado*",
+      "intervalo": 0.55,
+      "itens": [
+        {"texto": "Divide a venda por ela mesma", "ok": false},
+        {"texto": "Cada linha filtra o total", "ok": false},
+        {"texto": "Resultado: 100% em toda linha", "ok": false}
+      ]
+    },
+    {
+      "tipo": "formula",
+      "dur": 8.0,
+      "titulo": "Tire o filtro com *ALL*",
+      "formula": "% Total = DIVIDE([Vendas], CALCULATE([Vendas], ALL(Produto)))",
+      "tamanho": 36,
+      "explica": [
+        ["[Vendas]", "a venda da linha atual"],
+        ["CALCULATE(...)", "recalcula a medida"],
+        ["ALL(Produto)", "ignora o filtro de produto"]
+      ],
+      "legenda": "Formate a medida como *porcentagem*."
+    },
+    {
+      "tipo": "tabela",
+      "dur": 6.2,
+      "titulo": "Agora sim",
+      "colunas": ["Produto", "Vendas", "% Total"],
+      "larguras": [1.2, 1, 1],
+      "linhas": [
+        ["Notebook", "500", "50%"],
+        ["Monitor", "300", "30%"],
+        ["Mouse", "200", "20%"],
+        ["Total", "1.000", "100%"]
+      ],
+      "legenda": "Cada linha dividida pelo *total geral*."
+    },
+    {
+      "tipo": "lista",
+      "dur": 5.0,
+      "titulo": "Guarde a *regra*",
+      "intervalo": 0.55,
+      "itens": [
+        {"texto": "Numerador: a medida normal", "ok": true},
+        {"texto": "Total: CALCULATE com ALL", "ok": true},
+        {"texto": "DIVIDE evita erro de divisão", "ok": true}
+      ]
+    },
+    {
+      "tipo": "cta",
+      "dur": 3.5,
+      "texto": "Salve para o *próximo relatório*",
+      "sub": "Siga @furtunatos: 1 dica de dados por dia"
+    }
+  ],
+  "seo": {
+    "titulo": "Percentual do total no DAX: CALCULATE + ALL no Power BI #shorts",
+    "descricao": "Seu percentual do total no Power BI mostra 100% em todas as linhas? Isso acontece porque o filtro de cada linha também filtra o total. A solução é calcular o denominador com CALCULATE e ALL, que remove o filtro e devolve o total geral.\n\nMedida do vídeo:\n% Total = DIVIDE([Vendas], CALCULATE([Vendas], ALL(Produto)))\n\nTodo dia uma dica rápida de Excel, Power BI e dados. Siga @furtunatos!\n\n#powerbi #dax #calculate #percentualdototal #dicasdepowerbi #dados #shorts",
+    "tags": [
+      "percentual do total dax",
+      "calculate all dax",
+      "função all dax",
+      "porcentagem do total power bi",
+      "calculate power bi",
+      "medidas dax",
+      "dax power bi",
+      "power bi para iniciantes",
+      "dicas de power bi",
+      "business intelligence",
+      "análise de dados",
+      "furtunatos"
+    ],
+    "categoria_id": "27",
+    "idioma": "pt-BR"
+  }
+}
