@@ -30,5 +30,21 @@
     "duracao_s": 568,
     "thumbnail": true,
     "publicacao": "2026-12-07T14:00:00Z"
+  },
+  "2026-12-09-calculate-contexto-dax": {
+    "video_id": "t_fG9kdt6jg",
+    "url": "https://youtu.be/t_fG9kdt6jg",
+    "titulo": "CALCULATE no DAX: contexto de filtro sem mistério",
+    "duracao_s": 565,
+    "thumbnail": true,
+    "publicacao": "2026-12-10T01:45:47Z"
+  },
+  "2026-12-10-scd-tipo-2-historico": {
+    "video_id": "wkzU2RN-3xc",
+    "url": "https://youtu.be/wkzU2RN-3xc",
+    "titulo": "SCD Tipo 2: guarde o histórico das dimensões no DW",
+    "duracao_s": 503,
+    "thumbnail": true,
+    "publicacao": "2026-12-10T14:00:00Z"
   }
 }
