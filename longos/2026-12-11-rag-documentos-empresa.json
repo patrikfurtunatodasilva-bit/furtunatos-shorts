@@ -1,0 +1,384 @@
+{
+  "id": "2026-12-11-rag-documentos-empresa",
+  "data_publicacao": "2026-12-11T11:00:00-03:00",
+  "tema": "RAG (geração aumentada por recuperação): como fazer a IA responder com os documentos da empresa usando chunking, embeddings, busca vetorial no Postgres com pgvector, filtros de permissão e avaliação",
+  "categoria": "IA",
+  "titulo_youtube": "RAG na prática: IA que responde com seus documentos",
+  "thumbnail_texto": "IA COM SEUS *DOCUMENTOS*",
+  "descricao_youtube": "O chatbot interno respondeu com uma política que já mudou? Neste vídeo você entende por que um LLM não conhece os documentos da sua empresa e como resolver com RAG (Retrieval-Augmented Generation, geração aumentada por recuperação): a diferença entre prompt longo, fine-tuning e RAG, os dois fluxos da arquitetura (ingestão e consulta), chunking com sobreposição, embeddings, busca vetorial no PostgreSQL com pgvector e índice HNSW, filtros de vigência e permissão, as regras do prompt para reduzir alucinação e como avaliar com perguntas de ouro. Fechamos com um estudo de caso ilustrativo de um assistente de RH.\n\nCapítulos:\n{{CAPITULOS}}\n\nCódigo do vídeo (Python + PostgreSQL/pgvector):\nCREATE INDEX ON trechos USING hnsw (embedding vector_cosine_ops);\nSELECT documento, pagina, conteudo FROM trechos WHERE vigente AND grupo_acesso = $2 ORDER BY embedding <=> $1 LIMIT 5;\nresposta = client.embeddings.create(model=\"text-embedding-3-small\", input=partes)\n\nInscreva-se no @furtunatos para mais conteúdo de dados, BI e IA sem enrolação.\n\n#ia #rag #llm #pgvector #inteligenciaartificial #dados",
+  "tags": [
+    "rag",
+    "retrieval augmented generation",
+    "rag llm",
+    "pgvector",
+    "busca vetorial",
+    "embeddings",
+    "chatbot com documentos",
+    "ia generativa empresas",
+    "postgres vector",
+    "llm",
+    "inteligência artificial",
+    "engenharia de dados",
+    "carreira em dados",
+    "furtunatos"
+  ],
+  "capitulos": [
+    {
+      "numero": 1,
+      "titulo_capitulo": "A IA inventou a política",
+      "cenas": [
+        {
+          "narracao": "Um funcionário pergunta ao chatbot interno da empresa: quantos dias de home office eu posso fazer por semana? A resposta vem rápida e educada: três dias. Só que a política mudou em agosto e agora são dois. O modelo não mentiu por maldade. Ele simplesmente nunca leu o documento da sua empresa e preencheu a lacuna com o que parecia mais provável. Resultado: o funcionário planejou a semana errada, o gestor reclamou e o RH passou a desconfiar de qualquer resposta do assistente. Confiança perdida custa caro para recuperar.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Resposta confiante, informação errada",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "O LLM não conhece os *seus documentos*",
+              "✗ Política de home office desatualizada",
+              "✗ Nenhuma fonte citada",
+              "✗ Mesma confiança de sempre"
+            ],
+            "destaque_inferior": "Exemplo ilustrativo: o padrão é comum em assistentes internos"
+          }
+        },
+        {
+          "narracao": "A solução mais usada no mercado para isso tem nome: RAG, geração aumentada por recuperação. Neste vídeo você vai entender por que o modelo não sabe o que está nos seus arquivos, como funciona a arquitetura de um RAG, como quebrar documentos em trechos, como fazer busca vetorial no Postgres e, principalmente, como medir se as respostas estão certas. Spoiler: quase todo o trabalho é de dados, não de IA.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "O que você vai dominar hoje",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "IA que responde com *fonte oficial*",
+              "Por que o LLM não sabe",
+              "A arquitetura do RAG",
+              "Trechos e embeddings",
+              "Busca vetorial no Postgres",
+              "Erros comuns e avaliação"
+            ],
+            "destaque_inferior": "RAG é engenharia de dados aplicada à IA"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo_capitulo": "Por que o modelo não sabe",
+      "cenas": [
+        {
+          "narracao": "Um modelo de linguagem aprende com um volume enorme de textos públicos até uma data de corte. Tudo o que ele sabe ficou congelado nos pesos da rede. Seus contratos, manuais, atas e políticas internas nunca fizeram parte desse treino. E mesmo que fizessem, mudariam no mês seguinte. Por isso, perguntar ao modelo puro sobre a sua empresa é pedir para ele adivinhar. E adivinhar com uma linguagem impecável, o que torna o erro ainda mais perigoso.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "Onde o conhecimento do modelo mora",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "Textos públicos: até a data de corte",
+              "Treinamento: meses de GPU",
+              "Pesos do modelo: conhecimento congelado",
+              "Sua pergunta: sobre dados internos",
+              "Resposta: palpite provável"
+            ],
+            "destaque_inferior": "O modelo não consulta nada: ele completa texto"
+          }
+        },
+        {
+          "narracao": "Existem três caminhos. Colar o documento inteiro no prompt funciona para um arquivo pequeno, mas não escala para milhares. Ajuste fino, o famoso fine-tuning, muda o estilo do modelo, mas é caro, demora e não garante fatos atualizados. O RAG busca os trechos relevantes na hora da pergunta e entrega ao modelo junto com a instrução: responda só com base nisso.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Prompt longo, fine-tuning ou RAG",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Critério | Prompt longo | Fine-tuning | RAG",
+              "Milhares de documentos | ✗ Não cabe | ✓ Sim | ✓ Sim",
+              "Atualização diária | ✓ Fácil | ✗ Retreinar | ✓ Reindexar",
+              "Cita a fonte | ✗ Difícil | ✗ Não | ✓ Sim",
+              "Custo inicial | ✓ Baixo | ✗ Alto | ✓ Médio"
+            ],
+            "destaque_inferior": "Fine-tuning ensina estilo; RAG entrega fatos"
+          }
+        },
+        {
+          "narracao": "Para o negócio, isso faz diferença direta. Com RAG, quando a política muda, basta atualizar o documento e reindexar. Ninguém precisa treinar modelo de novo. E cada resposta pode vir com o link da fonte, o que dá ao jurídico e ao RH a auditoria que eles vão exigir antes de liberar qualquer assistente. Sem fonte, ninguém assina embaixo.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Por que o RAG vence nas empresas",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "✓ Atualiza sem retreinar",
+              "✓ Resposta com fonte auditável",
+              "✓ Respeita permissões de acesso",
+              "✓ Custo previsível por pergunta"
+            ],
+            "destaque_inferior": "Fonte citada é o que convence o jurídico"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo_capitulo": "A arquitetura do RAG",
+      "cenas": [
+        {
+          "narracao": "Todo RAG tem dois fluxos. O primeiro é a ingestão, que roda em lote, como um pipeline de dados. Você extrai o texto dos arquivos, quebra em trechos, transforma cada trecho em um vetor numérico chamado embedding e grava tudo num banco vetorial. Se você já montou um ETL, reconhece o desenho: extração, transformação e carga. E, como todo ETL, ele precisa rodar de novo sempre que um documento novo entra ou um antigo é alterado.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "Fluxo 1: ingestão em lote",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "Documentos: PDF, Word, wiki",
+              "Extração: texto limpo",
+              "Chunking: trechos",
+              "Embeddings: vetores",
+              "Banco vetorial: pgvector"
+            ],
+            "destaque_inferior": "Ingestão é um ETL: mesma disciplina, novo destino"
+          }
+        },
+        {
+          "narracao": "O segundo fluxo acontece a cada pergunta. A pergunta também vira um embedding. O banco encontra os trechos com vetores mais parecidos, ou seja, com significado mais próximo. Esses trechos entram no prompt como contexto, o modelo responde e cita de onde tirou cada informação. O modelo vira um redator, e o banco vira a memória. Para o usuário, tudo isso leva poucos segundos.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "Fluxo 2: consulta em tempo real",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "Pergunta -> Embedding -> Busca vetorial",
+              "Top 5 trechos -> Prompt com contexto -> LLM",
+              "Resposta -> Fontes citadas"
+            ],
+            "destaque_inferior": "O banco é a memória; o modelo é o redator"
+          }
+        },
+        {
+          "narracao": "Repare numa coisa importante: a qualidade final depende muito mais da recuperação do que do modelo. Se a busca trouxer o trecho errado, até o melhor modelo do mundo vai responder errado, só que com muita segurança. Por isso, o trabalho de quem é de dados está justamente nessa parte. Antes de pagar por um modelo mais caro, olhe quais trechos a busca está devolvendo para as perguntas que falharam.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Onde nascem as respostas erradas",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "*Recuperação ruim* | 70% | trecho errado ou ausente",
+              "Prompt mal escrito | 20% | instrução vaga",
+              "Limite do modelo | 10% | raciocínio falhou"
+            ],
+            "destaque_inferior": "Distribuição ilustrativa: priorize a busca antes de trocar o modelo"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo_capitulo": "Trechos e embeddings",
+      "cenas": [
+        {
+          "narracao": "O primeiro passo técnico é o chunking, a quebra em trechos. Trecho grande demais mistura assuntos e dilui a busca. Pequeno demais perde o contexto. Um ponto de partida comum é algo entre oitocentos e mil e duzentos caracteres, com uma sobreposição entre um trecho e o próximo, para que nenhuma frase importante fique cortada ao meio. O código é simples: avança o tamanho do trecho e volta um pouco a cada passo.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Chunking com sobreposição em Python",
+            "linguagem_ou_subtipo": "python",
+            "conteudo_visual": [
+              "def quebrar_em_trechos(texto, tamanho=1000, sobreposicao=200):",
+              "    trechos = []",
+              "    inicio = 0",
+              "    while inicio < len(texto):",
+              "        fim = inicio + tamanho",
+              "        trechos.append(texto[inicio:fim])",
+              "        inicio = fim - sobreposicao",
+              "    return trechos",
+              "",
+              "partes = quebrar_em_trechos(open(\"politica_rh.txt\").read())",
+              "print(len(partes), \"trechos\")"
+            ],
+            "destaque_inferior": "Sobreposição evita cortar a regra no meio da frase"
+          }
+        },
+        {
+          "narracao": "Depois, cada trecho vira um embedding. É uma lista de números, por exemplo mil quinhentos e trinta e seis posições, que representa o significado do texto. Frases com sentido parecido ficam com vetores próximos, mesmo usando palavras diferentes. Trabalho remoto e home office, por exemplo, ficam vizinhos. É isso que a busca por palavra-chave não consegue fazer. E o custo de gerar embeddings é baixo: frações de centavo por página.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Gerando embeddings dos trechos",
+            "linguagem_ou_subtipo": "python",
+            "conteudo_visual": [
+              "from openai import OpenAI",
+              "",
+              "client = OpenAI()",
+              "resposta = client.embeddings.create(",
+              "    model=\"text-embedding-3-small\",",
+              "    input=partes,",
+              ")",
+              "vetores = [item.embedding for item in resposta.data]",
+              "print(len(vetores[0]))  # 1536 dimensões"
+            ],
+            "destaque_inferior": "Embedding mede significado, não palavra igual"
+          }
+        },
+        {
+          "narracao": "Um detalhe que separa protótipo de produção: guarde junto com cada trecho os metadados. Nome do documento, página, data de vigência e quem pode ler. Sem isso, você não consegue citar a fonte, não consegue descartar a política antiga e corre o risco de mostrar o salário da diretoria para um estagiário. Metadado é o que transforma busca em governança.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Metadados que todo trecho precisa",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Trecho sem metadado é *risco*",
+              "Documento e página de origem",
+              "Data de vigência",
+              "Área ou grupo com permissão",
+              "Versão do documento"
+            ],
+            "destaque_inferior": "Permissão no metadado evita vazamento pelo chatbot"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "titulo_capitulo": "Busca vetorial no Postgres",
+      "cenas": [
+        {
+          "narracao": "Você não precisa de um banco exótico para começar. A extensão pgvector transforma o Postgres em banco vetorial. Crie a extensão, uma tabela com o texto, os metadados e uma coluna do tipo vector com o mesmo número de dimensões do seu modelo de embedding. E um índice HNSW para a busca continuar rápida com milhões de linhas. Se a empresa já usa Postgres, você reaproveita backup, segurança e monitoramento que já existem.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Tabela vetorial com pgvector",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "CREATE EXTENSION IF NOT EXISTS vector;",
+              "",
+              "CREATE TABLE trechos (",
+              "    id BIGSERIAL PRIMARY KEY,",
+              "    documento TEXT NOT NULL,",
+              "    pagina INT,",
+              "    vigente BOOLEAN DEFAULT TRUE,",
+              "    grupo_acesso TEXT,",
+              "    conteudo TEXT NOT NULL,",
+              "    embedding VECTOR(1536)",
+              ");",
+              "",
+              "CREATE INDEX ON trechos USING hnsw (embedding vector_cosine_ops);"
+            ],
+            "destaque_inferior": "Postgres com pgvector já atende a maioria dos casos"
+          }
+        },
+        {
+          "narracao": "Na consulta, o operador de distância de cosseno ordena os trechos pelo significado mais próximo da pergunta. E aqui entra a parte que muita gente esquece: os filtros de negócio. Só documentos vigentes e só o que o grupo do usuário pode ler. Busca vetorial sem filtro é SELECT sem WHERE. Os parâmetros evitam concatenar texto na consulta e protegem contra injeção de SQL.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Busca semântica com filtro de negócio",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "SELECT documento,",
+              "       pagina,",
+              "       conteudo,",
+              "       1 - (embedding <=> $1) AS similaridade",
+              "FROM trechos",
+              "WHERE vigente",
+              "  AND grupo_acesso = $2",
+              "ORDER BY embedding <=> $1",
+              "LIMIT 5;"
+            ],
+            "destaque_inferior": "Busca vetorial sem filtro é SELECT sem WHERE"
+          }
+        },
+        {
+          "narracao": "Com os cinco trechos em mãos, monte o prompt com três regras claras. Responda apenas com base no contexto. Cite documento e página. E, se a resposta não estiver no contexto, diga que não encontrou. Essa última regra é a que mais reduz alucinação, porque dá ao modelo permissão explícita para não saber. E peça a resposta curta, em linguagem simples, com a fonte no final.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "As 3 regras do prompt de RAG",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Prompt bom dá permissão para *não saber*",
+              "Responda só com o contexto fornecido",
+              "Cite documento e página",
+              "Sem resposta no contexto? Diga que não sabe"
+            ],
+            "destaque_inferior": "Não sei é melhor do que um palpite confiante"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "titulo_capitulo": "Erros comuns e avaliação",
+      "cenas": [
+        {
+          "narracao": "Agora os erros que mais aparecem em projetos reais. Indexar PDF escaneado sem extrair o texto direito. Manter versões antigas da mesma política competindo na busca. Ignorar permissões. E o mais grave: colocar no ar sem nenhuma métrica, avaliando a qualidade só no achismo de quem testou meia dúzia de perguntas. Cada um desses erros parece pequeno, mas todos aparecem na frente do usuário final.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Erro comum versus boa prática",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Erro comum | Boa prática",
+              "✗ PDF escaneado sem tratar | ✓ Extração e OCR validados",
+              "✗ Versões antigas indexadas | ✓ Filtro de vigência",
+              "✗ Todos leem tudo | ✓ Permissão no metadado",
+              "✗ Avaliação no achismo | ✓ Perguntas de ouro"
+            ],
+            "destaque_inferior": "Lixo na ingestão vira alucinação na resposta"
+          }
+        },
+        {
+          "narracao": "A avaliação começa com um conjunto de perguntas de ouro: cinquenta a cem perguntas reais com a resposta correta e o documento esperado. Você mede duas coisas separadas. A recuperação, ou seja, se o trecho certo apareceu entre os cinco primeiros. E a resposta, se ficou fiel ao contexto e correta. Assim você sabe exatamente onde mexer. Rode essa avaliação a cada mudança, como um teste automatizado de software.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "Como avaliar um RAG",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "Perguntas de ouro: 50 a 100 reais",
+              "Recuperação: trecho certo no top 5?",
+              "Fidelidade: respondeu só com o contexto?",
+              "Correção: bate com o gabarito?",
+              "Ajuste: trecho, filtro ou prompt"
+            ],
+            "destaque_inferior": "Meça recuperação e resposta separadamente"
+          }
+        },
+        {
+          "narracao": "Num estudo de caso ilustrativo de um assistente de RH, a primeira versão acertava cinquenta e oito por cento. Ajustando o tamanho dos trechos, filtrando a vigência e incluindo a regra de não sei, a taxa subiu para oitenta e nove por cento, e os chamados repetidos ao RH caíram quase pela metade. O modelo nem foi trocado. Todo o ganho veio de cuidar melhor dos dados.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Antes e depois do ajuste",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "Taxa de acerto | 58% | versão inicial",
+              "*Taxa de acerto* | 89% | após ajustes",
+              "Trecho certo no top 5 | 94% | antes: 66%",
+              "Chamados ao RH | -45% | por mês"
+            ],
+            "destaque_inferior": "Números ilustrativos: o ganho veio dos dados, não do modelo"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "titulo_capitulo": "Júnior versus sênior",
+      "cenas": [
+        {
+          "narracao": "Resumindo o que diferencia júnior de sênior em RAG. O júnior troca de modelo quando a resposta sai errada. O sênior abre a recuperação e descobre qual trecho veio. O júnior indexa tudo. O sênior cuida de vigência, permissão e metadados. O júnior testa no olho. O sênior tem perguntas de ouro e acompanha a taxa de acerto a cada mudança. E apresenta o resultado em números para o negócio.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Júnior versus sênior em RAG",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Situação | Júnior | Sênior",
+              "Resposta errada | Troca o modelo | Inspeciona a busca",
+              "Ingestão | Indexa tudo | Vigência e permissão",
+              "Qualidade | Testa no olho | Perguntas de ouro",
+              "Entrega | Demo bonita | Resposta com fonte"
+            ],
+            "destaque_inferior": "RAG é 80% engenharia de dados"
+          }
+        },
+        {
+          "narracao": "Repare que quase nada disso é sobre o modelo. É modelagem, pipeline, filtro, governança e métrica, exatamente o que um bom profissional de dados já faz. Agora, a provocação: no seu RAG, como você garante que uma política revogada nunca aparece na resposta? Escreve aqui nos comentários a sua estratégia. E se inscreve no canal para o próximo vídeo, onde a gente continua aprofundando IA aplicada a dados.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Sua vez",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Como você impede que uma *política revogada* apareça na resposta?"
+            ],
+            "destaque_inferior": "Comente sua estratégia: filtro, versão ou reindexação?"
+          }
+        }
+      ]
+    }
+  ]
+}
