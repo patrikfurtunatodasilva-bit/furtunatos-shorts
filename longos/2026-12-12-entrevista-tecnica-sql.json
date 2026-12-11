@@ -1,0 +1,385 @@
+{
+  "id": "2026-12-12-entrevista-tecnica-sql",
+  "data_publicacao": "2026-12-12T11:00:00-03:00",
+  "tema": "Entrevista técnica de SQL para analista de dados: o que o avaliador realmente observa, um método de cinco passos para resolver desafios ao vivo, o clássico segundo maior salário por departamento, as armadilhas de NULL e JOIN e o case aberto de queda de receita",
+  "categoria": "Carreira em Dados",
+  "titulo_youtube": "Entrevista Técnica de SQL: como resolver o desafio ao vivo",
+  "thumbnail_texto": "ENTREVISTA DE *SQL*",
+  "descricao_youtube": "Você sabe SQL, mas trava quando o entrevistador compartilha a tela e pede uma query ao vivo? Neste vídeo você entende o que o avaliador realmente observa numa entrevista técnica de SQL para analista de dados, aprende um método de cinco passos para resolver qualquer desafio (entender, esclarecer, esboçar, escrever e validar), resolve o clássico segundo maior salário por departamento com DENSE_RANK e window functions, desarma as pegadinhas de NULL e de JOIN que duplica valores e encara o case aberto: a receita caiu, por quê? Fechamos com as atitudes que separam júnior de sênior na hora da entrevista.\n\nCapítulos:\n{{CAPITULOS}}\n\nCódigo do vídeo (PostgreSQL):\nDENSE_RANK() OVER (PARTITION BY departamento ORDER BY salario DESC) AS posicao\nWHERE cidade <> 'São Paulo' OR cidade IS NULL\n\nInscreva-se no @furtunatos para mais conteúdo de dados, BI e IA sem enrolação.\n\n#carreiraemdados #entrevistatecnica #sql #analistadedados #windowfunctions #dados",
+  "tags": [
+    "entrevista técnica sql",
+    "teste técnico analista de dados",
+    "perguntas de entrevista sql",
+    "segundo maior salário sql",
+    "dense_rank sql",
+    "window functions sql",
+    "null em sql",
+    "join duplicando valores",
+    "case de entrevista dados",
+    "vaga analista de dados",
+    "analista de dados júnior",
+    "carreira em dados",
+    "sql",
+    "furtunatos"
+  ],
+  "capitulos": [
+    {
+      "numero": 1,
+      "titulo_capitulo": "A tela compartilhada",
+      "cenas": [
+        {
+          "narracao": "O entrevistador compartilha a tela, cola o enunciado e diz: pode começar, fique à vontade. Você sabe SQL. Já escreveu dezenas de consultas no trabalho ou no curso. Mas agora tem alguém olhando cada tecla, o relógio correndo e um silêncio que pesa. Muita gente boa é reprovada exatamente aqui. Não por falta de conhecimento, e sim por falta de método para resolver um problema na frente de outra pessoa.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "O cenário de um teste ao vivo",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "Tempo do desafio | 45 min | duas ou três questões",
+              "Pessoas observando | 1 a 2 | tela compartilhada",
+              "*Primeiro silêncio* | ~5 min | onde muitos travam",
+              "Ferramenta | Editor simples | sem autocompletar"
+            ],
+            "destaque_inferior": "Números ilustrativos: o formato varia, a pressão não"
+          }
+        },
+        {
+          "narracao": "Neste vídeo você vai ver o que o avaliador realmente observa, um método de cinco passos para qualquer desafio, a resolução completa de uma questão clássica, as pegadinhas que mais derrubam candidatos e como encarar o case aberto, aquele sem resposta única. No fim, as atitudes que separam júnior de sênior. Tudo com código real que você pode treinar hoje. E, mais importante, você vai entender por que o avaliador se importa mais com o seu processo do que com a resposta certa.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "O roteiro de hoje",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Passar na entrevista de *SQL* com método",
+              "O que o avaliador observa",
+              "Método de cinco passos",
+              "Questão clássica resolvida",
+              "Pegadinhas de NULL e JOIN",
+              "O case aberto de negócio"
+            ],
+            "destaque_inferior": "Entrevista técnica é raciocínio em voz alta, não prova de memória"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo_capitulo": "O que o avaliador observa",
+      "cenas": [
+        {
+          "narracao": "A maioria dos candidatos acha que está sendo avaliada pela resposta final. Mas o avaliador já viu aquela questão cinquenta vezes. Ele sabe a resposta. O que ele quer descobrir é como você vai se comportar quando receber uma pergunta vaga da diretoria numa segunda-feira de manhã. Por isso, o caminho até a query pesa tanto quanto a query em si. Um candidato que acerta calado pode perder a vaga para outro que erra, percebe e corrige explicando.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "O que você acha versus a realidade",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Ponto | O candidato acha | O avaliador quer",
+              "Foco | ✗ Resposta perfeita | ✓ Raciocínio claro",
+              "Dúvidas | ✗ Sinal de fraqueza | ✓ Sinal de cuidado",
+              "Silêncio | ✗ Concentração | ✓ Pensar em voz alta",
+              "Erro | ✗ Reprovação | ✓ Chance de corrigir"
+            ],
+            "destaque_inferior": "O avaliador já sabe a resposta: ele quer ver o seu caminho"
+          }
+        },
+        {
+          "narracao": "Na prática, quatro critérios aparecem em quase toda avaliação. Primeiro, entender o problema antes de digitar. Segundo, escrever SQL correto e legível, com nomes claros e indentação. Terceiro, lembrar dos casos de borda, como empates, valores nulos e duplicidades. E quarto, comunicar: explicar o que está fazendo e por quê. Repare que só um desses critérios é sintaxe pura. Os outros três são hábitos, e hábito se treina.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Os quatro critérios da avaliação",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "O que realmente pesa na nota",
+              "Entender antes de digitar",
+              "SQL correto e legível",
+              "Casos de borda lembrados",
+              "Comunicação do raciocínio"
+            ],
+            "destaque_inferior": "Só um dos quatro critérios é sintaxe"
+          }
+        },
+        {
+          "narracao": "Isso muda a sua preparação. Decorar cem questões ajuda menos do que treinar dez em voz alta, com cronômetro, explicando cada decisão como se alguém estivesse ouvindo. Grave a sua tela, assista depois e repare nos silêncios longos. É desconfortável, mas é o treino mais parecido com a entrevista de verdade. E é exatamente o que quase ninguém faz.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Como treinar de verdade",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Dez questões em *voz alta* valem mais que cem decoradas"
+            ],
+            "destaque_inferior": "Grave a tela e procure os silêncios longos"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo_capitulo": "Método de cinco passos",
+      "cenas": [
+        {
+          "narracao": "O método tem cinco passos. Entender: leia o enunciado em voz alta e diga o que a saída deve ter. Esclarecer: faça perguntas antes de escrever. Esboçar: descreva a solução em comentários. Escrever: só então digite a query, em blocos pequenos. E validar: teste com um exemplo mental e procure casos de borda. Parece lento, mas economiza o tempo que você perderia reescrevendo tudo.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "Os cinco passos do desafio",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "Entender: saída esperada",
+              "Esclarecer: perguntas",
+              "Esboçar: comentários",
+              "Escrever: blocos pequenos",
+              "Validar: casos de borda"
+            ],
+            "destaque_inferior": "Digitar é o quarto passo, não o primeiro"
+          }
+        },
+        {
+          "narracao": "O passo dois é o que mais impressiona. Pergunte qual é o grão da tabela: uma linha por funcionário ou por movimentação? O que fazer com empates? Valores nulos devem entrar no resultado? Qual banco de dados estamos usando? Cada pergunta dessas mostra que você já trabalhou com dados reais, que nunca chegam perfeitos. E muitas vezes o entrevistador esconde uma pegadinha justamente aí.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Perguntas que mostram experiência",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Pergunte *antes* de escrever",
+              "Qual é o grão da tabela?",
+              "Como tratar empates?",
+              "Nulos entram no resultado?",
+              "Qual banco de dados?"
+            ],
+            "destaque_inferior": "A pegadinha costuma estar escondida na pergunta que você não fez"
+          }
+        },
+        {
+          "narracao": "Já o esboço em comentários tem duas vantagens. Primeiro, o avaliador acompanha o seu plano antes de qualquer código, e pode corrigir o rumo cedo. Segundo, se o tempo acabar no meio da query, ele ainda vê que você sabia o caminho. Veja um esboço para a questão clássica: o segundo maior salário de cada departamento. Repare que cada linha do esboço vira um pedaço da query final, quase sem esforço.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Esboço antes da query",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "-- Pergunta: segundo maior salário por departamento",
+              "-- 1. Grão: uma linha por funcionário",
+              "-- 2. Particionar por departamento",
+              "-- 3. Ordenar por salário decrescente",
+              "-- 4. Empates contam como a mesma posição",
+              "-- 5. Filtrar a posição 2"
+            ],
+            "destaque_inferior": "Se o tempo acabar, o plano já mostra que você sabia o caminho"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo_capitulo": "A questão clássica resolvida",
+      "cenas": [
+        {
+          "narracao": "Existem três caminhos comuns. A subconsulta com MAX funciona para a empresa inteira, mas fica confusa por departamento. LIMIT com OFFSET é simples, mas ignora empates e também não separa por grupo. A window function resolve os dois problemas de uma vez. Vale citar as alternativas em voz alta e justificar a escolha. Isso mostra repertório, não só uma resposta decorada. Se o banco não suportar window functions, aí sim a subconsulta vira o plano B.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Três caminhos para a mesma pergunta",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Abordagem | Por grupo | Empates",
+              "Subconsulta com MAX | ✗ Confusa | ✓ Trata",
+              "LIMIT com OFFSET | ✗ Não separa | ✗ Ignora",
+              "Window function | ✓ PARTITION BY | ✓ DENSE_RANK"
+            ],
+            "destaque_inferior": "Citar as alternativas mostra repertório"
+          }
+        },
+        {
+          "narracao": "Aqui está a solução. Uma CTE calcula a posição de cada funcionário dentro do seu departamento, com DENSE_RANK ordenado pelo salário de forma decrescente. Depois, a consulta externa filtra a posição dois. O filtro precisa ficar fora da CTE porque a window function é calculada depois do WHERE. Esse detalhe, dito em voz alta, vale pontos. Outro detalhe: use nomes de colunas claros, como posição, em vez de apelidos como r ou x.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Segundo maior salário por departamento",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "WITH ranking AS (",
+              "  SELECT",
+              "    departamento,",
+              "    nome,",
+              "    salario,",
+              "    DENSE_RANK() OVER (",
+              "      PARTITION BY departamento",
+              "      ORDER BY salario DESC",
+              "    ) AS posicao",
+              "  FROM funcionarios",
+              ")",
+              "SELECT departamento, nome, salario",
+              "FROM ranking",
+              "WHERE posicao = 2;"
+            ],
+            "destaque_inferior": "Window function não pode ir no WHERE: filtre na consulta externa"
+          }
+        },
+        {
+          "narracao": "E por que DENSE_RANK? Imagine dois funcionários empatados com o maior salário. ROW_NUMBER daria posições um e dois, e você devolveria o salário errado. RANK pularia para a posição três, e o filtro de posição dois voltaria vazio. DENSE_RANK mantém os empatados juntos e entrega o segundo valor distinto. Mas confirme com o entrevistador: é isso que o negócio quer?",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Empate no topo: quem acerta",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Salário | ROW_NUMBER | RANK | DENSE_RANK",
+              "12.000 | 1 | 1 | 1",
+              "12.000 | 2 | 1 | 1",
+              "9.500 | 3 | 3 | 2",
+              "Posição 2 | ✗ 12.000 | ✗ Vazio | ✓ 9.500"
+            ],
+            "destaque_inferior": "Empate é o caso de borda que o avaliador sempre testa"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "titulo_capitulo": "As pegadinhas favoritas",
+      "cenas": [
+        {
+          "narracao": "Algumas armadilhas aparecem em quase toda entrevista. NULL em comparações. COUNT de asterisco contra COUNT de uma coluna, que ignora nulos. WHERE contra HAVING, já que WHERE filtra linhas e HAVING filtra grupos depois da agregação. E o JOIN que multiplica linhas sem você perceber. Nenhuma delas é avançada. Todas derrubam quem resolve no automático. Vamos olhar duas delas com código.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "As armadilhas que mais reprovam",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Simples, mas fatais no automático",
+              "✗ NULL em comparações",
+              "✗ COUNT geral contra COUNT(coluna)",
+              "✗ WHERE contra HAVING",
+              "✗ JOIN que multiplica linhas"
+            ],
+            "destaque_inferior": "Nenhuma é avançada: todas exigem atenção"
+          }
+        },
+        {
+          "narracao": "Comece pelo NULL. Se você pede clientes de cidades diferentes de São Paulo, quem tem cidade nula some do resultado, porque qualquer comparação com NULL não é verdadeira. Se o negócio quer contar esses clientes, você precisa incluir a condição IS NULL de forma explícita. E repare: COUNT da coluna cidade também ignora os nulos, enquanto COUNT de asterisco conta todas as linhas.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "NULL some do filtro",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "-- Clientes com cidade NULL ficam de fora",
+              "SELECT COUNT(*) AS clientes",
+              "FROM clientes",
+              "WHERE cidade <> 'São Paulo';",
+              "",
+              "-- Incluindo quem não informou a cidade",
+              "SELECT COUNT(*) AS clientes",
+              "FROM clientes",
+              "WHERE cidade <> 'São Paulo'",
+              "   OR cidade IS NULL;"
+            ],
+            "destaque_inferior": "Comparar com NULL nunca é verdadeiro: trate o nulo de forma explícita"
+          }
+        },
+        {
+          "narracao": "Agora o JOIN. Se você junta pedidos com itens e soma o frete, cada pedido de três itens tem o frete contado três vezes. O total infla e ninguém percebe. A saída é agregar os itens antes do JOIN, numa subconsulta, para manter uma linha por pedido. Diga em voz alta qual é o grão antes e depois de cada JOIN. Esse cuidado, sozinho, já evita boa parte dos números errados em dashboards de verdade.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Agregue antes do JOIN",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "SELECT",
+              "  SUM(p.frete) AS frete_total,",
+              "  SUM(i.qtd_itens) AS itens_total",
+              "FROM pedidos AS p",
+              "JOIN (",
+              "  SELECT pedido_id, COUNT(*) AS qtd_itens",
+              "  FROM itens_pedido",
+              "  GROUP BY pedido_id",
+              ") AS i ON i.pedido_id = p.pedido_id;"
+            ],
+            "destaque_inferior": "Uma linha por pedido: o frete é somado uma única vez"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "titulo_capitulo": "O case aberto de negócio",
+      "cenas": [
+        {
+          "narracao": "Muitas entrevistas terminam com uma pergunta sem resposta única. Por exemplo: a receita de novembro caiu doze por cento. Como você investigaria? Aqui o avaliador quer ver estrutura. Não saia escrevendo query. Primeiro, quebre a métrica em partes. Receita é igual a clientes ativos, vezes pedidos por cliente, vezes ticket médio. Cada parte aponta para uma área diferente da empresa. Isso transforma um problema vago em três perguntas investigáveis.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "Decomponha a métrica primeiro",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "Receita caiu -> Clientes ativos -> Marketing e aquisição",
+              "Receita caiu -> Pedidos por cliente -> Retenção e produto",
+              "Receita caiu -> Ticket médio -> Preço e mix"
+            ],
+            "destaque_inferior": "Receita = clientes ativos × pedidos por cliente × ticket médio"
+          }
+        },
+        {
+          "narracao": "Com a decomposição, os números contam a história. Neste exemplo ilustrativo, clientes ativos caíram só dois por cento e pedidos por cliente, um por cento. O ticket médio despencou quase dez por cento. Ou seja, o problema não é perda de clientes. A próxima pergunta seria: mudou o preço, o mix de produtos ou houve uma campanha de desconto agressiva? Você ainda não tem a resposta final, mas já sabe exatamente onde procurar.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Onde a receita realmente caiu",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "Receita | -12% | novembro contra outubro",
+              "Clientes ativos | -2% | quase estável",
+              "Pedidos por cliente | -1% | quase estável",
+              "*Ticket médio* | -9,5% | o verdadeiro culpado"
+            ],
+            "destaque_inferior": "Números ilustrativos: a decomposição aponta onde cavar"
+          }
+        },
+        {
+          "narracao": "E se o entrevistador pedir a query, ela sai quase pronta. Agrupe os pedidos por mês e calcule cada componente: clientes distintos, pedidos divididos por clientes e receita dividida por pedidos. Multiplique por um ponto zero para evitar a divisão inteira. Comparar mês a mês mostra qual peça puxou a queda. Simples, legível e totalmente ligado à pergunta de negócio.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "A decomposição em uma query",
+            "linguagem_ou_subtipo": "sql",
+            "conteudo_visual": [
+              "SELECT",
+              "  DATE_TRUNC('month', data_pedido) AS mes,",
+              "  SUM(valor) AS receita,",
+              "  COUNT(DISTINCT cliente_id) AS clientes_ativos,",
+              "  COUNT(*) * 1.0",
+              "    / COUNT(DISTINCT cliente_id) AS pedidos_por_cliente,",
+              "  SUM(valor) / COUNT(*) AS ticket_medio",
+              "FROM pedidos",
+              "GROUP BY DATE_TRUNC('month', data_pedido)",
+              "ORDER BY mes;"
+            ],
+            "destaque_inferior": "Uma linha por pedido: cada componente sai do mesmo GROUP BY"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "titulo_capitulo": "Júnior versus sênior",
+      "cenas": [
+        {
+          "narracao": "No fim, o que separa júnior de sênior numa entrevista não é saber mais funções. O júnior começa digitando, trava em silêncio e entrega a primeira query que roda. O sênior pergunta pelo grão, narra o plano, testa empates e nulos, e fecha dizendo o que faria com o resultado. A técnica pode ser a mesma. A postura é completamente diferente. E postura se treina, exatamente como sintaxe.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "A postura que aprova",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Momento | Júnior | Sênior",
+              "Início | ✗ Digita na hora | ✓ Pergunta o grão",
+              "Durante | ✗ Silêncio | ✓ Narra o plano",
+              "Validação | ✗ Se rodou, está certo | ✓ Testa empates e nulos",
+              "Final | ✗ Entrega a query | ✓ Conecta ao negócio"
+            ],
+            "destaque_inferior": "A técnica pode ser igual: a postura decide a vaga"
+          }
+        },
+        {
+          "narracao": "Seu próximo passo: pegue a questão do segundo maior salário e resolva hoje, em voz alta, com cronômetro de quinze minutos. E agora a provocação para os comentários. Se o entrevistador pedisse o segundo maior salário, mas um departamento tivesse só um funcionário, você devolveria esse departamento com valor nulo ou deixaria de fora? Justifique a sua escolha. Não existe resposta única, e é isso que torna a discussão interessante.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Provocação para os comentários",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Departamento com um só funcionário: *nulo ou fora*?"
+            ],
+            "destaque_inferior": "Responda nos comentários e justifique a sua escolha"
+          }
+        }
+      ]
+    }
+  ]
+}
