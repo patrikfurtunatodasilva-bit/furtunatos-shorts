@@ -1,0 +1,77 @@
+{
+  "id": "2026-12-11-cifrao-referencia",
+  "data_publicacao": "2026-12-11T20:00:00-03:00",
+  "tema": "Referência absoluta: o que o cifrão ($) faz numa fórmula do Excel",
+  "formato": "mito-verdade",
+  "tag": "Excel",
+  "cenas": [
+    {
+      "tipo": "hook",
+      "dur": 3.4,
+      "tag": "MITO OU VERDADE",
+      "texto": "Você sabe usar o *$* no Excel?",
+      "tamanho": 92,
+      "sub": "Copiou a fórmula e deu tudo errado?"
+    },
+    {
+      "tipo": "lista",
+      "dur": 7.5,
+      "titulo": "*Mito* ou verdade?",
+      "intervalo": 0.7,
+      "itens": [
+        {"texto": "O $ muda o resultado da conta", "ok": false},
+        {"texto": "O $ trava a referência ao copiar", "ok": true},
+        {"texto": "F4 coloca o $ para você", "ok": true},
+        {"texto": "$A1 trava a linha 1", "ok": false}
+      ]
+    },
+    {
+      "tipo": "formula",
+      "dur": 7.2,
+      "titulo": "*Comissão* fixa em E1",
+      "formula": "=B2*$E$1",
+      "tamanho": 46,
+      "explica": [
+        ["B2", "muda a cada linha copiada"],
+        ["$E$1", "fica sempre na célula E1"]
+      ],
+      "legenda": "Sem o $, a linha 3 busca E2 e *quebra*."
+    },
+    {
+      "tipo": "lista",
+      "dur": 6.0,
+      "titulo": "Os *3 tipos* de trava",
+      "intervalo": 0.6,
+      "itens": [
+        {"texto": "$A$1 trava coluna e linha", "ok": true},
+        {"texto": "A$1 trava só a linha", "ok": true},
+        {"texto": "$A1 trava só a coluna", "ok": true}
+      ]
+    },
+    {
+      "tipo": "cta",
+      "dur": 3.6,
+      "texto": "Aperte *F4* e veja",
+      "sub": "Siga @furtunatos: 1 dica de dados por dia"
+    }
+  ],
+  "seo": {
+    "titulo": "Cifrão $ no Excel: referência absoluta sem mistério #shorts",
+    "descricao": "Para que serve o cifrão ($) nas fórmulas do Excel? Ele não muda o resultado da conta: só trava a referência quando você copia a fórmula. Use $E$1 para fixar uma célula, A$1 para travar só a linha e $A1 para travar só a coluna. A tecla F4 alterna entre os tipos.\n\nFórmula do vídeo:\n=B2*$E$1\n\nTodo dia uma dica rápida de Excel, Power BI e dados. Siga @furtunatos!\n\n#excel #referenciaabsoluta #formulasexcel #dicasdeexcel #exceliniciante #dados #shorts",
+    "tags": [
+      "referência absoluta excel",
+      "cifrão excel",
+      "como travar célula excel",
+      "referência relativa e absoluta",
+      "referência mista excel",
+      "tecla f4 excel",
+      "fórmulas excel",
+      "dicas de excel",
+      "excel para iniciantes",
+      "análise de dados",
+      "furtunatos"
+    ],
+    "categoria_id": "27",
+    "idioma": "pt-BR"
+  }
+}
