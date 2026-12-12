@@ -1,0 +1,83 @@
+{
+  "id": "2026-12-12-kpi-contexto",
+  "data_publicacao": "2026-12-12T20:00:00-03:00",
+  "tema": "Card de KPI sem contexto: compare com a meta e com o ano anterior",
+  "formato": "numero-curioso",
+  "tag": "Dashboard",
+  "cenas": [
+    {
+      "tipo": "hook",
+      "dur": 3.5,
+      "tag": "NÚMERO CURIOSO",
+      "texto": "R$ 1,2 milhão é *bom* ou ruim?",
+      "tamanho": 92,
+      "sub": "Sozinho, nenhum KPI responde isso."
+    },
+    {
+      "tipo": "grafico",
+      "dur": 6.5,
+      "titulo": "O mesmo número com *contexto*",
+      "barras": [
+        {"rotulo": "Realizado", "valor": 1.2},
+        {"rotulo": "Meta", "valor": 1.5},
+        {"rotulo": "Ano ant.", "valor": 0.9}
+      ],
+      "prefixo": "R$ ",
+      "sufixo": " mi",
+      "decimais": 1,
+      "destaque": 0,
+      "legenda": "80% da meta, mas *+33%* sobre o ano passado."
+    },
+    {
+      "tipo": "formula",
+      "dur": 7.0,
+      "titulo": "Variação em *%* no Excel",
+      "formula": "=(B2-C2)/C2",
+      "tamanho": 46,
+      "explica": [
+        ["B2", "valor realizado"],
+        ["C2", "ano anterior (ou a meta)"],
+        ["/C2", "divide pela base de comparação"]
+      ],
+      "legenda": "Formate como %: (1,2-0,9)/0,9 = *33%*"
+    },
+    {
+      "tipo": "lista",
+      "dur": 6.0,
+      "titulo": "Todo KPI precisa de *contexto*",
+      "intervalo": 0.6,
+      "itens": [
+        {"texto": "Número sozinho no card", "ok": false},
+        {"texto": "Compare com a meta", "ok": true},
+        {"texto": "Compare com o período anterior", "ok": true},
+        {"texto": "Mostre a variação em %", "ok": true}
+      ]
+    },
+    {
+      "tipo": "cta",
+      "dur": 3.5,
+      "texto": "Revise seus *cards* hoje",
+      "sub": "Siga @furtunatos: 1 dica de dados por dia"
+    }
+  ],
+  "seo": {
+    "titulo": "KPI no dashboard: número sozinho não diz nada #shorts",
+    "descricao": "Um card de KPI com R$ 1,2 milhão é bom ou ruim? Sem contexto, ninguém sabe. Compare com a meta e com o período anterior e mostre a variação em %: o mesmo número vira 80% da meta e +33% sobre o ano passado.\n\nFórmula do vídeo (variação %):\n=(B2-C2)/C2\n\nTodo dia uma dica rápida de Excel, Power BI e dados. Siga @furtunatos!\n\n#dashboard #kpi #powerbi #excel #visualizacaodedados #dados #shorts",
+    "tags": [
+      "kpi dashboard",
+      "card de kpi",
+      "kpi com meta",
+      "variação percentual excel",
+      "comparar com ano anterior",
+      "indicadores de desempenho",
+      "dashboard power bi",
+      "visualização de dados",
+      "boas práticas dashboard",
+      "business intelligence",
+      "análise de dados",
+      "furtunatos"
+    ],
+    "categoria_id": "27",
+    "idioma": "pt-BR"
+  }
+}
