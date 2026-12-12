@@ -1,0 +1,375 @@
+{
+  "id": "2026-12-13-medida-coluna-calculada-power-bi",
+  "data_publicacao": "2026-12-13T11:00:00-03:00",
+  "tema": "Medida ou coluna calculada no Power BI: como decidir, o erro da média de percentuais e o impacto na performance do modelo",
+  "categoria": "BI",
+  "titulo_youtube": "Medida ou Coluna Calculada no Power BI: o guia definitivo",
+  "thumbnail_texto": "MEDIDA OU *COLUNA*?",
+  "descricao_youtube": "Sua margem no Power BI não bate com o ERP? Muitas vezes a culpa é de uma coluna calculada que deveria ser medida. Neste vídeo você entende a diferença entre medida e coluna calculada no Power BI: quando cada uma é calculada, contexto de linha versus contexto de filtro, o erro clássico da média de percentuais, quando a coluna é a escolha certa (segmentação, eixo e relacionamento), por que criar colunas no Power Query ou no banco de dados, e um caso ilustrativo de modelo que ficou menor e com refresh mais rápido.\n\nCapítulos:\n{{CAPITULOS}}\n\nCódigo do vídeo:\nMargem % =\nDIVIDE ( SUM ( fVendas[Lucro] ), SUM ( fVendas[Receita] ) )\n\nFaixa de Preço =\nSWITCH ( TRUE (), dProduto[Preco] < 50, \"Até R$ 50\", dProduto[Preco] < 200, \"R$ 50 a 200\", \"Acima de R$ 200\" )\n\n= Table.AddColumn(Fonte, \"Faixa de Preço\", each if [Preco] < 50 then \"Até R$ 50\" else if [Preco] < 200 then \"R$ 50 a 200\" else \"Acima de R$ 200\", type text)\n\nInscreva-se no @furtunatos para mais conteúdo de dados, BI e IA sem enrolação.\n\n#powerbi #dax #powerquery #businessintelligence #modelagemdedados #dados",
+  "tags": [
+    "medida ou coluna calculada",
+    "coluna calculada power bi",
+    "medida dax",
+    "contexto de linha",
+    "contexto de filtro",
+    "performance power bi",
+    "power query",
+    "modelagem de dados",
+    "power bi",
+    "dax",
+    "business intelligence",
+    "dados",
+    "furtunatos"
+  ],
+  "capitulos": [
+    {
+      "numero": 1,
+      "titulo_capitulo": "A margem que ninguém confere",
+      "cenas": [
+        {
+          "narracao": "Reunião de resultados. O diretor comercial olha o cartão de margem no Power BI e vê trinta e oito por cento. O financeiro, com a mesma base no ERP, chega a vinte e nove. Mesmos dados, mesmo período, duas respostas. Depois de dois dias de investigação, a causa aparece: alguém criou a margem como coluna calculada na tabela de vendas e o visual somou, ou fez a média, de percentuais linha a linha. O número estava errado havia meses.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Mesma base, duas margens diferentes",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "*Margem no Power BI* | 38% | coluna calculada",
+              "Margem no ERP | 29% | lucro dividido por receita",
+              "Tempo para achar a causa | 2 dias | investigação manual"
+            ],
+            "destaque_inferior": "Números ilustrativos: um erro de modelagem, não de dado"
+          }
+        },
+        {
+          "narracao": "Esse erro nasce de uma dúvida que todo analista de Power BI tem no começo: isso aqui deve ser medida ou coluna calculada? Neste vídeo você vai entender o que acontece por baixo de cada uma, quando cada uma faz sentido, o código certo em DAX e em Power Query, um caso ilustrativo de modelo que ficou leve e rápido, e a regra que os seniores usam para decidir em segundos.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "O que você vai dominar hoje",
+            "linguagem_ou_subtipo": "roteiro",
+            "conteudo_visual": [
+              "Medida ou coluna: a decisão que muda o número",
+              "Como cada uma funciona por dentro",
+              "Quando a coluna é a escolha certa",
+              "O código certo em DAX e M",
+              "Caso ilustrativo de performance",
+              "A regra de decisão do sênior"
+            ],
+            "destaque_inferior": "Decidir certo aqui evita número errado e modelo pesado"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo_capitulo": "Como cada uma funciona",
+      "cenas": [
+        {
+          "narracao": "A diferença começa no momento do cálculo. A coluna calculada é avaliada na atualização do modelo, linha por linha, e o resultado fica gravado na tabela, ocupando memória como qualquer outra coluna. A medida não guarda nada. Ela é calculada na hora da consulta, toda vez que um visual pede um número, respeitando os filtros que estão ativos naquele momento: a segmentação, a linha da matriz, o clique no gráfico.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Coluna calculada versus medida",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Critério | Coluna calculada | Medida",
+              "Quando calcula | Na atualização | Na consulta",
+              "Onde fica | Gravada na tabela | Não armazena",
+              "Contexto | Linha | Filtro",
+              "Ocupa memória | ✗ Sim | ✓ Não",
+              "Reage a filtros | ✗ Não | ✓ Sim"
+            ],
+            "destaque_inferior": "Coluna é foto tirada no refresh; medida é cálculo ao vivo"
+          }
+        },
+        {
+          "narracao": "Na prática, isso define o que cada uma consegue fazer. A coluna calculada enxerga a linha atual: o preço daquele item, a data daquele pedido. Por isso ela serve para classificar, agrupar e filtrar. A medida enxerga o conjunto de linhas que sobrou depois dos filtros. Por isso ela serve para agregar: total, média, percentual, variação. Confundir as duas é tentar resolver com a ferramenta de linha um problema que é de conjunto.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "Do dado ao visual",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "Fonte: ERP e planilhas",
+              "Power Query: limpeza",
+              "Modelo: tabelas e colunas",
+              "Medidas: cálculo ao vivo",
+              "Visual: resposta filtrada"
+            ],
+            "destaque_inferior": "A coluna vive no modelo; a medida vive na pergunta"
+          }
+        },
+        {
+          "narracao": "Existe ainda um custo escondido. O motor do Power BI comprime cada coluna, e a compressão funciona melhor com poucos valores distintos. Uma coluna calculada com valores decimais únicos em uma tabela de milhões de linhas comprime mal, aumenta o arquivo e deixa a atualização mais lenta. Ou seja: além do risco de número errado, a escolha errada cobra em memória e em tempo de refresh.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "O custo invisível da coluna",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Toda coluna calculada é gravada e comprimida",
+              "✗ Muitos valores distintos comprimem mal",
+              "✗ Arquivo maior e refresh mais lento",
+              "✓ Poucos valores distintos custam pouco"
+            ],
+            "destaque_inferior": "Coluna na tabela fato de milhões de linhas pesa caro"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo_capitulo": "O erro da média de percentuais",
+      "cenas": [
+        {
+          "narracao": "Voltando à margem do começo. A coluna calculada divide o lucro pela receita em cada linha de venda. Só que, quando o visual agrega essa coluna, ele soma ou faz a média de percentuais. Uma venda de dez reais com cinquenta por cento de margem pesa o mesmo que uma venda de cem mil reais com dez por cento. O resultado é matematicamente errado, mesmo com todos os dados certos.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Errado: margem como coluna calculada",
+            "linguagem_ou_subtipo": "dax",
+            "conteudo_visual": [
+              "-- Coluna calculada na tabela fVendas",
+              "Margem % Linha =",
+              "DIVIDE ( fVendas[Lucro], fVendas[Receita] )",
+              "",
+              "-- No visual: média de percentuais",
+              "-- Venda de R$ 10 com 50% pesa igual",
+              "-- a uma venda de R$ 100.000 com 10%"
+            ],
+            "destaque_inferior": "Média de percentuais não é percentual do total"
+          }
+        },
+        {
+          "narracao": "O jeito certo é uma medida que soma o lucro, soma a receita e só depois divide. Assim a margem é sempre a razão entre os totais do contexto atual: do mês, da região, do produto ou da empresa inteira. A função DIVIDE ainda protege contra divisão por zero, devolvendo vazio em vez de erro. É uma linha de código que resolve meses de número divergente entre o Power BI e o ERP.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Certo: margem como medida",
+            "linguagem_ou_subtipo": "dax",
+            "conteudo_visual": [
+              "Margem % =",
+              "DIVIDE (",
+              "    SUM ( fVendas[Lucro] ),",
+              "    SUM ( fVendas[Receita] )",
+              ")",
+              "",
+              "-- Soma primeiro, divide depois",
+              "-- Funciona em qualquer nível do visual"
+            ],
+            "destaque_inferior": "Razão de totais: o mesmo número do ERP"
+          }
+        },
+        {
+          "narracao": "Essa regra vale para qualquer métrica não aditiva: ticket médio, taxa de conversão, giro de estoque, custo por cliente. Sempre que o número for uma divisão ou uma média, ele precisa ser calculado depois da agregação, e isso é trabalho de medida. Se você encontrar uma coluna percentual na tabela fato de um modelo, desconfie primeiro dela quando os totais não baterem.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Métricas que exigem medida",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Toda razão é calculada depois de agregar",
+              "✓ Margem percentual",
+              "✓ Ticket médio",
+              "✓ Taxa de conversão",
+              "✓ Giro de estoque",
+              "✓ Custo por cliente"
+            ],
+            "destaque_inferior": "Divisão ou média no total? Medida, sempre"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo_capitulo": "Quando a coluna é certa",
+      "cenas": [
+        {
+          "narracao": "Isso não quer dizer que coluna calculada é proibida. Ela é a escolha certa quando você precisa do valor para fatiar o relatório: usar em segmentação, no eixo de um gráfico, na linha de uma matriz ou como chave de relacionamento. Medida não pode ser usada como segmentação nem como eixo. Uma faixa de preço, uma classificação de cliente ou um período fiscal precisam existir como coluna.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Use coluna quando precisar fatiar",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Uso no relatório | Coluna | Medida",
+              "Segmentação | ✓ Sim | ✗ Não",
+              "Eixo do gráfico | ✓ Sim | ✗ Não",
+              "Chave de relacionamento | ✓ Sim | ✗ Não",
+              "Valor agregado no cartão | ✗ Evite | ✓ Sim"
+            ],
+            "destaque_inferior": "Se vai virar filtro ou eixo, precisa ser coluna"
+          }
+        },
+        {
+          "narracao": "Veja uma faixa de preço criada na dimensão de produto. Ela classifica cada produto em três grupos e passa a funcionar como segmentação e eixo. Repare em dois detalhes. Primeiro, ela está na dimensão, que tem poucos milhares de linhas, e não na fato com milhões. Segundo, ela tem só três valores distintos, então comprime quase de graça.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Coluna legítima na dimensão",
+            "linguagem_ou_subtipo": "dax",
+            "conteudo_visual": [
+              "-- Coluna calculada em dProduto",
+              "Faixa de Preço =",
+              "SWITCH (",
+              "    TRUE (),",
+              "    dProduto[Preco] < 50, \"Até R$ 50\",",
+              "    dProduto[Preco] < 200, \"R$ 50 a 200\",",
+              "    \"Acima de R$ 200\"",
+              ")"
+            ],
+            "destaque_inferior": "Poucas linhas e poucos valores: custo quase zero"
+          }
+        },
+        {
+          "narracao": "Mesmo quando a coluna é necessária, existe um lugar melhor para criá-la: antes do modelo. Uma regra muito citada na comunidade de Power BI diz para transformar os dados o mais cedo possível e o mais tarde necessário. Na prática, se a coluna depende só da própria linha, ela deveria nascer no banco de dados ou no Power Query, não em DAX.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "Onde criar a coluna",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "Banco de dados: ideal",
+              "Power Query: muito bom",
+              "Coluna DAX: último recurso"
+            ],
+            "destaque_inferior": "O mais cedo possível, o mais tarde necessário"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "titulo_capitulo": "A mesma coluna no Power Query",
+      "cenas": [
+        {
+          "narracao": "Aqui está a mesma faixa de preço escrita em linguagem M, no Power Query. A função Table.AddColumn cria a coluna durante a carga, e o último argumento define o tipo como texto. O resultado no relatório é idêntico, mas a coluna é processada junto com a importação, entra no modelo como uma coluna comum e fica documentada nas etapas da consulta, à vista de quem der manutenção.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Faixa de preço em Power Query",
+            "linguagem_ou_subtipo": "m",
+            "conteudo_visual": [
+              "= Table.AddColumn(",
+              "    Fonte,",
+              "    \"Faixa de Preço\",",
+              "    each if [Preco] < 50 then \"Até R$ 50\"",
+              "        else if [Preco] < 200 then \"R$ 50 a 200\"",
+              "        else \"Acima de R$ 200\",",
+              "    type text",
+              ")"
+            ],
+            "destaque_inferior": "Mesma lógica, criada na carga e não no modelo"
+          }
+        },
+        {
+          "narracao": "Então, quando a coluna DAX ainda é a melhor opção? Quando o cálculo precisa olhar outras tabelas ou outras linhas do modelo já montado. Por exemplo, trazer o total de compras de cada cliente para classificá-lo como bronze, prata ou ouro, usando relacionamentos e agregações. Fazer isso no Power Query exigiria mesclar consultas e agrupar, o que muitas vezes fica mais lento e mais difícil de manter.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Quando a coluna DAX vence",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Coluna DAX faz sentido quando depende do modelo",
+              "✓ Usa relacionamentos entre tabelas",
+              "✓ Agrega outras linhas, como total do cliente",
+              "✓ Gera classificação para segmentar",
+              "✗ Só lê a própria linha? Leve para o Power Query"
+            ],
+            "destaque_inferior": "Depende do modelo pronto? Aí a coluna DAX se justifica"
+          }
+        },
+        {
+          "narracao": "E como saber quais colunas estão pesando no seu modelo? A ferramenta gratuita DAX Studio tem o VertiPaq Analyzer, que mostra o tamanho de cada coluna em memória e a quantidade de valores distintos. Em quase todo modelo que chega para revisão, as primeiras posições do ranking são colunas calculadas na tabela fato, como esta margem por linha. É por elas que a limpeza começa.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Tamanho das colunas em memória",
+            "linguagem_ou_subtipo": "barras",
+            "conteudo_visual": [
+              "*Margem % Linha* | 610 | MB",
+              "Valor c/ Desconto | 480 | MB",
+              "ID Pedido | 350 | MB",
+              "Mês por Extenso | 40 | MB",
+              "Faixa de Preço | 12 | MB"
+            ],
+            "destaque_inferior": "Valores ilustrativos: decimal único na fato pesa mais"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "titulo_capitulo": "Caso ilustrativo de performance",
+      "cenas": [
+        {
+          "narracao": "Agora um caso ilustrativo, com números de exemplo. Um varejista tinha uma tabela de vendas com trinta milhões de linhas e seis colunas calculadas nela: margem percentual, valor com desconto, mês por extenso, faixa de preço e duas flags de status. O arquivo passava de dois gigas, a atualização levava quarenta e oito minutos e os totais de margem não batiam com o ERP.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "O modelo antes da revisão",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "fVendas: 30 milhões de linhas",
+              "6 colunas DAX na fato",
+              "Arquivo: 2,1 GB",
+              "Refresh: 48 minutos"
+            ],
+            "destaque_inferior": "Cenário ilustrativo: colunas no lugar errado"
+          }
+        },
+        {
+          "narracao": "A revisão seguiu a regra do vídeo. Margem e valor com desconto viraram medidas. Mês por extenso e faixa de preço foram para as dimensões de calendário e de produto. As flags passaram a ser calculadas no banco de dados. O arquivo caiu para menos da metade, a atualização ficou duas vezes e meia mais rápida e, principalmente, a margem passou a bater com o financeiro.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Depois de mover as colunas",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "Tamanho do arquivo | 0,9 GB | antes: 2,1 GB",
+              "*Refresh* | 19 min | antes: 48 min",
+              "Colunas DAX na fato | 0 | antes: 6",
+              "Margem vs. ERP | igual | antes: 9 pontos de diferença"
+            ],
+            "destaque_inferior": "Números ilustrativos: modelo menor, número certo"
+          }
+        },
+        {
+          "narracao": "Repare que nenhuma regra de negócio foi perdida. Cada cálculo apenas foi para o lugar certo. E o ganho vai além da performance: com medidas centralizadas, o time passa a ter uma única definição de margem, reaproveitada em todos os relatórios, em vez de uma coluna diferente em cada arquivo. Isso é governança na prática, e é o tipo de melhoria que um gestor percebe.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Para onde foi cada cálculo",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Cálculo | Antes | Depois",
+              "Margem percentual | Coluna na fato | Medida",
+              "Valor com desconto | Coluna na fato | Medida",
+              "Mês por extenso | Coluna na fato | dCalendario",
+              "Faixa de preço | Coluna na fato | dProduto",
+              "Flags de status | Coluna na fato | Banco de dados"
+            ],
+            "destaque_inferior": "Mesma regra de negócio, no lugar certo"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "titulo_capitulo": "A regra do analista sênior",
+      "cenas": [
+        {
+          "narracao": "Resumindo em três perguntas. Primeira: o valor precisa reagir aos filtros ou é uma razão? Então é medida. Segunda: precisa virar segmentação, eixo ou relacionamento? Então é coluna. Terceira: essa coluna depende só da própria linha? Então crie no banco ou no Power Query. O júnior cria o que funciona na tela; o sênior pensa em quem vai confiar no número e em quanto o modelo custa para atualizar.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Três perguntas antes de criar",
+            "linguagem_ou_subtipo": "decisao",
+            "conteudo_visual": [
+              "A decisão leva dez segundos com estas perguntas",
+              "Reage a filtro ou é razão? Medida",
+              "Vira filtro, eixo ou chave? Coluna",
+              "Só lê a própria linha? Banco ou Power Query"
+            ],
+            "destaque_inferior": "Pense em quem confia no número, não só na tela"
+          }
+        },
+        {
+          "narracao": "Agora a provocação. Abra o seu modelo mais importante e conte quantas colunas calculadas existem na tabela fato. Quantas delas deveriam ser medidas? E quantas deveriam ter nascido no Power Query? Escreve nos comentários o número que você encontrou e qual foi a coluna mais estranha. Se este vídeo ajudou, se inscreve no canal, porque amanhã tem mais conteúdo de dados sem enrolação.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Desafio para o seu modelo",
+            "linguagem_ou_subtipo": "desafio",
+            "conteudo_visual": [
+              "Quantas colunas calculadas tem a sua tabela fato?"
+            ],
+            "destaque_inferior": "Comenta o número que você encontrou"
+          }
+        }
+      ]
+    }
+  ]
+}
