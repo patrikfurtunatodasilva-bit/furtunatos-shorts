@@ -1,0 +1,384 @@
+{
+  "id": "2026-12-14-inteligencia-tempo-dax",
+  "data_publicacao": "2026-12-14T11:00:00-03:00",
+  "tema": "Inteligência de tempo no DAX: tabela calendário, acumulado no ano, ano anterior, variação, média móvel e a armadilha do mês incompleto",
+  "categoria": "SQL/DAX",
+  "titulo_youtube": "Inteligência de Tempo no DAX: YTD e ano anterior",
+  "thumbnail_texto": "ANO ANTERIOR *CERTO*",
+  "descricao_youtube": "O painel mostra queda de cinquenta e oito por cento em dezembro, mas a venda não caiu: a medida comparou treze dias deste ano com o mês inteiro do ano passado. Neste vídeo você aprende inteligência de tempo no DAX do jeito certo: por que tudo começa numa tabela calendário contínua e marcada como tabela de datas, como escrever acumulado no ano (YTD), ano anterior com SAMEPERIODLASTYEAR, variação percentual com DIVIDE, ano fiscal com DATESYTD e média móvel de doze meses com DATESINPERIOD. Também mostramos os erros que fazem o número mentir (data/hora automática, data da tabela fato, calendário com buracos) e um estudo de caso ilustrativo corrigindo a comparação de mês incompleto.\n\nCapítulos:\n{{CAPITULOS}}\n\nCódigo do vídeo (DAX):\nVendas YTD = CALCULATE ( [Vendas Total], DATESYTD ( Calendario[Data] ) )\nVendas AA = CALCULATE ( [Vendas Total], SAMEPERIODLASTYEAR ( Calendario[Data] ) )\n% Variação AA = DIVIDE ( [Vendas Total] - [Vendas AA], [Vendas AA] )\nDataComVendas = Calendario[Data] <= MAX ( Vendas[Data] )\nVendas AA Comparável = CALCULATE ( [Vendas Total], CALCULATETABLE ( SAMEPERIODLASTYEAR ( Calendario[Data] ), Calendario[DataComVendas] = TRUE () ) )\n\nInscreva-se no @furtunatos para mais conteúdo de dados, BI e IA sem enrolação.\n\n#dax #powerbi #inteligenciadetempo #businessintelligence #analisededados #dados",
+  "tags": [
+    "inteligência de tempo dax",
+    "time intelligence power bi",
+    "sameperiodlastyear",
+    "datesytd acumulado no ano",
+    "tabela calendário power bi",
+    "ano anterior dax",
+    "média móvel dax",
+    "variação percentual power bi",
+    "dax avançado",
+    "medidas dax",
+    "power bi",
+    "business intelligence",
+    "análise de dados",
+    "furtunatos"
+  ],
+  "capitulos": [
+    {
+      "numero": 1,
+      "titulo_capitulo": "A queda que não existia",
+      "cenas": [
+        {
+          "narracao": "Dia treze de dezembro. O diretor financeiro abre o painel e lê: vendas de dezembro caíram cinquenta e oito por cento contra o ano passado. Ele convoca uma reunião de emergência. Só que não houve queda nenhuma. O painel comparou treze dias deste ano com o mês inteiro do ano passado. A fórmula de ano anterior estava sintaticamente perfeita. O que faltava era entender como o DAX enxerga o tempo. E o mais comum: ninguém percebe o erro até alguém tomar uma decisão baseada nele.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Uma falsa queda no card",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "Dezembro 2026 | R$ 410 mil | só 13 dias",
+              "Dezembro 2025 | R$ 980 mil | mês completo",
+              "*Variação no card* | -58% | queda falsa"
+            ],
+            "destaque_inferior": "Números ilustrativos: comparação de períodos desiguais"
+          }
+        },
+        {
+          "narracao": "Esse é o assunto de hoje: inteligência de tempo no DAX. Você vai ver por que tudo começa numa tabela calendário, como escrever acumulado no ano, ano anterior, variação e média móvel com DAX real, quais erros fazem o número mentir e como corrigir justamente essa comparação de mês incompleto. No final, as decisões que separam o júnior do sênior quando o assunto é comparar períodos. Tudo com código que você pode copiar e testar no seu modelo ainda hoje.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "O que você vai dominar hoje",
+            "linguagem_ou_subtipo": "roteiro",
+            "conteudo_visual": [
+              "Comparar períodos exige um *calendário* confiável",
+              "Tabela calendário do jeito certo",
+              "YTD, ano anterior e variação",
+              "Ano fiscal e média móvel",
+              "Erros que fazem o número mentir",
+              "Correção do mês incompleto"
+            ],
+            "destaque_inferior": "Tudo com DAX real, pronto para copiar"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo_capitulo": "Tudo começa no calendário",
+      "cenas": [
+        {
+          "narracao": "As funções de inteligência de tempo não olham para a sua tabela de vendas. Elas olham para uma tabela de datas. Essa tabela calendário fica ligada à fato por um relacionamento de um para muitos, igual a produto ou cliente. Ela precisa ter uma linha por dia, sem buracos, cobrindo anos completos. Se faltar um único dia, funções como acumulado no ano e ano anterior passam a devolver números errados ou simplesmente vazios.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "O calendário no modelo estrela",
+            "linguagem_ou_subtipo": "estrela",
+            "conteudo_visual": [
+              "Vendas: Data, Valor",
+              "Calendário: um dia por linha",
+              "Produto: categoria",
+              "Cliente: segmento",
+              "Loja: região"
+            ],
+            "destaque_inferior": "Datas contínuas e anos completos, sem exceção"
+          }
+        },
+        {
+          "narracao": "Dá para criar o calendário em DAX com poucas linhas. A função CALENDAR gera todos os dias entre duas datas. O SELECTCOLUMNS renomeia a coluna para Data, e o ADDCOLUMNS acrescenta ano, número do mês, nome do mês e a chave ano mês. Repare que as datas vão do primeiro de janeiro ao trinta e um de dezembro. Em produção, o ideal é calcular esses limites a partir da menor e da maior data da fato.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Tabela calendário em DAX",
+            "linguagem_ou_subtipo": "dax",
+            "conteudo_visual": [
+              "Calendario =",
+              "VAR Base =",
+              "    CALENDAR ( DATE ( 2024, 1, 1 ), DATE ( 2026, 12, 31 ) )",
+              "RETURN",
+              "    ADDCOLUMNS (",
+              "        SELECTCOLUMNS ( Base, \"Data\", [Date] ),",
+              "        \"Ano\", YEAR ( [Data] ),",
+              "        \"Mês Nº\", MONTH ( [Data] ),",
+              "        \"Mês\", FORMAT ( [Data], \"mmm\" ),",
+              "        \"Ano-Mês\", FORMAT ( [Data], \"yyyy-mm\" )",
+              "    )"
+            ],
+            "destaque_inferior": "Um dia por linha, de janeiro a dezembro"
+          }
+        },
+        {
+          "narracao": "Criar a tabela não basta. Marque o calendário como tabela de datas, para o Power BI validar que não existem dias repetidos nem faltando. Desative a data e hora automática nas opções do arquivo. E garanta que o relacionamento com a fato esteja ativo, usando a coluna de data. Esses três cuidados levam dois minutos e evitam semanas de número estranho. E quando aparecer um resultado estranho, esse checklist é o primeiro lugar para olhar.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Checklist do calendário",
+            "linguagem_ou_subtipo": "checklist",
+            "conteudo_visual": [
+              "Antes de qualquer medida de tempo",
+              "✓ Marcar como tabela de datas",
+              "✓ Desativar data/hora automática",
+              "✓ Relacionamento ativo pela data",
+              "✓ Anos completos, sem buracos"
+            ],
+            "destaque_inferior": "Dois minutos de cuidado, semanas sem retrabalho"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo_capitulo": "YTD, ano anterior e variação",
+      "cenas": [
+        {
+          "narracao": "Com o calendário pronto, as medidas ficam curtas. Vendas YTD usa CALCULATE com DATESYTD, que devolve as datas do primeiro de janeiro até a última data do contexto. Vendas do ano anterior usa SAMEPERIODLASTYEAR, que desloca as datas do contexto um ano para trás. E a variação percentual usa DIVIDE, que trata a divisão por zero sem erro quando não existe venda no ano anterior. Repare que nenhuma delas repete a lógica de soma: todas reaproveitam a medida base.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "As três medidas essenciais",
+            "linguagem_ou_subtipo": "dax",
+            "conteudo_visual": [
+              "Vendas Total = SUM ( Vendas[Valor] )",
+              "",
+              "Vendas YTD =",
+              "CALCULATE ( [Vendas Total], DATESYTD ( Calendario[Data] ) )",
+              "",
+              "Vendas AA =",
+              "CALCULATE ( [Vendas Total], SAMEPERIODLASTYEAR ( Calendario[Data] ) )",
+              "",
+              "% Variação AA =",
+              "DIVIDE ( [Vendas Total] - [Vendas AA], [Vendas AA] )"
+            ],
+            "destaque_inferior": "Medida base simples, variações de tempo via CALCULATE"
+          }
+        },
+        {
+          "narracao": "Por trás dessas medidas acontece sempre a mesma coisa. A célula do visual define um conjunto de datas, por exemplo, março de dois mil e vinte e seis. A função de tempo recebe essas datas e devolve outro conjunto: março do ano anterior, ou janeiro a março. O CALCULATE troca o filtro original por esse novo conjunto, e só então a soma é feita na tabela fato.",
+          "tipo_visual": "diagrama_arquitetura",
+          "elemento_visual": {
+            "titulo_tela": "Como a função de tempo filtra",
+            "linguagem_ou_subtipo": "arquitetura",
+            "conteudo_visual": [
+              "Célula: março de 2026",
+              "Datas do contexto: 31 dias",
+              "Função de tempo: novo conjunto",
+              "CALCULATE: troca o filtro",
+              "Fato: soma o período novo"
+            ],
+            "destaque_inferior": "Função de tempo = função que devolve uma tabela de datas"
+          }
+        },
+        {
+          "narracao": "Na prática, a matriz fica assim. Março somou trezentos e dez mil. O acumulado no ano já está em oitocentos e noventa mil. Março do ano passado foi de duzentos e setenta mil, então a variação é de quinze por cento. Quatro números, uma leitura completa: o gestor sabe onde está, de onde veio e se está melhorando. Sem o ano anterior, os trezentos e dez mil sozinhos não diriam nada.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Março de 2026 com contexto",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "Vendas mês (R$) | 310 mil | março",
+              "Vendas YTD (R$) | 890 mil | jan a mar",
+              "Vendas AA (R$) | 270 mil | março 2025",
+              "*Var % AA* | +15% | contra o ano anterior"
+            ],
+            "destaque_inferior": "Números ilustrativos de uma matriz mensal"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo_capitulo": "Ano fiscal e média móvel",
+      "cenas": [
+        {
+          "narracao": "Além das duas funções básicas, vale conhecer outras três. DATEADD desloca o período em dias, meses, trimestres ou anos, para frente ou para trás. PARALLELPERIOD devolve o período cheio deslocado, mesmo que o contexto seja um único dia. E DATESINPERIOD monta uma janela de tamanho fixo a partir de uma data, perfeita para médias móveis. Todas recebem a coluna de data do calendário, nunca a data da tabela fato.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Funções de tempo que valem saber",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Função | O que devolve | Uso típico",
+              "DATESYTD | Início do ano até a data | Acumulado no ano",
+              "SAMEPERIODLASTYEAR | Mesmo período, um ano antes | Ano anterior",
+              "DATEADD | Período deslocado N vezes | Mês anterior",
+              "PARALLELPERIOD | Período cheio deslocado | Trimestre anterior",
+              "DATESINPERIOD | Janela de tamanho fixo | Últimos 12 meses"
+            ],
+            "destaque_inferior": "Todas recebem a coluna de data do calendário"
+          }
+        },
+        {
+          "narracao": "Muita empresa não fecha o ano em dezembro. Se o ano fiscal termina em trinta de junho, basta passar essa data como segundo argumento do DATESYTD. Já a média móvel de doze meses usa DATESINPERIOD: a partir da última data do contexto, volta doze meses. Divida esse total por doze e você tem uma média que ignora a sazonalidade de um mês isolado. O mesmo padrão funciona para três ou seis meses, basta trocar o número.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Ano fiscal e últimos 12 meses",
+            "linguagem_ou_subtipo": "dax",
+            "conteudo_visual": [
+              "Vendas YTD Fiscal =",
+              "CALCULATE (",
+              "    [Vendas Total],",
+              "    DATESYTD ( Calendario[Data], \"06-30\" )",
+              ")",
+              "",
+              "Vendas 12M =",
+              "CALCULATE (",
+              "    [Vendas Total],",
+              "    DATESINPERIOD (",
+              "        Calendario[Data], MAX ( Calendario[Data] ), -12, MONTH",
+              "    )",
+              ")"
+            ],
+            "destaque_inferior": "\"06-30\" = o ano fiscal termina em 30 de junho"
+          }
+        },
+        {
+          "narracao": "Por que isso importa para o negócio? Varejo vende muito mais em dezembro, agro concentra receita na safra. Olhando mês a mês, qualquer comparação parece uma montanha russa. Os últimos doze meses mostram a tendência real e respondem a pergunta que a diretoria de fato faz: estamos crescendo ou não? E o analista que entrega essa visão deixa de ser quem tira relatório e passa a ser quem explica o negócio.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Tendência vence sazonalidade",
+            "linguagem_ou_subtipo": "impacto",
+            "conteudo_visual": [
+              "Doze meses móveis mostram a *tendência* que o mês isolado esconde"
+            ],
+            "destaque_inferior": "Diretoria pergunta tendência, não o pico de um mês"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "titulo_capitulo": "Erros que fazem mentir",
+      "cenas": [
+        {
+          "narracao": "O primeiro erro é confiar na data e hora automática. Ela cria uma tabela de datas escondida para cada coluna de data do modelo. O arquivo cresce, cada tabela tem sua própria hierarquia e nenhuma delas filtra as outras. Você monta o ano anterior em cima da data do pedido e o visual usa a data da entrega. Resultado: dois números diferentes para a mesma pergunta.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "O problema da data automática",
+            "linguagem_ou_subtipo": "erros",
+            "conteudo_visual": [
+              "Data/hora automática parece ajuda, mas *fragmenta* o modelo",
+              "✗ Uma tabela oculta por coluna de data",
+              "✗ Arquivo maior e mais lento",
+              "✗ Hierarquias que não conversam",
+              "✓ Um calendário único para tudo"
+            ],
+            "destaque_inferior": "Desligue em Opções, Carregamento de dados"
+          }
+        },
+        {
+          "narracao": "Os outros erros aparecem em quase todo projeto. Usar a coluna de data da fato dentro do SAMEPERIODLASTYEAR, em vez da data do calendário. Montar o calendário só com os dias que tiveram venda, o que cria buracos. Gerar o calendário até hoje, cortando o ano no meio. E dividir com a barra, deixando o card quebrar quando o ano anterior não tem venda.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Erro comum versus boa prática",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Erro comum | Boa prática",
+              "✗ Data da tabela fato | ✓ Calendario[Data]",
+              "✗ Só dias com venda | ✓ Todos os dias",
+              "✗ Calendário até hoje | ✓ Anos completos",
+              "✗ Divisão com barra | ✓ DIVIDE com AA vazio"
+            ],
+            "destaque_inferior": "Cada erro gera um número plausível, e por isso perigoso"
+          }
+        },
+        {
+          "narracao": "O ponto mais perigoso é que nenhum desses erros gera mensagem de erro. O número aparece, parece razoável e entra na apresentação. Erro que trava o relatório é descoberto em minutos. Erro que entrega um número plausível pode durar meses e orientar decisões de estoque, meta e bônus. Por isso, valide toda medida de tempo contra um período que você já conhece de cor, como o fechamento do ano passado.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "O erro silencioso",
+            "linguagem_ou_subtipo": "impacto",
+            "conteudo_visual": [
+              "O pior erro de DAX não trava o relatório: entrega um número *plausível*"
+            ],
+            "destaque_inferior": "Valide medidas de tempo contra um período conhecido"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "titulo_capitulo": "Corrigindo o mês incompleto",
+      "cenas": [
+        {
+          "narracao": "Voltando ao diretor financeiro. A correção tem duas partes. Primeiro, uma coluna calculada no calendário que marca verdadeiro para todo dia até a última venda registrada. Depois, uma medida de ano anterior comparável: o CALCULATETABLE mantém só os dias do contexto que já têm venda, e o SAMEPERIODLASTYEAR desloca exatamente esses dias. Treze dias contra treze dias. O SAMEPERIODLASTYEAR continua lá, só que agora recebe um conjunto de datas mais honesto.",
+          "tipo_visual": "bloco_codigo",
+          "elemento_visual": {
+            "titulo_tela": "Ano anterior comparável",
+            "linguagem_ou_subtipo": "dax",
+            "conteudo_visual": [
+              "-- Coluna calculada na tabela Calendario",
+              "DataComVendas =",
+              "Calendario[Data] <= MAX ( Vendas[Data] )",
+              "",
+              "Vendas AA Comparável =",
+              "CALCULATE (",
+              "    [Vendas Total],",
+              "    CALCULATETABLE (",
+              "        SAMEPERIODLASTYEAR ( Calendario[Data] ),",
+              "        Calendario[DataComVendas] = TRUE ()",
+              "    )",
+              ")"
+            ],
+            "destaque_inferior": "Só os dias com venda são deslocados para o ano anterior"
+          }
+        },
+        {
+          "narracao": "Veja o efeito no mesmo painel. Dezembro de dois mil e vinte e seis continua com quatrocentos e dez mil. O ano anterior comparável, do dia primeiro ao dia treze de dezembro, foi de trezentos e noventa e cinco mil. A falsa queda de cinquenta e oito por cento vira um crescimento de quase quatro por cento. A reunião de emergência vira uma conversa sobre como manter o ritmo.",
+          "tipo_visual": "grafico_kpi",
+          "elemento_visual": {
+            "titulo_tela": "Antes e depois da correção",
+            "linguagem_ou_subtipo": "kpi",
+            "conteudo_visual": [
+              "Dezembro 2026 | R$ 410 mil | dias 1 a 13",
+              "AA comparável | R$ 395 mil | dias 1 a 13",
+              "Var % antiga | -58% | período desigual",
+              "*Var % corrigida* | +4% | 3,8%, período igual"
+            ],
+            "destaque_inferior": "Números ilustrativos: mesma venda, leitura oposta"
+          }
+        },
+        {
+          "narracao": "Repare que a coluna calculada usa MAX da fato sem CALCULATE. Em coluna calculada não há transição de contexto, então o MAX enxerga a tabela inteira e devolve a última venda do modelo. É o mesmo conceito de contexto de linha que vimos no vídeo sobre CALCULATE, agora resolvendo um problema real de negócio. A coluna é recalculada a cada atualização, então a comparação acompanha os dados sem ninguém mexer na medida.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Por que a coluna funciona",
+            "linguagem_ou_subtipo": "conceito",
+            "conteudo_visual": [
+              "Sem CALCULATE, o MAX ignora a linha e vê a *fato inteira*",
+              "Contexto de linha não filtra o modelo",
+              "MAX devolve a última venda registrada",
+              "Atualiza sozinho a cada refresh"
+            ],
+            "destaque_inferior": "Entender contexto é o que torna a correção simples"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "titulo_capitulo": "A régua do analista sênior",
+      "cenas": [
+        {
+          "narracao": "O júnior escreve a medida de ano anterior e confere se o número aparece. O sênior pergunta se os períodos são comparáveis. O júnior usa a data que estiver mais perto. O sênior centraliza tudo num calendário marcado e validado. O júnior mostra o mês isolado. O sênior entrega mês, acumulado e doze meses móveis, para que ninguém tire conclusão de um pico sazonal. Nenhuma dessas decisões depende de decorar função. Todas dependem de perguntar o que o número realmente compara.",
+          "tipo_visual": "comparacao_tabela",
+          "elemento_visual": {
+            "titulo_tela": "Júnior versus sênior em tempo",
+            "linguagem_ou_subtipo": "tabela",
+            "conteudo_visual": [
+              "Decisão | Júnior | Sênior",
+              "Ano anterior | Número aparece | Períodos comparáveis",
+              "Datas | Qualquer coluna | Calendário único",
+              "Leitura | Mês isolado | Mês, YTD e 12M",
+              "Validação | Confia no visual | Testa período conhecido"
+            ],
+            "destaque_inferior": "Comparar períodos é decisão de negócio, não só de sintaxe"
+          }
+        },
+        {
+          "narracao": "Agora a provocação. Sua empresa vende muito mais aos sábados, e este ano dezembro tem um sábado a mais do que no ano passado. O SAMEPERIODLASTYEAR compara datas, não dias da semana. Como você escreveria uma comparação justa nesse cenário? Deixa sua solução nos comentários, que eu respondo as melhores. Dica: pense numa coluna de dia da semana no calendário.",
+          "tipo_visual": "card_conceito",
+          "elemento_visual": {
+            "titulo_tela": "Desafio para os comentários",
+            "linguagem_ou_subtipo": "provocacao",
+            "conteudo_visual": [
+              "Um *sábado a mais* em dezembro: como comparar de forma justa?"
+            ],
+            "destaque_inferior": "Mande sua solução em DAX nos comentários"
+          }
+        }
+      ]
+    }
+  ]
+}
